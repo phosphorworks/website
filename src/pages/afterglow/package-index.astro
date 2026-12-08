@@ -50,7 +50,7 @@ const packages = Object.entries(index.packages).map(([id, entry]) => {
     const version = latest(entry.versions);
     return { id, ...entry, kind: entry.kind ?? "package", version, permissions: entry.versions[version]?.permissions ?? [] };
 });
-const repo = "https://github.com/phosphor-works/afterglow-packages";
+const repo = "https://github.com/phosphorworks/afterglow-packages";
 ---
 
 <BaseLayout

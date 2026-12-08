@@ -22,7 +22,7 @@ export function checkout(envVar, repo, marker) {
     if (!fs.existsSync(path.join(dir, marker))) {
         throw new Error(
             `${repo}: ${marker} not found under ${dir}\n` +
-            `Check out phosphor-works/${repo} next to this repo, or set ${envVar}\n` +
+            `Check out phosphorworks/${repo} next to this repo, or set ${envVar}\n` +
             `(or PHOSPHOR_WORKS_SRC for the directory holding every checkout).`);
     }
     return dir;

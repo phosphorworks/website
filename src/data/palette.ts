@@ -80,7 +80,7 @@ export const BRAND: BrandSwatch[] = BRAND_LABELS.map((b) => {
     if (!hex) {
         throw new Error(
             `palette.toml [brand] missing key "${b.tomlKey}" — ` +
-            `check palette/phosphor.toml in phosphor-works/branding`,
+            `check palette/phosphor.toml in phosphorworks/branding`,
         );
     }
     return {
@@ -158,7 +158,7 @@ export const ANSI: AnsiCell[] = ANSI_LABELS.map((l, i) => {
     if (!hex) {
         throw new Error(
             `palette.toml [ansi] missing key "color${i}" — ` +
-            `check palette/phosphor.toml in phosphor-works/branding`,
+            `check palette/phosphor.toml in phosphorworks/branding`,
         );
     }
     return { i, label: l.label, hex, alias: l.alias };
