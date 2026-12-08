@@ -14,7 +14,7 @@
 //        ../CHANGELOG.md, ../data/...  -> the file on GitHub
 //      In-page anchors and absolute URLs are left alone.
 
-const REPO_BLOB = "https://github.com/phosphor-works/Afterglow/blob/main/";
+const REPO_BLOB = "https://github.com/phosphorworks/Afterglow/blob/main/";
 
 function walk(node, fn) {
     fn(node);

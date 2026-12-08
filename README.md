@@ -52,7 +52,7 @@ Site search uses [Pagefind][pagefind]. `npm run build` makes the search index. T
 ## Brand assets and palette
 
 The logos, the icons and the canonical palette are in
-[`phosphor-works/branding`](https://github.com/phosphor-works/branding). The site pins a branding release by version,
+[`phosphorworks/branding`](https://github.com/phosphorworks/branding). The site pins a branding release by version,
 URL and SHA-256, as PlasmaZones and Lambent do. The pin is in `scripts/fetch-branding.mjs`.
 
 `npm run fetch:branding` downloads the release, checks the hash and unpacks the release into `vendor/branding/`.
@@ -99,8 +99,8 @@ The algorithm previews need the `luau` binary on `PATH`. Without it, the script 
 ## API documentation (Doxygen)
 
 The build makes the Phosphor API reference under `/api/` from the `libs/phosphor-*/include/` headers. These headers
-are in the sibling [phosphor-libs](https://github.com/phosphor-works/phosphor-libs) and
-[phosphor-shell-libs](https://github.com/phosphor-works/phosphor-shell-libs) checkouts. The D-Bus pages come from
+are in the sibling [phosphor-libs](https://github.com/phosphorworks/phosphor-libs) and
+[phosphor-shell-libs](https://github.com/phosphorworks/phosphor-shell-libs) checkouts. The D-Bus pages come from
 PlasmaZones. `docs/mainpage.md` is the start page of the reference. Install `doxygen` and `graphviz`, then run:
 
 ```sh
@@ -142,6 +142,6 @@ commits.
 The code is licensed under `GPL-3.0-or-later`, and the license text is in `LICENSE`. The palette hex values are facts
 and have no license restrictions. The brand assets from the branding repository are licensed under CC-BY-SA 4.0.
 
-[pz]: https://github.com/phosphor-works/PlasmaZones
+[pz]: https://github.com/phosphorworks/PlasmaZones
 [astro]: https://astro.build/
 [pagefind]: https://pagefind.app/

@@ -24,9 +24,9 @@ The libraries are in three repositories, each under `libs/`:
 The build makes these pages from the public headers of the libraries. The hand-written design notes of each library
 come from its `README.md`, if it has one.
 
-[libs]: https://github.com/phosphor-works/phosphor-libs
-[engine]: https://github.com/phosphor-works/phosphor-engine-libs
-[shell]: https://github.com/phosphor-works/phosphor-shell-libs
+[libs]: https://github.com/phosphorworks/phosphor-libs
+[engine]: https://github.com/phosphorworks/phosphor-engine-libs
+[shell]: https://github.com/phosphorworks/phosphor-shell-libs
 
 
 ## Libraries
@@ -47,7 +47,7 @@ namespace for the generated API. `scripts/mainpage-libraries.mjs` makes this sec
 | A class by name | @ref annotated "Classes", the alphabetical class index of all libraries |
 | A namespace | @ref namespaces "Namespaces", with one entry for each `Phosphor*` library |
 | A header | @ref files "Files", with each public header, in groups by library directory |
-| A D-Bus interface | @ref dbus_apis "D-Bus APIs", with each interface that PlasmaZones gives on the session bus. These pages come from [`plasmazones/dbus/*.xml`](https://github.com/phosphor-works/PlasmaZones/tree/main/plasmazones/dbus). |
+| A D-Bus interface | @ref dbus_apis "D-Bus APIs", with each interface that PlasmaZones gives on the session bus. These pages come from [`plasmazones/dbus/*.xml`](https://github.com/phosphorworks/PlasmaZones/tree/main/plasmazones/dbus). |
 | A specific symbol | The search box in the upper corner. It indexes class names, method names and file names. |
 
 

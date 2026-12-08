@@ -76,7 +76,7 @@ for i in "${!LIB_REPOS[@]}"; do
         cat >&2 <<EOF
 error: ${LIB_REPOS[$i]} not found: '$root' is missing.
 
-Check out phosphor-works/${LIB_REPOS[$i]} next to this repo, or point at it:
+Check out phosphorworks/${LIB_REPOS[$i]} next to this repo, or point at it:
     ${LIB_VARS[$i]}=\$HOME/src/${LIB_REPOS[$i]} $0
 or set PHOSPHOR_WORKS_SRC to the directory holding every checkout.
 EOF
@@ -174,7 +174,7 @@ for i in "${!LIB_REPOS[@]}"; do
     echo "staging library READMEs from ${LIB_ROOTS[$i]} ..."
     "$ROOT/scripts/readme-to-doxypage.py" \
         --repo-root "${LIB_CHECKOUTS[$i]}" \
-        --repo-url "https://github.com/phosphor-works/${LIB_REPOS[$i]}" \
+        --repo-url "https://github.com/phosphorworks/${LIB_REPOS[$i]}" \
         "${LIB_ROOTS[$i]}" "$LIBS_RAW"
 done
 

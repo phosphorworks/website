@@ -41,7 +41,7 @@ jobs:
           set -euo pipefail
           for repo in PlasmaZones phosphor-libs phosphor-engine-libs phosphor-shell-libs phosphor-shader-packs Afterglow afterglow-packages; do
             git clone --quiet --depth 1 --branch main \
-              "https://github.com/phosphor-works/$repo.git" "$PHOSPHOR_WORKS_SRC/$repo"
+              "https://github.com/phosphorworks/$repo.git" "$PHOSPHOR_WORKS_SRC/$repo"
           done
 
       - name: Setup Node

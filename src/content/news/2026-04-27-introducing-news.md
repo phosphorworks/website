@@ -28,11 +28,11 @@ material lives here.
 - The [RSS feed](/rss.xml) carries every post the moment it ships;
   most feed readers (NetNewsWire, Feedbro, Thunderbird, FreshRSS,
   Miniflux, Tiny Tiny RSS) auto-discover it from the news index.
-- The [GitHub release feed](https://github.com/phosphor-works) still
+- The [GitHub release feed](https://github.com/phosphorworks) still
   exists for binaries; consider this the place for context around
   the binaries, not a replacement for them.
 - For the "watch the project breathe" view, the
-  [phosphor-works org](https://github.com/phosphor-works) on GitHub
+  [phosphor-works org](https://github.com/phosphorworks) on GitHub
   remains the canonical source.
 
 That's it. More substantive posts to follow.

@@ -40,7 +40,7 @@ export const APPS: SuiteApp[] = [
         summary: "A standalone Wayland compositor written directly against libwayland, DRM and libinput, with window placement built in.",
         status: "In design",
         href: "/compositor/",
-        repo: "https://github.com/phosphor-works/PlasmaZones/tree/main/docs/phosphor-compositor-core",
+        repo: "https://github.com/phosphorworks/PlasmaZones/tree/main/docs/phosphor-compositor-core",
     },
     {
         slug: "lambent",
@@ -50,7 +50,7 @@ export const APPS: SuiteApp[] = [
         summary: "A QML desktop shell whose bar draws the live window layout and whose popouts are placed like windows.",
         status: "In development",
         href: "/lambent/",
-        repo: "https://github.com/phosphor-works/Lambent",
+        repo: "https://github.com/phosphorworks/Lambent",
     },
     {
         slug: "plasmazones",
@@ -61,7 +61,7 @@ export const APPS: SuiteApp[] = [
         status: "Released",
         version: "3.5.5",
         href: "/plasmazones/",
-        repo: "https://github.com/phosphor-works/PlasmaZones",
+        repo: "https://github.com/phosphorworks/PlasmaZones",
     },
     {
         slug: "afterglow",
@@ -71,7 +71,7 @@ export const APPS: SuiteApp[] = [
         summary: "A GPU-rendered terminal with tabs, splits, shell integration, inline images, Luau scripts and audio-reactive shaders.",
         status: "In development",
         href: "/afterglow/",
-        repo: "https://github.com/phosphor-works/Afterglow",
+        repo: "https://github.com/phosphorworks/Afterglow",
     },
     {
         slug: "facet",
@@ -81,7 +81,7 @@ export const APPS: SuiteApp[] = [
         summary: "One settings app for the whole suite, grown out of the PlasmaZones settings window.",
         status: "Planned",
         href: "/facet/",
-        repo: "https://github.com/phosphor-works/PlasmaZones/tree/main/settings/src",
+        repo: "https://github.com/phosphorworks/PlasmaZones/tree/main/settings/src",
     },
     {
         slug: "limn",

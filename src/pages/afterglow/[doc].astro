@@ -30,7 +30,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(entry);
 const title: string = remarkPluginFrontmatter.title ?? entry.id;
-const source = `https://github.com/phosphor-works/Afterglow/blob/main/docs/${entry.filePath?.split("/").pop()}`;
+const source = `https://github.com/phosphorworks/Afterglow/blob/main/docs/${entry.filePath?.split("/").pop()}`;
 
 const toc: TocEntry[] = headings
     .filter(h => h.depth === 2 || h.depth === 3)
