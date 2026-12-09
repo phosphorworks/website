@@ -7,7 +7,7 @@
 // the short teaser block on the /plasmazones/ landing.  They share
 // this module rather than each keeping their own copy — a second
 // copy is how the portable-tarball URL sat broken
-// (phosphor-works/PlasmaZones#955), and a teaser that quietly disagrees
+// (phosphor-works-archive/PlasmaZones#955), and a teaser that quietly disagrees
 // with the real instructions is worse than no teaser.
 //
 // `featured` marks the methods the landing teaser shows. Keep it to
