@@ -205,7 +205,7 @@
         },
         {
           "default": true,
-          "description": "Snap zones to the edges of neighbouring zones while dragging or resizing them.",
+          "description": "Snap zones to the edges of neighboring zones while dragging or resizing them.",
           "key": "EdgeEnabled",
           "type": "bool"
         },
@@ -273,7 +273,7 @@
       "keys": [
         {
           "default": 8,
-          "description": "Space between neighbouring windows.",
+          "description": "Space between neighboring windows.",
           "key": "Inner",
           "range": {
             "max": 50,
@@ -839,19 +839,19 @@
         },
         {
           "default": "",
-          "description": "Colour filling the space the window will land in. Empty follows the colour scheme.",
+          "description": "Color filling the space the window will land in. Empty follows the color scheme.",
           "key": "Color",
           "type": "QString"
         },
         {
           "default": "",
-          "description": "Colour of the indicator's edge. Empty follows the colour scheme.",
+          "description": "Color of the indicator's edge. Empty follows the color scheme.",
           "key": "BorderColor",
           "type": "QString"
         },
         {
           "default": 0.25,
-          "description": "How solid the fill is. This replaces any transparency carried by the fill colour.",
+          "description": "How solid the fill is. This replaces any transparency carried by the fill color.",
           "key": "Opacity",
           "range": {
             "max": 1,
@@ -994,19 +994,19 @@
         },
         {
           "default": "",
-          "description": "Colour of the tab for the window currently shown. Empty follows the colour scheme.",
+          "description": "Color of the tab for the window currently shown. Empty follows the color scheme.",
           "key": "ActiveColor",
           "type": "QString"
         },
         {
           "default": "",
-          "description": "Colour of the tabs for the windows not currently shown. Empty follows the colour scheme.",
+          "description": "Color of the tabs for the windows not currently shown. Empty follows the color scheme.",
           "key": "InactiveColor",
           "type": "QString"
         },
         {
           "default": "",
-          "description": "Colour of the tab for a window asking for attention. Empty follows the colour scheme.",
+          "description": "Color of the tab for a window asking for attention. Empty follows the color scheme.",
           "key": "UrgentColor",
           "type": "QString"
         },
@@ -2544,19 +2544,19 @@
       "keys": [
         {
           "default": "",
-          "description": "Colour of the zone under the cursor. Empty follows the colour scheme.",
+          "description": "Color of the zone under the cursor. Empty follows the color scheme.",
           "key": "Highlight",
           "type": "QString"
         },
         {
           "default": "",
-          "description": "Colour of the zones not under the cursor. Empty follows the colour scheme.",
+          "description": "Color of the zones not under the cursor. Empty follows the color scheme.",
           "key": "Inactive",
           "type": "QString"
         },
         {
           "default": "",
-          "description": "Colour of the zone borders. Empty follows the colour scheme.",
+          "description": "Color of the zone borders. Empty follows the color scheme.",
           "key": "Border",
           "type": "QString"
         }
@@ -2567,7 +2567,7 @@
       "keys": [
         {
           "default": "",
-          "description": "Colour of the zone label text. Empty follows the colour scheme.",
+          "description": "Color of the zone label text. Empty follows the color scheme.",
           "key": "FontColor",
           "type": "QString"
         },
@@ -2892,7 +2892,7 @@
         },
         {
           "default": 2,
-          "description": "Thickness of the coloured border around windows.",
+          "description": "Thickness of the colored border around windows.",
           "key": "Width",
           "range": {
             "max": 10,
@@ -2912,13 +2912,13 @@
         },
         {
           "default": "",
-          "description": "Border colour for the focused window. Empty follows the colour scheme.",
+          "description": "Border color for the focused window. Empty follows the color scheme.",
           "key": "BorderColorActive",
           "type": "QString"
         },
         {
           "default": "",
-          "description": "Border colour for unfocused windows. Empty follows the colour scheme.",
+          "description": "Border color for unfocused windows. Empty follows the color scheme.",
           "key": "BorderColorInactive",
           "type": "QString"
         },
@@ -3006,7 +3006,7 @@
         },
         {
           "default": "",
-          "description": "Colour blended over matched windows. Empty follows the colour scheme.",
+          "description": "Color blended over matched windows. Empty follows the color scheme.",
           "key": "TintColor",
           "type": "QString"
         }

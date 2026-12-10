@@ -81,7 +81,7 @@ const WINDOWS: Shortcut[] = [
     { binding: "Meta+Alt+I",             action: "Consume the next window into this column" },
     { binding: "Meta+Alt+Shift+I",       action: "Expel the focused window into its own column" },
     { binding: "Meta+Alt+U / O",         action: "Consume or expel toward the start / end of the strip",
-      note: "One key each way: it consumes the neighbour when there is one to take, and expels the focused window when there isn't." },
+      note: "One key each way: it consumes the neighbor when there is one to take, and expels the focused window when there isn't." },
     { binding: "Meta+Alt+T",             action: "Toggle the column between sharing and tabbing its windows" },
     { binding: "Meta+Alt+H / Shift+H",   action: "Grow / shrink the window's share of the column" },
     { binding: "Meta+Alt+Shift+PgUp / PgDown", action: "Cycle the window height through the template's height presets" },
@@ -145,7 +145,7 @@ const SECTIONS: { title: string; id: string; rows: Shortcut[] }[] = [
             or the column goes <strong>tabbed</strong> and shows one at a
             time with a compact indicator alongside listing the rest. Move
             a window between columns with the consume and expel verbs:
-            consuming pulls the neighbouring window into your column,
+            consuming pulls the neighboring window into your column,
             expelling pushes the focused one out into a column of its own.
         </p>
         <p>
@@ -238,7 +238,7 @@ const SECTIONS: { title: string; id: string; rows: Shortcut[] }[] = [
             a wrapping pair for focusing the previous and next column.
             The generic focus chords already walk columns and cross to the
             next monitor at the strip's edge, so these exist for users who
-            want niri's exact edge behaviour. Bind them under
+            want niri's exact edge behavior. Bind them under
             <code>Shortcuts.Scrolling</code> in
             <code>~/.config/plasmazones/config.json</code> — an unbound
             entry never registers with KGlobalAccel, so it does not appear

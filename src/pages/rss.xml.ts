@@ -28,7 +28,7 @@ export async function GET(context: APIContext) {
             pubDate: post.data.date,
             description: post.data.summary,
             link: `/news/${post.id}/`,
-            // Categorises entries in readers that surface tags
+            // Categorizes entries in readers that surface tags
             // (release / post / announcement).
             categories: [
                 post.data.kind,

@@ -26,7 +26,7 @@ const news = defineCollection({
         // Authoring date.  Coerced from YAML strings so frontmatter
         // can stay human (`date: 2026-04-27`) without quoting.
         date: z.coerce.date(),
-        // Categorises the entry for the index list and for filters
+        // Categorizes the entry for the index list and for filters
         // we may add later.  `release` carries an optional version.
         kind: z.enum(["release", "post", "announcement"]),
         // One-line summary used by the index card, the RSS feed
@@ -58,7 +58,7 @@ const releases = defineCollection({
         isFeature: z.boolean(),
         // `### Heading` blocks and their bullet counts, for the index
         // summary. Headings are recorded as written rather than
-        // normalised into an enum: the history also contains
+        // normalized into an enum: the history also contains
         // Improved, Performance, Features, Breaking Changes, and
         // Migration Notes (Packagers).
         sections: z.array(z.object({

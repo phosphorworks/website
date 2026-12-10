@@ -54,7 +54,7 @@ const TYPE_LABELS: Record<string, string> = {
 const typeLabel = (t: string) => TYPE_LABELS[t] ?? t;
 
 // Render a default for reading, not for round-tripping.  An empty
-// string is the schema's "follow the system colour scheme / use the
+// string is the schema's "follow the system color scheme / use the
 // system font" sentinel and would otherwise render as a blank cell
 // indistinguishable from missing data, so it is named.
 function formatDefault(value: unknown, type: string): string {
@@ -69,7 +69,7 @@ function formatDefault(value: unknown, type: string): string {
 // An enum key stores an integer but is only meaningful by its token, and
 // showing one without the other misleads in both directions: a bare `1`
 // says nothing about what it selects, and a bare `top` is not what goes
-// in config.json. So a choice is rendered as both — `top` labelled with
+// in config.json. So a choice is rendered as both — `top` labeled with
 // the number that actually persists.
 //
 // The int-valued case is the one that needs this. A string-valued enum

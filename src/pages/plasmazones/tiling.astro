@@ -4,12 +4,12 @@
 //
 // /plasmazones/tiling/ — configuring autotile mode. The companion to
 // /plasmazones/autotile/, which is the gallery of the algorithms
-// themselves; this page is the behaviour around them.
+// themselves; this page is the behavior around them.
 //
 // The support counts below are computed from the synced algorithm
 // metadata rather than written down, so they cannot drift from the
 // bundled set: only algorithms declaring supportsMasterCount /
-// supportsSplitRatio actually honour those settings, which is why
+// supportsSplitRatio actually honor those settings, which is why
 // changing master count appears to do nothing on most of them.
 //
 // Also verified against source: the drag re-insert trigger shares the
@@ -46,7 +46,7 @@ const withRatio = algorithms.filter(a => a.supportsSplitRatio);
 
 <BaseLayout
     title="Tiling — PlasmaZones"
-    description="How autotile mode behaves: where new windows land, what happens past the window cap, dragging tiles, and which algorithms honour master count and split ratio."
+    description="How autotile mode behaves: where new windows land, what happens past the window cap, dragging tiles, and which algorithms honor master count and split ratio."
 >
     <main id="main" class="container guide guide-with-sidebar">
 
@@ -63,7 +63,7 @@ const withRatio = algorithms.filter(a => a.supportsSplitRatio);
             <p class="lede">
                 Autotile places every window for you: open one and the
                 layout redraws to fit it. The algorithm decides the shape.
-                The settings on this page decide the behaviour around it,
+                The settings on this page decide the behavior around it,
                 covering insertion order, the window cap, what dragging
                 does, and which windows are exempt.
             </p>
@@ -94,10 +94,10 @@ const withRatio = algorithms.filter(a => a.supportsSplitRatio);
             do nothing.
         </p>
         <p>
-            Each algorithm declares what it honours. Of the {total} bundled
-            algorithms, <strong>{withRatio.length}</strong> honour
+            Each algorithm declares what it honors. Of the {total} bundled
+            algorithms, <strong>{withRatio.length}</strong> honor
             <code>SplitRatio</code> and only
-            <strong>{withMaster.length}</strong> honour
+            <strong>{withMaster.length}</strong> honor
             <code>MasterCount</code>, because most of them have no master
             area for a count to mean anything about. A grid divides evenly,
             so it has nothing to treat as a master and ignores the setting

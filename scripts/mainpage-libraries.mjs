@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Fill the library catalogue into the staged Doxygen main page from
+// Fill the library catalog into the staged Doxygen main page from
 // src/data/libraries.ts, so the API reference lists the same libraries,
 // groups and namespaces as the website and cannot drift from it.
 //

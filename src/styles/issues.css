@@ -3,7 +3,7 @@
  *
  * The issues pages: the #help posts Glim filed, and the staff page. Built on
  * home.css's tokens; the state chip follows StatusChip's outline style, with
- * the colour in its marker (cyan open, purple closed). */
+ * the color in its marker (cyan open, purple closed). */
 
 .issues-filters {
     display: flex;

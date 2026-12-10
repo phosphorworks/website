@@ -50,7 +50,7 @@
  *     .guide    long-form prose pages (overrides headings, prose
  *               size; layered on top of these globals)
  *     .lede     intro / lede paragraph at body-prose size, full
- *               foreground colour.  Use under section / page-hero
+ *               foreground color.  Use under section / page-hero
  *               headings instead of .muted (which is 13px caption).
  *     .muted    13 px dim caption — card subtext, footnotes,
  *               inline labels.  Inside .guide it bumps to 15 px to
@@ -69,7 +69,7 @@
     /* Dark is the default theme.  Values follow the shell identity
        (Lambent docs/design/05-visual-identity.md):
        a void ground, abyss and navy steps for raised surfaces, a
-       slate outline, and colour kept to strokes. */
+       slate outline, and color kept to strokes. */
     --fg:        #E6EDFF;
     --fg-dim:    #94A3B8;
     --fg-muted:  #64748B;
@@ -378,7 +378,7 @@ input:focus-visible,
     transform: translateX(-50%);
     display: none;
     /* Mega-menu layout: one grid column per group section so a
-       long catalogue (Libraries: 6 groups) renders as columns
+       long catalog (Libraries: 6 groups) renders as columns
        side-by-side instead of a tall stack that overflows the
        viewport.  Single-group panels (Guides, API) collapse to one
        column naturally — same look as before.  Min column width is
@@ -654,7 +654,7 @@ input:focus-visible,
     position: relative;
     overflow: hidden;
 }
-/* Was an 8% gradient wash.  The identity keeps colour out of fills,
+/* Was an 8% gradient wash.  The identity keeps color out of fills,
    so the hero treatment is now a 2 px spectrum band on the top edge. */
 .gradient-overlay::before {
     content: '';
@@ -747,7 +747,7 @@ h2 {
 /* ── Sections ───────────────────────────────────────────── */
 section { margin-bottom: 40px; }
 /* .lede — intro / lede paragraph treatment.  Body-prose size,
-   full foreground colour, container-width wrapping.  Use under a
+   full foreground color, container-width wrapping.  Use under a
    section <h2> or in a <PageHero> slot instead of <p class="muted">
    when the paragraph reads as a real intro rather than a caption.
    See the class-conventions block at the top of this file. */
@@ -977,7 +977,7 @@ code {
     font-size: 0.9em;
     color: var(--fg);
 }
-/* Inline code sits on a faint chip in the text colour; colour stays
+/* Inline code sits on a faint chip in the text color; color stays
    out of text so code never reads as a link. */
 :not(pre) > code {
     padding: 1px 5px;

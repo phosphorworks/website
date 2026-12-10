@@ -122,7 +122,7 @@
   {
     "id": "aura-glow",
     "name": "Aura Glow",
-    "description": "The window crops into a colour-shifting glowing orb that fades out, using a square-to-circle gradient with a hue-cycling rim",
+    "description": "The window crops into a color-shifting glowing orb that fades out, using a square-to-circle gradient with a hue-cycling rim",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Fade",
@@ -141,7 +141,7 @@
   },
   {
     "id": "colour-distance",
-    "name": "Colour Distance",
+    "name": "Color Distance",
     "description": "Pixels emerge in order of brightness, using a luminance threshold.",
     "author": "PlasmaZones (ported from liixini/shaders, https://github.com/liixini/shaders)",
     "version": "1.0",
@@ -443,7 +443,7 @@
   {
     "id": "energize-a",
     "name": "Energize A",
-    "description": "A Star Trek transporter dematerialisation. The window dissolves through a shimmering atom shower with a central heart-glow",
+    "description": "A Star Trek transporter dematerialization. The window dissolves through a shimmering atom shower with a central heart-glow",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Particle",
@@ -593,7 +593,7 @@
   {
     "id": "wobble",
     "name": "Wobbly Move",
-    "description": "Drag transition that turns the window into a sheet of fabric held at the point you grab, so the rest drapes and trails behind, driven by a neighbour-coupled spring simulation. Every physics knob is exposed so the feel can be dialled from taut cloth to loose jelly.",
+    "description": "Drag transition that turns the window into a sheet of fabric held at the point you grab, so the rest drapes and trails behind, driven by a neighbor-coupled spring simulation. Every physics knob is exposed so the feel can be dialed from taut cloth to loose jelly.",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Physics",
@@ -632,7 +632,7 @@
   {
     "id": "pixel-wheel",
     "name": "Pixel Wheel",
-    "description": "A pixelated clockwise spoke dissolve. Pixels fade away in spinning wedge sectors around the window centre",
+    "description": "A pixelated clockwise spoke dissolve. Pixels fade away in spinning wedge sectors around the window center",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Pixelation",
@@ -782,7 +782,7 @@
   {
     "id": "phosphor-ignite",
     "name": "Phosphor Ignition",
-    "description": "The window ignites from its centre in the Phosphor style. A plasma bloom expands outward behind a turbulent rim of brand light with soft tendrils reaching ahead of it, the image shimmers briefly where the heat has just passed, and the rim carries the gradient from cyan at the core to rose at the corners. Closing collapses the plasma back into the centre.",
+    "description": "The window ignites from its center in the Phosphor style. A plasma bloom expands outward behind a turbulent rim of brand light with soft tendrils reaching ahead of it, the image shimmers briefly where the heat has just passed, and the rim carries the gradient from cyan at the core to rose at the corners. Closing collapses the plasma back into the center.",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Reveal",
@@ -792,7 +792,7 @@
   {
     "id": "phosphor-iris",
     "name": "Phosphor Iris",
-    "description": "A ring of plasma opens from the centre of a scrolling column and swaps its tabs, in the Phosphor style. Inside the ring the tab you picked has already formed, while outside it the tab you left drains toward a dark navy silhouette as the ring closes on it. The rim is turbulent and carries the brand gradient from cyan at the centre to rose at the corners, with soft tendrils reaching ahead of it and ember sparks shed in its wake. Once the ring clears the corners the swap is done and nothing glows.",
+    "description": "A ring of plasma opens from the center of a scrolling column and swaps its tabs, in the Phosphor style. Inside the ring the tab you picked has already formed, while outside it the tab you left drains toward a dark navy silhouette as the ring closes on it. The rim is turbulent and carries the brand gradient from cyan at the center to rose at the corners, with soft tendrils reaching ahead of it and ember sparks shed in its wake. Once the ring clears the corners the swap is done and nothing glows.",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Reveal",
@@ -818,7 +818,7 @@
   {
     "id": "phosphor-scan",
     "name": "Phosphor Scan",
-    "description": "The window powers on like a phosphor screen. A bright beam scans down the surface leaving a glowing persistence trail that settles into the image, faint scanlines fade as the picture stabilises, and the beam carries the brand gradient from cyan to rose. Closing powers the screen back down through the same scan.",
+    "description": "The window powers on like a phosphor screen. A bright beam scans down the surface leaving a glowing persistence trail that settles into the image, faint scanlines fade as the picture stabilizes, and the beam carries the brand gradient from cyan to rose. Closing powers the screen back down through the same scan.",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Reveal",
@@ -1026,7 +1026,7 @@
   {
     "id": "honeycomb",
     "name": "Honeycomb",
-    "description": "A hexagonal-grid radial wipe where cells reveal and hide from the centre outward",
+    "description": "A hexagonal-grid radial wipe where cells reveal and hide from the center outward",
     "author": "arch-disciple, ported by PlasmaZones",
     "version": "1.0",
     "category": "Tile",
