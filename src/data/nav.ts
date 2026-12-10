@@ -158,7 +158,7 @@ export const NAV: Record<string, NavSection> = {
 };
 
 /**
- * Compute the prev / next neighbours of a given pathname inside a
+ * Compute the prev / next neighbors of a given pathname inside a
  * section, for use by <PrevNext>.  Either side may be null at the
  * ends of the list.
  */

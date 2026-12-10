@@ -91,7 +91,7 @@ const SCROLLING: Shortcut[] = [
     { binding: "Meta+Alt+Shift+F",       action: "Toggle windowed fullscreen for the focused window" },
     { binding: "Meta+Alt+I / Shift+I",   action: "Consume the next window into this column / expel the focused one into its own" },
     { binding: "Meta+Alt+U / O",         action: "Consume or expel toward the start / end of the strip",
-      note: "One key each way: it consumes the neighbour when there is one to take, and expels the focused window when there isn't." },
+      note: "One key each way: it consumes the neighbor when there is one to take, and expels the focused window when there isn't." },
     { binding: "Meta+Alt+T",             action: "Toggle the column between sharing and tabbing its windows" },
     { binding: "Meta+Alt+H / Shift+H",   action: "Grow / shrink the window's share of the column" },
     { binding: "Meta+Alt+Shift+PgUp / PgDown", action: "Cycle the window height through the template's height presets" },
@@ -114,7 +114,7 @@ const SECTIONS: { title: string; id: string; subtitle?: string; rows: Shortcut[]
       subtitle: "Assign Tiling to a screen (or cycle to it with Meta+Shift+T), then pick one of the 27 built-in algorithms or a custom Luau one in Settings. Master+Stack, BSP, Spiral, Grid, and Monocle are the common picks.",
       rows: AUTOTILE },
     { title: "Scrolling",          id: "scrolling",
-      subtitle: "Assign Scrolling to a screen and the whole vocabulary lives on Meta+Alt. Four directional variants ship unbound — a stop-at-the-edge and a wrapping pair for the previous and next column — for users who want niri's exact edge behaviour; bind them under Shortcuts.Scrolling in ~/.config/plasmazones/config.json.",
+      subtitle: "Assign Scrolling to a screen and the whole vocabulary lives on Meta+Alt. Four directional variants ship unbound — a stop-at-the-edge and a wrapping pair for the previous and next column — for users who want niri's exact edge behavior; bind them under Shortcuts.Scrolling in ~/.config/plasmazones/config.json.",
       rows: SCROLLING },
     { title: "Virtual screens",    id: "virtual-screens", rows: VIRTUAL_SCREEN },
 ];

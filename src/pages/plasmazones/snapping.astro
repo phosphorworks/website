@@ -7,7 +7,7 @@
 // Explains the drag-and-drop model and how to configure it;
 // /plasmazones/layouts/ is the gallery of the zone layouts themselves.
 //
-// Behaviour verified against the PlasmaZones source rather than inferred
+// Behavior verified against the PlasmaZones source rather than inferred
 // from setting names:
 //   * trigger `modifier` values are DragModifier (src/core/types/enums.h),
 //     so 3 is Alt and 8 is the always-active sentinel — not Qt's
@@ -252,17 +252,17 @@ const BUTTONS: { value: number; name: string }[] = [
         <p class="muted">
             The span keyboard shortcuts are a different mechanism from the
             drag modifier. <code>Ctrl+Alt</code> with an arrow key extends
-            the focused window across the neighbouring zone, and once the
+            the focused window across the neighboring zone, and once the
             span reaches the edge of the layout the same key starts pulling
             the opposite edge in.
         </p>
 
         <h2 id="appearance">Overlay appearance</h2>
         <p>
-            The overlay is drawn by a shader, so the zone colours, opacity,
-            borders, and labels are all yours to set. Colours live under
+            The overlay is drawn by a shader, so the zone colors, opacity,
+            borders, and labels are all yours to set. Colors live under
             <code>Snapping.Zones.Colors</code>. Leaving one empty is not a
-            missing value. It means the zone follows your Plasma colour
+            missing value. It means the zone follows your Plasma color
             scheme, which is why they ship empty.
         </p>
         <ul class="links">
@@ -276,7 +276,7 @@ const BUTTONS: { value: number; name: string }[] = [
             </li>
             <li>
                 <strong><code>Snapping.Zones.Labels</code></strong>
-                <span class="muted">Typeface, weight, scale, and colour for the number drawn in each zone.</span>
+                <span class="muted">Typeface, weight, scale, and color for the number drawn in each zone.</span>
             </li>
             <li>
                 <strong><code>Snapping.Effects</code></strong>
@@ -289,7 +289,7 @@ const BUTTONS: { value: number; name: string }[] = [
             </li>
         </ul>
         <p>
-            For the shader itself rather than its colours, the
+            For the shader itself rather than its colors, the
             <a href="/plasmazones/shaders/">overlay shader gallery</a> has
             the 27 packs that ship in-box and the parameters each exposes.
         </p>

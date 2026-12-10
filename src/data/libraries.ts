@@ -15,7 +15,7 @@ export interface KeyType {
 }
 
 // Ordering controls how groups appear in surfaces that render the
-// catalogue grouped (e.g. the topbar mega-menu). Foundations first
+// catalog grouped (e.g. the topbar mega-menu). Foundations first
 // because everything else builds on them; Surfaces last because that
 // stack sits at the top of the runtime.
 export const LIBRARY_GROUPS = [
@@ -51,7 +51,7 @@ export interface Library {
     oneLiner: string;
     description: string;          // 1-2 paragraphs
     /** Domain bucket used to group libraries in surface UIs (topbar
-     *  dropdown today; could power a categorised /libraries/ index
+     *  dropdown today; could power a categorized /libraries/ index
      *  later). */
     group: LibraryGroup;
     keyTypes: KeyType[];
@@ -71,7 +71,7 @@ export const LIBRARIES: Library[] = [
             "EDID-derived screen IDs, and `<physicalId>/vs:<index>` virtual-screen " +
             "IDs. Daemon, KWin effect, KCM, and any future compositor plugin link " +
             "the same `inline` definitions, so the spelling is unambiguous and " +
-            "centralised.",
+            "centralized.",
         keyTypes: [
             { name: "WindowId",        purpose: "Helpers for the canonical `appId|instanceId` window-id format." },
             { name: "ScreenId",        purpose: "EDID parsing + screen-id construction; cached across TUs." },
@@ -92,7 +92,7 @@ export const LIBRARIES: Library[] = [
             "a leaf lib means neither engine ships a private copy and headless " +
             "geometry tests link without GUI infrastructure.",
         keyTypes: [
-            { name: "enforceMinSizes",    purpose: "Grow zones to fit per-window minimums by stealing surplus from neighbours, then resolve overlap." },
+            { name: "enforceMinSizes",    purpose: "Grow zones to fit per-window minimums by stealing surplus from neighbors, then resolve overlap." },
             { name: "clampZonesToScreen", purpose: "Position-only clamp; shifts zones to stay on screen, sizes preserved." },
             { name: "removeRectOverlaps", purpose: "Resolve residual overlap between zones after min-size growth." },
             { name: "rectToJson",         purpose: "Canonical rect-string format for D-Bus + JSON roundtrip." },
@@ -133,7 +133,7 @@ export const LIBRARIES: Library[] = [
         description:
             "The shared D-Bus surface a daemon, a compositor-side plugin such as a " +
             "KWin effect, and a settings UI all talk through. The " +
-            "`PhosphorProtocol::Service` namespace centralises the canonical " +
+            "`PhosphorProtocol::Service` namespace centralizes the canonical " +
             "`org.plasmazones.*` service and interface names. Per-interface " +
             "`*Types.h` headers own the QtCore-only enum and struct value " +
             "vocabulary (drag, window, zone, navigation, autotile, bridge); the " +
@@ -189,7 +189,7 @@ export const LIBRARIES: Library[] = [
         keyTypes: [
             { name: "WatchedDirectorySet",      purpose: "Watcher + debounce + parent-watch + race-guard mechanism." },
             { name: "IScanStrategy",            purpose: "Pluggable enumerate/parse/commit policy." },
-            { name: "DirectoryLoader",          purpose: "Flat `*.json` specialisation paired with `IDirectoryLoaderSink`." },
+            { name: "DirectoryLoader",          purpose: "Flat `*.json` specialization paired with `IDirectoryLoaderSink`." },
             { name: "MetadataPackScanStrategy", purpose: "Subdirectory-with-`metadata.json` scan strategy, templated on payload." },
             { name: "MetadataPackRegistryBase", purpose: "QObject base for registries hosting a `MetadataPackScanStrategy`." },
             { name: "ParsedEntry",              purpose: "Parse-result value type: source-path metadata plus a `std::any` payload." },
@@ -238,7 +238,7 @@ export const LIBRARIES: Library[] = [
             "QQuickItem plus scene-graph render node plus a runtime GLSL→SPIR-V " +
             "compiler, for hosting multi-pass shader effects in a Qt Quick scene. " +
             "Replaces Qt Quick's built-in `ShaderEffect`, which can't do multipass, " +
-            "custom UBOs, or include files. Specialised zone-aware variants " +
+            "custom UBOs, or include files. Specialized zone-aware variants " +
             "(`ZoneShaderNodeRhi` + `ZoneUniformExtension`) bake the overlay's " +
             "labels texture and per-zone uniform tail.",
         keyTypes: [
@@ -270,7 +270,7 @@ export const LIBRARIES: Library[] = [
             { name: "AnimatedValue<T>",      purpose: "Typed in-flight animation; pull-model `value()` reads the clock." },
             { name: "MotionSpec<T>",         purpose: "Runtime call-site bundle: profile, clock, retarget policy." },
             { name: "IMotionClock",          purpose: "Per-output pull-model clock contract." },
-            { name: "Profile / ProfileTree", purpose: "Serialisable curve+duration+stagger bundle with inheritance." },
+            { name: "Profile / ProfileTree", purpose: "Serializable curve+duration+stagger bundle with inheritance." },
             { name: "PhosphorProfileRegistry",purpose: "Process-wide hot-reloading profile registry." },
             { name: "AnimationShaderRegistry",purpose: "Transition shader-pack registry (PhosphorAnimationShaders)." },
             { name: "SurfaceAnimator",       purpose: "ISurfaceAnimator impl that wires both runtimes into phosphor-layer." },
@@ -302,7 +302,7 @@ export const LIBRARIES: Library[] = [
         keyTypes: [
             { name: "ILayoutSource",                purpose: "Canonical layout producer contract." },
             { name: "ILayoutSourceFactory",         purpose: "Builds an ILayoutSource for a given LayoutId." },
-            { name: "ILayoutSourceRegistry",        purpose: "Read-side provider catalogue with `contentsChanged`." },
+            { name: "ILayoutSourceRegistry",        purpose: "Read-side provider catalog with `contentsChanged`." },
             { name: "LayoutSourceProviderRegistry", purpose: "Process-wide \"which providers exist\" registrar." },
             { name: "CompositeLayoutSource",        purpose: "Multiplexes several ILayoutSources." },
             { name: "AlgorithmMetadata",            purpose: "Tiling algorithm self-description for picker UI." },
@@ -319,17 +319,17 @@ export const LIBRARIES: Library[] = [
             "The heart of the manual-tiling model. `Zone` is a UUID-keyed rect with " +
             "metadata; `Layout` is a collection of zones plus per-context " +
             "(screen/desktop/activity) assignment rules. `ZoneDetector` resolves " +
-            "cursor-to-zone. `LayoutRegistry` is the concrete catalogue + " +
+            "cursor-to-zone. `LayoutRegistry` is the concrete catalog + " +
             "assignment store implementing both `IZoneLayoutRegistry` and the " +
             "`ILayoutSourceRegistry` provider contract; `ZonesLayoutSource` " +
             "publishes manual layouts to the rest of the stack via " +
-            "`ILayoutSource`. JSON persistence uses normalised 0..1 coordinates so " +
+            "`ILayoutSource`. JSON persistence uses normalized 0..1 coordinates so " +
             "the same layout works on any screen size.",
         keyTypes: [
             { name: "Zone",                       purpose: "Rect, UUID id, label, appearance." },
             { name: "Layout",                     purpose: "Collection of zones plus app-rule auto-snap mappings." },
             { name: "IZoneDetector / ZoneDetector",purpose: "Cursor-to-zone resolver with adjacency-graph navigation." },
-            { name: "IZoneLayoutRegistry",        purpose: "Catalogue contract: enumerate, mutate, set active layout." },
+            { name: "IZoneLayoutRegistry",        purpose: "Catalog contract: enumerate, mutate, set active layout." },
             { name: "LayoutRegistry",             purpose: "Concrete IZoneLayoutRegistry + per-context assignment store." },
             { name: "ZonesLayoutSource",          purpose: "ILayoutSource adapter for manual layouts." },
             { name: "ZoneHighlighter",            purpose: "Overlay highlight state machine (hover/drag/snap-flash)." },
@@ -355,7 +355,7 @@ export const LIBRARIES: Library[] = [
             "written against the `pluau` standard library. There are no hard-coded " +
             "C++ geometry algorithms. `ScriptedAlgorithmLoader` discovers and " +
             "hot-reloads `*.luau` files; `AlgorithmRegistry` is the concrete " +
-            "catalogue. The Luau host (read-only sandbox, watchdog, marshalling) " +
+            "catalog. The Luau host (read-only sandbox, watchdog, marshalling) " +
             "lives in `phosphor-scripting`. `TilingState` tracks per-screen window " +
             "order + master count + split tree and implements `IPlacementState`. " +
             "`AutotileLayoutSource` is the `ILayoutSource` adapter. The runtime " +
@@ -364,7 +364,7 @@ export const LIBRARIES: Library[] = [
             { name: "TilingAlgorithm",       purpose: "Abstract base; calculateZones(TilingParams) → QVector<QRect>." },
             { name: "LuauTileAlgorithm",     purpose: "The concrete TilingAlgorithm; delegates to a Luau script." },
             { name: "ScriptedAlgorithmLoader",purpose: "Discovers *.luau files, validates names, registers + hot-reloads them." },
-            { name: "AlgorithmRegistry",     purpose: "Concrete catalogue of registered LuauTileAlgorithms." },
+            { name: "AlgorithmRegistry",     purpose: "Concrete catalog of registered LuauTileAlgorithms." },
             { name: "TilingState",           purpose: "Per-screen state implementing IPlacementState." },
             { name: "AutotileLayoutSource",  purpose: "ILayoutSource adapter wrapping the registry." },
             { name: "AutotilePreviewRender", purpose: "Paint-a-thumbnail helper for the algorithm picker." },
@@ -394,7 +394,7 @@ export const LIBRARIES: Library[] = [
             { name: "IPlacementState",       purpose: "Read-only per-screen state contract." },
             { name: "PlacementEngineBase",   purpose: "Base class implementing the universal window-state FSM." },
             { name: "IWindowTrackingService",purpose: "Cross-engine shared store for assignments and float state." },
-            { name: "IWindowRegistry",       purpose: "Window-id canonicaliser + appId-from-instance lookup." },
+            { name: "IWindowRegistry",       purpose: "Window-id canonicalizer + appId-from-instance lookup." },
             { name: "NavigationContext",     purpose: "(windowId, screenId) target for an intent." },
         ],
         deps: ["QtCore", "QtGui", "phosphor-geometry", "phosphor-identity"],
@@ -443,7 +443,7 @@ export const LIBRARIES: Library[] = [
         description:
             "Implements `IPlacementEngine` for screens running Scrolling mode. " +
             "Windows form columns on an endless strip and the screen is a viewport " +
-            "onto it, so opening a window slides its neighbours aside and scrolls " +
+            "onto it, so opening a window slides its neighbors aside and scrolls " +
             "the view instead of resizing them. The engine owns column widths and " +
             "their preset cycles, whether a column stacks its windows or tabs " +
             "them, consume-and-expel between columns, focus centering policies, " +
@@ -930,7 +930,7 @@ export const LIBRARIES: Library[] = [
         group: "Foundations",
         oneLiner: "Factory-by-name registry and plugin loader for shell extension seams.",
         description:
-            "Generalises the per-domain registry pattern into one `Registry<T>` " +
+            "Generalizes the per-domain registry pattern into one `Registry<T>` " +
             "template the shell instantiates once per UI seam: bar widgets, " +
             "control-center tiles, launcher providers, OSDs, and desktop widgets. " +
             "Built-ins register explicitly at the composition root, with no " +
@@ -1087,7 +1087,7 @@ export const LIBRARIES: Library[] = [
         description:
             "The single coordinator every transient surface routes through: control " +
             "center, launcher, calendar, notification history, OSDs, and tray menus. " +
-            "Centralising layer-shell creation, focus arbitration, screen affinity, " +
+            "Centralizing layer-shell creation, focus arbitration, screen affinity, " +
             "exclusive zones, and dismiss-on-focus-loss avoids two popups fighting " +
             "over a Wayland grab. The arbitration state machine lives in " +
             "`PopoutController`, while surface creation hides behind an injected " +
@@ -1126,7 +1126,7 @@ export const LIBRARIES: Library[] = [
         keyTypes: [
             { name: "ApplicationController", purpose: "Top-level orchestrator: page registry, staging domains, global dirty flag, batched apply/discard." },
             { name: "StagingDomain",         purpose: "Abstract unit of staged edits: `isDirty()`, `apply()`, `discard()`, `resetToDefaults()`, with async result signals." },
-            { name: "PageRegistry",          purpose: "Tree-structured catalogue of registered pages driving the sidebar and breadcrumbs." },
+            { name: "PageRegistry",          purpose: "Tree-structured catalog of registered pages driving the sidebar and breadcrumbs." },
             { name: "SearchController",       purpose: "Ranked, typo-tolerant settings search over pages, authored anchors, and dynamic providers." },
         ],
         deps: ["QtCore", "QtDBus", "QtGui", "QtQml", "QtQuick"],
@@ -1491,7 +1491,7 @@ export const LIBRARIES: Library[] = [
         ],
         deps: ["QtCore", "QtGui", "phosphor-shaders", "phosphor-registry", "phosphor-fsloader"],
         seeAlso: [
-            { slug: "surface", reason: "Window shader family this one is modelled on; same pack registry and parameter mechanism." },
+            { slug: "surface", reason: "Window shader family this one is modeled on; same pack registry and parameter mechanism." },
             { slug: "shaders", reason: "Supplies `BaseUniforms` and the `IUniformExtension` contract the preview tail builds on." },
         ],
     },
@@ -1582,7 +1582,7 @@ export const LIBRARIES: Library[] = [
             "latch locally: `active` follows the service, and a toggle only asks " +
             "the service to change.",
         keyTypes: [
-            { name: "ControlCenter", purpose: "Rail list and detail routing: materialises tiles from a provider, one detail view at a time." },
+            { name: "ControlCenter", purpose: "Rail list and detail routing: materializes tiles from a provider, one detail view at a time." },
             { name: "Tile",          purpose: "Chrome for a toggle: icon, label, live readout, and a 2 px underline that shows the state." },
             { name: "SliderTile",    purpose: "Chrome for a range such as volume or brightness, where the underline is the slider." },
             { name: "DetailPanel",   purpose: "Drill-in view with a back affordance; the tile supplies its content." },
@@ -1672,7 +1672,7 @@ export const LIBRARIES: Library[] = [
             "show while no session lock is held. `LockScreen` is one output's " +
             "content: every window of that screen's placement map drawn at 1:1 as " +
             "a static spectrum outline, with the clock, date, and password field " +
-            "placed in the largest empty region of the map, or centred when there " +
+            "placed in the largest empty region of the map, or centered when there " +
             "is no room. One `LockController` holds the single password behind " +
             "every screen, so whichever output has keyboard focus feeds the same " +
             "field. Authentication is not in this library: the shell hands " +
@@ -1763,7 +1763,7 @@ export const LIBRARIES: Library[] = [
             "The `Phosphor.Power` QML module holds `PowerMenu`, the panel the " +
             "shell opens as a modal popout. The shell creates the surface and " +
             "paints the scrim; this module draws only the panel on it. The six " +
-            "session actions are words in a column on one screen edge, coloured by " +
+            "session actions are words in a column on one screen edge, colored by " +
             "how destructive they are, each with a one-letter shortcut, and a " +
             "selection line on the edge slides between them. The column sits on " +
             "the edge the menu was summoned from, so a menu opened from the bar's " +
@@ -1771,7 +1771,7 @@ export const LIBRARIES: Library[] = [
             "restart, and shut down take two presses: the first arms the action " +
             "and starts a 3 s countdown, the second confirms. Lock is selected by " +
             "default. Availability comes from logind through a `SessionHost`, and " +
-            "an action logind will not perform is hidden rather than greyed out.",
+            "an action logind will not perform is hidden rather than grayed out.",
         keyTypes: [
             { name: "PowerMenu", purpose: "The session menu panel: action column, selection line, two-press confirm for destructive actions." },
         ],

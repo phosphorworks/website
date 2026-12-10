@@ -97,7 +97,7 @@ const OPERATORS: { wire: string; note: string }[] = [
                 Settings apply everywhere. Rules are how you make an
                 exception: send your terminal to a zone on open, keep a
                 video player out of tiling entirely, drop the gaps on one
-                monitor, or give a single application its own border colour.
+                monitor, or give a single application its own border color.
                 A rule is a <strong>match</strong> and a list of
                 <strong>actions</strong>, and both halves are richer than a
                 per-app list.
@@ -165,7 +165,7 @@ const OPERATORS: { wire: string; note: string }[] = [
         <div class="table-scroll">
             <table class="ref-table">
                 <thead>
-                    <tr><th scope="col">Operator</th><th scope="col">Behaviour</th></tr>
+                    <tr><th scope="col">Operator</th><th scope="col">Behavior</th></tr>
                 </thead>
                 <tbody>
                     {OPERATORS.map(o => (
@@ -200,7 +200,7 @@ const OPERATORS: { wire: string; note: string }[] = [
             <strong>window</strong>. A handful describe a
             <strong>context</strong> instead: the screen, the virtual
             desktop, the activity, the current mode and layout, the screen's
-            orientation, and the colour scheme. Those are present even when
+            orientation, and the color scheme. Those are present even when
             no window is involved.
         </p>
         <p>
@@ -234,9 +234,9 @@ const OPERATORS: { wire: string; note: string }[] = [
         <p>
             So a lower-priority rule is not skipped when a higher-priority
             one matches. It still fills every slot the winner left empty. A
-            high-priority rule that sets only a border colour and a
+            high-priority rule that sets only a border color and a
             general-purpose rule that sets gaps and opacity will both apply,
-            with the border colour coming from the first and everything else
+            with the border color coming from the first and everything else
             from the second. Rules layer rather than replace each other.
         </p>
         <p>
@@ -296,7 +296,7 @@ const OPERATORS: { wire: string; note: string }[] = [
             <li>
                 <strong>Overlay and effects</strong>
                 <span class="muted">
-                    Override the overlay shader, its colours and opacity, or
+                    Override the overlay shader, its colors and opacity, or
                     the animation shader, timing, and curve.
                 </span>
             </li>
@@ -304,7 +304,7 @@ const OPERATORS: { wire: string; note: string }[] = [
                 <strong>Mode-specific</strong>
                 <span class="muted">
                     The tiling knobs (master count, split ratio, insert and
-                    overflow behaviour) and the large scrolling family
+                    overflow behavior) and the large scrolling family
                     covering column width, the tab indicator, and the drop
                     indicator.
                 </span>

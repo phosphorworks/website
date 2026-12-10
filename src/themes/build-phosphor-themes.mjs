@@ -18,7 +18,7 @@
 // when the brand rose-rose-rose deepens or the surface lightens
 // the theme follows automatically.
 //
-// Token colours mirror the values in src/data/palette.ts so we
+// Token colors mirror the values in src/data/palette.ts so we
 // don't have a second source of truth to keep in sync.  If you
 // change a hex here, mirror it there (and vice versa).
 
@@ -212,7 +212,7 @@ function buildTheme(name, type) {
 
     // Markup italic / bold are pure font-style overrides (no
     // foreground change).  Keep them after the named-role tokens so
-    // they layer on top of any inherited colour.
+    // they layer on top of any inherited color.
     tokenColors.push(
         { scope: ["markup.italic"], settings: { fontStyle: "italic" } },
         { scope: ["markup.bold"],   settings: { fontStyle: "bold"   } },

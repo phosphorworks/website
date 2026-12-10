@@ -225,14 +225,14 @@ const toc = extractGuideHeadings(import.meta.url);
             at load time and fed through QRhi, so the same source runs on the OpenGL,
             Vulkan, and Metal backends. You write <strong>one of three entrypoints</strong>.
             For the first two, the harness injects the version directive,
-            <code>#include &lt;common.glsl&gt;</code>, the vertex inputs, the colour
+            <code>#include &lt;common.glsl&gt;</code>, the vertex inputs, the color
             output, and a generated <code>main()</code> — you only add any extra
             includes (audio, multipass, textures, depth, wallpaper) yourself.
         </p>
 
         <h3 id="pzone">pZone — per-zone (preferred)</h3>
         <p>
-            Return the colour for one zone; the generated <code>main()</code> loops over
+            Return the color for one zone; the generated <code>main()</code> loops over
             every active zone, fills a <code>ZoneCtx</code>, alpha-composites your
             results back-to-front, and finishes with <code>clampFragColor</code>. Return
             <strong>straight (non-premultiplied)</strong> RGBA — the harness premultiplies.
@@ -298,7 +298,7 @@ void main() {
         <ul>
             <li><code>vTexCoord</code> is in [0, 1] with Qt's Y-down orientation (Y=0 at top).</li>
             <li><code>vFragCoord</code> is in pixels with Y=0 at top.</li>
-            <li><code>clampFragColor()</code> clamps the colour, folds in <code>qt_Opacity</code>, and premultiplies alpha. Qt Quick and Wayland compositors expect premultiplied output. The <code>pZone</code> / <code>pImage</code> harness applies it for you.</li>
+            <li><code>clampFragColor()</code> clamps the color, folds in <code>qt_Opacity</code>, and premultiplies alpha. Qt Quick and Wayland compositors expect premultiplied output. The <code>pZone</code> / <code>pImage</code> harness applies it for you.</li>
         </ul>
 
         <h2 id="uniforms">Uniform block</h2>

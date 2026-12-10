@@ -219,6 +219,6 @@ OUTPUT_LANGUAGE        = English
 # ── Project-specific aliases ────────────────────────────────────────────────
 # PlasmaZones headers use a few bespoke doc tags that Doxygen doesn't know
 # about out of the box; map them to plain \par sections so they render as
-# labelled paragraphs instead of spamming "unknown command" warnings.
+# labeled paragraphs instead of spamming "unknown command" warnings.
 ALIASES                = "key=\par Lookup key:^^" \
                          "builtinId=\par Built-in ID:^^"

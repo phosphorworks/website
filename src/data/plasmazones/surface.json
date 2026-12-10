@@ -14,7 +14,7 @@
   {
     "id": "fireflies",
     "name": "Fireflies",
-    "description": "A handful of soft glowing sparks drifting around the window in the clear margin outside its frame, each blinking on its own rhythm. The swarm dims when the surface loses focus. Count, spark size, drift range, drift speed and the two spark colours are this pack's own parameters.",
+    "description": "A handful of soft glowing sparks drifting around the window in the clear margin outside its frame, each blinking on its own rhythm. The swarm dims when the surface loses focus. Count, spark size, drift range, drift speed and the two spark colors are this pack's own parameters.",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Ambience",
@@ -27,7 +27,7 @@
   {
     "id": "glow",
     "name": "Glow",
-    "description": "A soft coloured halo that hugs the surface's edge, brightest against the window and fading out over the glow size. It follows the frame's corners, rounded or squared, and draws only where the surface is not fully opaque, so a window with a see-through body picks up a little of it near the edge. It dims when the surface loses focus.",
+    "description": "A soft colored halo that hugs the surface's edge, brightest against the window and fading out over the glow size. It follows the frame's corners, rounded or squared, and draws only where the surface is not fully opaque, so a window with a see-through body picks up a little of it near the edge. It dims when the surface loses focus.",
     "author": "PlasmaZones",
     "version": "1.3",
     "category": "Ambience",
@@ -39,7 +39,7 @@
   {
     "id": "opacity-tint",
     "name": "Opacity and Tint",
-    "description": "Fades the window's surface and can wash it with a colour of your choice. Opacity dims the whole surface, while the tint blends it toward the tint colour by the amount you set. Leave the tint strength at zero for a plain fade.",
+    "description": "Fades the window's surface and can wash it with a color of your choice. Opacity dims the whole surface, while the tint blends it toward the tint color by the amount you set. Leave the tint strength at zero for a plain fade.",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Ambience",
@@ -50,7 +50,7 @@
   {
     "id": "phosphor-motes",
     "name": "Phosphor Motes",
-    "description": "The window sheds embers of luminous dust from its own frame. Each mote is born on an edge and drifts straight out from it through the clear margin, so the dust radiates evenly in every direction, trailing its own path history back toward the frame. Near motes are larger, brighter and faster than far ones, a few flare into rare bright embers, and a fine halo of twinkling micro dust hugs the frame. Colour burns through the brand gradient over each mote's life, born cyan at the frame and fading out rose at the end of its drift. The dust dims when the surface loses focus.",
+    "description": "The window sheds embers of luminous dust from its own frame. Each mote is born on an edge and drifts straight out from it through the clear margin, so the dust radiates evenly in every direction, trailing its own path history back toward the frame. Near motes are larger, brighter and faster than far ones, a few flare into rare bright embers, and a fine halo of twinkling micro dust hugs the frame. Color burns through the brand gradient over each mote's life, born cyan at the frame and fading out rose at the end of its drift. The dust dims when the surface loses focus.",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Ambience",
@@ -126,7 +126,7 @@
   {
     "id": "duotone",
     "name": "Duotone",
-    "description": "The scene behind the window is blurred and then remapped onto a two-colour gradient by brightness, for the concert-poster look. The darkest parts of the scene take the shadow colour and the brightest take the highlight colour. It shows through wherever the window itself is translucent, and the Content opacity parameter sets how much of the window content stays visible over the gradient.",
+    "description": "The scene behind the window is blurred and then remapped onto a two-color gradient by brightness, for the concert-poster look. The darkest parts of the scene take the shadow color and the brightest take the highlight color. It shows through wherever the window itself is translucent, and the Content opacity parameter sets how much of the window content stays visible over the gradient.",
     "author": "PlasmaZones",
     "version": "1.3",
     "category": "Blur",
@@ -157,7 +157,7 @@
   {
     "id": "frosted-glass",
     "name": "Frosted Glass",
-    "description": "A frosted panel over a real blur. The scene behind the surface is blurred and tinted by a slowly turning two-colour gradient. A crystalline grain and a soft vignette sit on top. Where nothing sits behind the surface it falls back to the original translucent gradient slab. The Content opacity parameter sets how much of the window content stays visible over the pane.",
+    "description": "A frosted panel over a real blur. The scene behind the surface is blurred and tinted by a slowly turning two-color gradient. A crystalline grain and a soft vignette sit on top. Where nothing sits behind the surface it falls back to the original translucent gradient slab. The Content opacity parameter sets how much of the window content stays visible over the pane.",
     "author": "PlasmaZones",
     "version": "1.3",
     "category": "Blur",
@@ -189,7 +189,7 @@
   {
     "id": "glass",
     "name": "Glass",
-    "description": "A pane of glass over the scene behind the window. The backdrop is blurred and bends toward the edges like a bevelled lens, with slight colour fringing and a soft rim light. It shows through wherever the window itself is translucent, and the Content opacity parameter sets how much of the window content stays visible over the glass.",
+    "description": "A pane of glass over the scene behind the window. The backdrop is blurred and bends toward the edges like a beveled lens, with slight color fringing and a soft rim light. It shows through wherever the window itself is translucent, and the Content opacity parameter sets how much of the window content stays visible over the glass.",
     "author": "PlasmaZones",
     "version": "1.3",
     "category": "Blur",
@@ -220,7 +220,7 @@
   {
     "id": "mosaic",
     "name": "Mosaic",
-    "description": "The scene behind the window is pixelated into coarse cells rather than blurred, for the privacy-glass look. Its colours still show through, and at anything but the smallest cell sizes nothing behind it is readable. It shows through wherever the window itself is translucent, and the Content opacity parameter sets how much of the window content stays visible over the mosaic.",
+    "description": "The scene behind the window is pixelated into coarse cells rather than blurred, for the privacy-glass look. Its colors still show through, and at anything but the smallest cell sizes nothing behind it is readable. It shows through wherever the window itself is translucent, and the Content opacity parameter sets how much of the window content stays visible over the mosaic.",
     "author": "PlasmaZones",
     "version": "1.3",
     "category": "Blur",
@@ -295,7 +295,7 @@
   {
     "id": "rippled-glass",
     "name": "Rippled Glass",
-    "description": "A pane of rippled glass over the scene behind the window. The blurred backdrop warps across the whole pane under a drifting watery distortion, with slight colour fringing and soft highlights along the ripples. It shows through wherever the window itself is translucent, and the Content opacity parameter sets how much of the window content stays visible over the ripples.",
+    "description": "A pane of rippled glass over the scene behind the window. The blurred backdrop warps across the whole pane under a drifting watery distortion, with slight color fringing and soft highlights along the ripples. It shows through wherever the window itself is translucent, and the Content opacity parameter sets how much of the window content stays visible over the ripples.",
     "author": "PlasmaZones",
     "version": "1.3",
     "category": "Blur",
@@ -327,7 +327,7 @@
   {
     "id": "border-audio",
     "name": "Audio Border",
-    "description": "A rounded border that pulses with the music. The bass energy pushes the border toward a pulse colour and brightens it on each beat. It reacts on window borders, OSDs and popups whenever the audio visualizer is turned on, and stays a plain static frame when it is off.",
+    "description": "A rounded border that pulses with the music. The bass energy pushes the border toward a pulse color and brightens it on each beat. It reacts on window borders, OSDs and popups whenever the audio visualizer is turned on, and stays a plain static frame when it is off.",
     "author": "PlasmaZones",
     "version": "1.1",
     "category": "Borders",
@@ -351,7 +351,7 @@
   {
     "id": "border-circuit",
     "name": "Circuit Border",
-    "description": "Rounded corners and a window border textured as a hex circuit, with bright data pulses travelling around the band over a dim base grid. The cells flicker faintly and the whole band dims when the surface loses focus.",
+    "description": "Rounded corners and a window border textured as a hex circuit, with bright data pulses traveling around the band over a dim base grid. The cells flicker faintly and the whole band dims when the surface loses focus.",
     "author": "PlasmaZones",
     "version": "1.1",
     "category": "Borders",
@@ -363,7 +363,7 @@
   {
     "id": "border-double",
     "name": "Double Border",
-    "description": "Rounded corners with two concentric border lines separated by a clear gap, each with its own width and colour. The lines dim when the surface loses focus.",
+    "description": "Rounded corners with two concentric border lines separated by a clear gap, each with its own width and color. The lines dim when the surface loses focus.",
     "author": "PlasmaZones",
     "version": "1.1",
     "category": "Borders",
@@ -374,7 +374,7 @@
   {
     "id": "border-gradient",
     "name": "Gradient Border",
-    "description": "Rounded corners and a window border coloured by a still two-colour gradient across the frame. The gradient direction is set in degrees, and the band dims when the surface loses focus.",
+    "description": "Rounded corners and a window border colored by a still two-color gradient across the frame. The gradient direction is set in degrees, and the band dims when the surface loses focus.",
     "author": "PlasmaZones",
     "version": "1.1",
     "category": "Borders",
@@ -409,7 +409,7 @@
   {
     "id": "border-pulse",
     "name": "Pulse Border",
-    "description": "Rounded corners and a window border that breathes between two colours on a smooth cycle, with an optional brightness dip at the low end. The pulse dims when the surface loses focus.",
+    "description": "Rounded corners and a window border that breathes between two colors on a smooth cycle, with an optional brightness dip at the low end. The pulse dims when the surface loses focus.",
     "author": "PlasmaZones",
     "version": "1.1",
     "category": "Borders",
@@ -421,7 +421,7 @@
   {
     "id": "border-rgb",
     "name": "RGB Cycle",
-    "description": "Rounded corners and a window border painted as a full colour wheel wrapped around the frame, slowly rotating. The classic gaming-rig ring. Set the speed to zero for a still rainbow.",
+    "description": "Rounded corners and a window border painted as a full color wheel wrapped around the frame, slowly rotating. The classic gaming-rig ring. Set the speed to zero for a still rainbow.",
     "author": "PlasmaZones",
     "version": "1.1",
     "category": "Borders",
@@ -433,7 +433,7 @@
   {
     "id": "border-sweep",
     "name": "Sweep Border",
-    "description": "Rounded corners and a window border with a moving colour sweep. Two colours circulate around the border band, and the sweep dims when the surface loses focus.",
+    "description": "Rounded corners and a window border with a moving color sweep. Two colors circulate around the border band, and the sweep dims when the surface loses focus.",
     "author": "PlasmaZones",
     "version": "1.1",
     "category": "Borders",
@@ -445,7 +445,7 @@
   {
     "id": "focus-fade",
     "name": "Focus Fade",
-    "description": "Washes out the window itself while it is unfocused, so the focused window stands out at a glance. Unfocused windows lose saturation, darken slightly and can take an optional tint. The focused window passes through untouched. Desaturation, dimming, tint strength and the tint colour are this pack's own parameters.",
+    "description": "Washes out the window itself while it is unfocused, so the focused window stands out at a glance. Unfocused windows lose saturation, darken slightly and can take an optional tint. The focused window passes through untouched. Desaturation, dimming, tint strength and the tint color are this pack's own parameters.",
     "author": "PlasmaZones",
     "version": "1.0",
     "category": "Focus",

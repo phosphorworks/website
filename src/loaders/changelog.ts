@@ -23,7 +23,7 @@
 //      `Added` / `Changed` / `Fixed` dominate, but older releases also
 //      use `Improved`, `Performance`, `Features`, `Breaking Changes`,
 //      and `Migration Notes (Packagers)`.  They are recorded as-is
-//      rather than normalised into a fixed enum, so a heading nobody
+//      rather than normalized into a fixed enum, so a heading nobody
 //      anticipated still surfaces instead of vanishing.
 
 import fs from "node:fs";

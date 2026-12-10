@@ -134,7 +134,7 @@ return pluau.algorithm {
                 <tr><td><code>supportsMasterCount</code></td><td><code>boolean</code></td><td>Exposes the "master count" control; sets <code>ctx.masterCount</code>.</td></tr>
                 <tr><td><code>supportsSplitRatio</code></td><td><code>boolean</code></td><td>Exposes the split-ratio slider; sets <code>ctx.splitRatio</code>.</td></tr>
                 <tr><td><code>defaultSplitRatio</code></td><td><code>number</code></td><td>Initial split ratio, clamped to <code>[pluau.MIN_SPLIT, pluau.MAX_SPLIT]</code>.</td></tr>
-                <tr><td><code>supportsMinSizes</code></td><td><code>boolean</code></td><td>Honours per-window minimum sizes (defaults to <code>true</code>; set <code>false</code> for cluster/tatami-style layouts).</td></tr>
+                <tr><td><code>supportsMinSizes</code></td><td><code>boolean</code></td><td>Honors per-window minimum sizes (defaults to <code>true</code>; set <code>false</code> for cluster/tatami-style layouts).</td></tr>
                 <tr><td><code>supportsMemory</code></td><td><code>boolean</code></td><td>Uses the persistent split tree + add/remove hooks. Unlocks <code>ctx.tree</code> — see <a href="#memory">memory</a>.</td></tr>
                 <tr><td><code>supportsScriptState</code></td><td><code>boolean</code></td><td>Persists an opaque <code>ctx.state</code> table across retiles (non-tree memory). Required for resize hooks that store layout state — see <a href="#resize">resize</a>.</td></tr>
                 <tr><td><code>producesOverlappingZones</code></td><td><code>boolean</code></td><td>Zones may overlap (stacking / deck layouts).</td></tr>
@@ -446,7 +446,7 @@ end,`} />
             of fractions), set <code>metadata.supportsScriptState = true</code> and
             return any other keys from <code>onWindowResized</code>. Those keys become
             <code>ctx.state</code> on the next tile, persisted across retiles. Read
-            <code>ctx.state</code> in <code>tile</code> to honour the stored fractions,
+            <code>ctx.state</code> in <code>tile</code> to honor the stored fractions,
             and fall back to defaults when it is absent. The built-in
             <code>aligned-grid</code> algorithm is the canonical example — it stores
             <code>colFractions</code> / <code>rowFractions</code> and updates them when a

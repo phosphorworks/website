@@ -44,7 +44,7 @@ export interface BrandSwatch {
 // View-side labels for each brand swatch. The TOML's [brand] block
 // only carries the dark hex (the literal SVG gradient stops); the
 // light counterparts are hand-tuned and live here alongside the
-// tailwind aliases users recognise.
+// tailwind aliases users recognize.
 const BRAND_LABELS: Array<{
     name: string;
     tomlKey: string;

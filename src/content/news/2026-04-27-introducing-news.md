@@ -15,7 +15,7 @@ material lives here.
 ## What goes here
 
 - **Releases.** Each tagged build of PlasmaZones (and notable library
-  cuts) gets a post summarising what changed, with a link out to the
+  cuts) gets a post summarizing what changed, with a link out to the
   full GitHub release for the binary diff.
 - **Announcements.** New libraries joining the suite, packaging news
   (AUR / Flatpak / COPR landings), Plasma version compatibility shifts.

@@ -891,7 +891,7 @@ dl.deprecated .tt {
 /* Side-nav arrow hover picks up the cyan brand accent */
 .arrow:hover { color: #22D3EE !important; }
 
-/* Compound template params de-emphasised — PhosphorFoo<Bar> shows the
+/* Compound template params de-emphasized — PhosphorFoo<Bar> shows the
    <Bar> part slightly dimmer so the concrete type reads first */
 .compoundTemplParams { opacity: 0.7; }
 

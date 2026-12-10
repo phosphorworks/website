@@ -169,8 +169,8 @@ const STATIC_PAGES: Record<string, OgPage> = {
 };
 
 // Per-library cards — auto-generated so a new entry in LIBRARIES
-// gets a recognisable share image with no further wiring.
-// App landing cards come from the suite catalogue.  PlasmaZones keeps
+// gets a recognizable share image with no further wiring.
+// App landing cards come from the suite catalog.  PlasmaZones keeps
 // its hand-written card above.
 for (const app of APPS) {
     const slug = app.href.replace(/^\/|\/$/g, "");
@@ -192,7 +192,7 @@ for (const lib of LIBRARIES) {
 }
 
 // Cache the merged registry across calls within a single Astro
-// build/dev session.  getCollection is cheap (memoised by Astro
+// build/dev session.  getCollection is cheap (memoized by Astro
 // itself) but BaseLayout calls this on every page render, so we
 // also avoid rebuilding the merged object dozens of times.
 let cached: Record<string, OgPage> | null = null;
