@@ -17,7 +17,7 @@
             "sequenceMode": 1,
             "staggerInterval": 40
           },
-          "description": "The active motion profile, holding its easing curve, duration, stagger interval, and sequence mode. The animations page writes this, so it is not meant to be edited by hand.",
+          "description": "The active motion profile: easing curve, duration, stagger interval and sequence mode. The animations page writes this, so it is not meant to be edited by hand.",
           "key": "Profile",
           "type": "QVariantMap"
         },
@@ -26,6 +26,32 @@
           "description": "Per-context overrides of which animation shader each transition uses. The animations page writes this, so it is not meant to be edited by hand.",
           "key": "ShaderProfileTree",
           "type": "QVariantMap"
+        },
+        {
+          "default": {},
+          "description": "Per-context overrides of animation timing: each context's easing curve and duration. The animations page writes this, so it is not meant to be edited by hand.",
+          "key": "MotionProfileTree",
+          "type": "QVariantMap"
+        },
+        {
+          "choices": [
+            {
+              "token": "always",
+              "value": "always"
+            },
+            {
+              "token": "covered",
+              "value": "covered"
+            },
+            {
+              "token": "revealed",
+              "value": "revealed"
+            }
+          ],
+          "default": "always",
+          "description": "When the Focused animation plays, and on which part of the window. It can play on every focus change, or only when a window comes to the front over a window that covered it. In the last case it can play on the whole window or only on the part that was covered. Any other value means the default, which plays on every focus change.",
+          "key": "FocusedMode",
+          "type": "QString"
         }
       ]
     },
@@ -74,7 +100,7 @@
             "baseline": {},
             "overrides": []
           },
-          "description": "The decoration profiles themselves, as a baseline set plus per-window overrides. The decorations page writes this, so it is not meant to be edited by hand.",
+          "description": "The decoration profiles themselves, as a baseline set plus overrides for each kind of surface. The decorations page writes this, so it is not meant to be edited by hand.",
           "key": "DecorationProfileTree",
           "type": "QVariantMap"
         }
@@ -107,13 +133,19 @@
         },
         {
           "default": 1,
-          "description": "Resolution the blur passes render at, relative to the window. Below 1 is cheaper and softer, above 1 is sharper and costs more.",
+          "description": "Resolution the blur passes render at, relative to the window. Below 1 is cheaper and softer. Above 1 is sharper and costs more.",
           "key": "BlurScaleMultiplier",
           "range": {
             "max": 2,
             "min": 0.25
           },
           "type": "double"
+        },
+        {
+          "default": true,
+          "description": "Draw no decorations on a monitor while a window on it is fullscreen. Other monitors keep theirs.",
+          "key": "SuppressWhileFullscreen",
+          "type": "bool"
         }
       ]
     },
@@ -145,6 +177,21 @@
             "min": 0
           },
           "type": "int"
+        }
+      ]
+    },
+    {
+      "group": "Editor.Background",
+      "keys": [
+        {
+          "default": 0.7,
+          "description": "How opaque the layout editor's background is. Lower values let more of the desktop and its windows show through behind the zones.",
+          "key": "Opacity",
+          "range": {
+            "max": 1,
+            "min": 0
+          },
+          "type": "double"
         }
       ]
     },
@@ -214,7 +261,7 @@
           "description": "Horizontal grid spacing, as a fraction of the screen width.",
           "key": "IntervalX",
           "range": {
-            "max": 1,
+            "max": 0.5,
             "min": 0.01
           },
           "type": "double"
@@ -224,7 +271,7 @@
           "description": "Vertical grid spacing, as a fraction of the screen height.",
           "key": "IntervalY",
           "range": {
-            "max": 1,
+            "max": 0.5,
             "min": 0.01
           },
           "type": "double"
@@ -240,12 +287,6 @@
     {
       "group": "Exclusions",
       "keys": [
-        {
-          "default": true,
-          "description": "Leave dialogs, popups, and toolbars where they are instead of placing them.",
-          "key": "TransientWindows",
-          "type": "bool"
-        },
         {
           "default": 200,
           "description": "Windows narrower than this are left alone by every placement mode. Zero turns the width threshold off.",
@@ -276,7 +317,7 @@
           "description": "Space between neighboring windows.",
           "key": "Inner",
           "range": {
-            "max": 50,
+            "max": 200,
             "min": 0
           },
           "type": "int"
@@ -286,7 +327,7 @@
           "description": "Space between the windows and the edges of the screen. Ignored when per-side outer gaps are on.",
           "key": "Outer",
           "range": {
-            "max": 50,
+            "max": 200,
             "min": 0
           },
           "type": "int"
@@ -302,7 +343,7 @@
           "description": "Outer gap along the top edge of the screen. Only applies when per-side outer gaps are on.",
           "key": "Top",
           "range": {
-            "max": 50,
+            "max": 200,
             "min": 0
           },
           "type": "int"
@@ -312,7 +353,7 @@
           "description": "Outer gap along the bottom edge of the screen. Only applies when per-side outer gaps are on.",
           "key": "Bottom",
           "range": {
-            "max": 50,
+            "max": 200,
             "min": 0
           },
           "type": "int"
@@ -322,7 +363,7 @@
           "description": "Outer gap along the left edge of the screen. Only applies when per-side outer gaps are on.",
           "key": "Left",
           "range": {
-            "max": 50,
+            "max": 200,
             "min": 0
           },
           "type": "int"
@@ -332,10 +373,95 @@
           "description": "Outer gap along the right edge of the screen. Only applies when per-side outer gaps are on.",
           "key": "Right",
           "range": {
-            "max": 50,
+            "max": 200,
             "min": 0
           },
           "type": "int"
+        }
+      ]
+    },
+    {
+      "group": "Gestures",
+      "keys": [
+        {
+          "default": true,
+          "description": "Enable touchpad swipe, pinch, and hold gestures across placement modes.",
+          "key": "Enabled",
+          "type": "bool"
+        },
+        {
+          "default": true,
+          "description": "Move the scrolling strip with your fingers during continuous panning.",
+          "key": "NaturalScroll",
+          "type": "bool"
+        },
+        {
+          "default": 80,
+          "description": "Swipe travel distance in pixels that triggers a discrete gesture.",
+          "key": "SwipeThreshold",
+          "range": {
+            "max": 400,
+            "min": 20
+          },
+          "type": "double"
+        },
+        {
+          "default": 0.25,
+          "description": "Relative scale fraction (0.25 equals 25%) that triggers a discrete pinch gesture.",
+          "key": "PinchThreshold",
+          "range": {
+            "max": 0.8,
+            "min": 0.08
+          },
+          "type": "double"
+        },
+        {
+          "default": 12,
+          "description": "Initial swipe travel in pixels before the gesture locks to an axis.",
+          "key": "AxisLockDeadzone",
+          "range": {
+            "max": 60,
+            "min": 2
+          },
+          "type": "double"
+        },
+        {
+          "default": 1,
+          "description": "Speed multiplier (1.0 equals 100%) for finger motion during continuous scrolling strip panning.",
+          "key": "PanSensitivity",
+          "range": {
+            "max": 4,
+            "min": 0.2
+          },
+          "type": "double"
+        },
+        {
+          "default": [
+            {
+              "action": "snap.focus_direction",
+              "direction": "any",
+              "fingers": 3,
+              "gestureType": "swipe",
+              "mode": "snap"
+            },
+            {
+              "action": "tile.focus_direction",
+              "direction": "any",
+              "fingers": 3,
+              "gestureType": "swipe",
+              "mode": "autotile"
+            },
+            {
+              "action": "scroll.pan_strip",
+              "direction": "along_axis",
+              "fingers": 3,
+              "gestureType": "swipe",
+              "mode": "scroll"
+            }
+          ],
+          "description": "Per-mode touchpad gesture bindings. An empty list disables all gesture actions.",
+          "key": "Bindings",
+          "type": "QVariantList"
         }
       ]
     },
@@ -359,6 +485,17 @@
           "description": "The order scrolling templates appear in, as a comma-separated list of template ids. Anything not listed follows in its default order.",
           "key": "ScrollingTemplateOrder",
           "type": "QString"
+        }
+      ]
+    },
+    {
+      "group": "Overlays",
+      "keys": [
+        {
+          "default": {},
+          "description": "Zone-overlay shader assignments (global baseline plus per-layout overrides). The settings app's Appearance \u2192 Overlays \u2192 Layouts page writes this, so it is not meant to be edited by hand.",
+          "key": "OverlayShaderTree",
+          "type": "QVariantMap"
         }
       ]
     },
@@ -400,26 +537,6 @@
     {
       "group": "Rendering",
       "keys": [
-        {
-          "choices": [
-            {
-              "token": "auto",
-              "value": "auto"
-            },
-            {
-              "token": "vulkan",
-              "value": "vulkan"
-            },
-            {
-              "token": "opengl",
-              "value": "opengl"
-            }
-          ],
-          "default": "auto",
-          "description": "Graphics API used for overlay rendering.",
-          "key": "Backend",
-          "type": "QString"
-        },
         {
           "default": "auto",
           "description": "GPU that draws the zone overlays and on-screen displays. Automatic lets the graphics driver decide. KWin composites window contents, so those are unaffected.",
@@ -484,7 +601,7 @@
           "type": "bool"
         },
         {
-          "default": false,
+          "default": true,
           "description": "Let a column at the screen edge keep its full size and be cut off there. Off, the column shrinks to fit, or slides away once too little of it is left. Cropping costs some efficiency in fullscreen video and games while any screen uses scrolling.",
           "key": "CropStraddlers",
           "type": "bool"
@@ -550,13 +667,13 @@
           "type": "int"
         },
         {
-          "default": "0.333,0.5,0.667",
+          "default": "0.333,0.5,0.667,0.75,1",
           "description": "The column widths the cycle-width shortcuts step through, as a comma-separated list of fractions of the work area along the strip.",
           "key": "PresetColumnWidths",
           "type": "QString"
         },
         {
-          "default": "0.333,0.5,0.667",
+          "default": "0.333,0.5,0.667,0.75,1",
           "description": "The window heights the cycle-height shortcuts step through, as a comma-separated list of fractions of the work area across the strip.",
           "key": "PresetWindowHeights",
           "type": "QString"
@@ -632,6 +749,18 @@
           "default": true,
           "description": "Focus a window when it opens.",
           "key": "FocusNewWindows",
+          "type": "bool"
+        },
+        {
+          "default": false,
+          "description": "Open a window as a tab of a column that already holds a window of the same application, instead of giving it a column of its own.",
+          "key": "GroupSameAppAsTabs",
+          "type": "bool"
+        },
+        {
+          "default": true,
+          "description": "Link a window dropped in a column's inner side band with that column. When off, side-band drops outside an existing linked column group create a standalone column.",
+          "key": "DropSideLinks",
           "type": "bool"
         },
         {
@@ -733,8 +862,14 @@
         },
         {
           "default": true,
-          "description": "Keep columns at least as wide and tall as their windows' minimum size, which can push other windows off screen.",
+          "description": "Keep columns at least as wide and tall as their windows' minimum size, and grow a column to fit a window that stays larger than it. Both can push other windows off screen.",
           "key": "RespectMinimumSize",
+          "type": "bool"
+        },
+        {
+          "default": false,
+          "description": "Center the windows in a column that does not fill the screen, rather than leaving the unused space at the end of the column.",
+          "key": "CenterShortColumns",
           "type": "bool"
         },
         {
@@ -792,13 +927,13 @@
       "keys": [
         {
           "default": true,
-          "description": "Scroll the strip when a dragged window is held near the edge of the working area.",
+          "description": "Scroll the strip when a dragged window is held near the edge of the work area.",
           "key": "Enabled",
           "type": "bool"
         },
         {
           "default": 30,
-          "description": "How close to the edge of the working area the pointer has to be before the strip can start scrolling.",
+          "description": "How close to the edge of the work area the pointer has to be before the strip can start scrolling.",
           "key": "TriggerWidth",
           "range": {
             "max": 300,
@@ -1056,7 +1191,7 @@
               "mouseButton": 0
             }
           ],
-          "description": "Modifier held while turning the wheel to move focus from column to column. Each entry is a {modifier, mouseButton} pair.",
+          "description": "Modifier or mouse button held while turning the wheel to move focus from column to column. Each entry is a {modifier, mouseButton} pair.",
           "key": "Triggers",
           "type": "QVariantList"
         }
@@ -1072,7 +1207,7 @@
               "mouseButton": 0
             }
           ],
-          "description": "Modifier held while turning the wheel to move the view along the strip without changing which column has focus. Each entry is a {modifier, mouseButton} pair.",
+          "description": "Modifier or mouse button held while turning the wheel to move the view along the strip without changing which column has focus. Each entry is a {modifier, mouseButton} pair.",
           "key": "Triggers",
           "type": "QVariantList"
         }
@@ -1378,19 +1513,19 @@
       "keys": [
         {
           "default": "Meta+Shift+E",
-          "description": "Open zone editor.",
+          "description": "Opens the zone editor.",
           "key": "OpenEditor",
           "type": "QString"
         },
         {
           "default": "Meta+Shift+P",
-          "description": "Open settings.",
+          "description": "Opens the settings app.",
           "key": "OpenSettings",
           "type": "QString"
         },
         {
           "default": "Meta+Alt+/",
-          "description": "Open the shortcut cheatsheet.",
+          "description": "Opens the shortcut cheatsheet.",
           "key": "ToggleCheatsheet",
           "type": "QString"
         },
@@ -1510,19 +1645,19 @@
         },
         {
           "default": "Meta+Alt+Return",
-          "description": "Push focused window to the nearest empty zone.",
+          "description": "Moves the focused window into the first empty zone of the layout.",
           "key": "PushToEmptyZone",
           "type": "QString"
         },
         {
           "default": "Meta+Alt+Escape",
-          "description": "Restore focused window to its pre-snap size.",
+          "description": "Returns the focused window to the size it had before it was snapped.",
           "key": "RestoreWindowSize",
           "type": "QString"
         },
         {
           "default": "Meta+F",
-          "description": "Toggle focused window's floating state.",
+          "description": "Floats the focused window, or places it back when it is already floating.",
           "key": "ToggleWindowFloat",
           "type": "QString"
         },
@@ -1635,6 +1770,60 @@
           "type": "QString"
         },
         {
+          "default": "",
+          "description": "Shows tab 1 of the focused column in scrolling mode. In a column that is not tabbed it focuses window 1 in the stack.",
+          "key": "ScrollFocusTab1",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Shows tab 2 of the focused column in scrolling mode. In a column that is not tabbed it focuses window 2 in the stack.",
+          "key": "ScrollFocusTab2",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Shows tab 3 of the focused column in scrolling mode. In a column that is not tabbed it focuses window 3 in the stack.",
+          "key": "ScrollFocusTab3",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Shows tab 4 of the focused column in scrolling mode. In a column that is not tabbed it focuses window 4 in the stack.",
+          "key": "ScrollFocusTab4",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Shows tab 5 of the focused column in scrolling mode. In a column that is not tabbed it focuses window 5 in the stack.",
+          "key": "ScrollFocusTab5",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Shows tab 6 of the focused column in scrolling mode. In a column that is not tabbed it focuses window 6 in the stack.",
+          "key": "ScrollFocusTab6",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Shows tab 7 of the focused column in scrolling mode. In a column that is not tabbed it focuses window 7 in the stack.",
+          "key": "ScrollFocusTab7",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Shows tab 8 of the focused column in scrolling mode. In a column that is not tabbed it focuses window 8 in the stack.",
+          "key": "ScrollFocusTab8",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Shows tab 9 of the focused column in scrolling mode. In a column that is not tabbed it focuses window 9 in the stack.",
+          "key": "ScrollFocusTab9",
+          "type": "QString"
+        },
+        {
           "default": "Meta+Ctrl+]",
           "description": "Moves every window one zone clockwise within the current layout.",
           "key": "RotateWindowsClockwise",
@@ -1648,25 +1837,25 @@
         },
         {
           "default": "Meta+Alt+.",
-          "description": "Moves the focused window to the next zone in the layout's order.",
+          "description": "Moves focus to the next window stacked in the focused window's zone.",
           "key": "CycleWindowForward",
           "type": "QString"
         },
         {
           "default": "Meta+Alt+,",
-          "description": "Moves the focused window to the previous zone in the layout's order.",
+          "description": "Moves focus to the previous window stacked in the focused window's zone.",
           "key": "CycleWindowBackward",
           "type": "QString"
         },
         {
           "default": "Meta+Ctrl+Z",
-          "description": "Reapply current layout.",
+          "description": "Reapplies the current layout to the windows on the screen.",
           "key": "ResnapToNewLayout",
           "type": "QString"
         },
         {
           "default": "Meta+Ctrl+S",
-          "description": "Snap every visible window to its best-fit zone.",
+          "description": "Snaps the unsnapped windows into the empty zones in zone order until no empty zone is left.",
           "key": "SnapAllWindows",
           "type": "QString"
         },
@@ -1716,6 +1905,174 @@
           "default": "Meta+Ctrl+Alt+[",
           "description": "Moves every virtual screen's windows one position counter-clockwise.",
           "key": "RotateVirtualScreensCounterclockwise",
+          "type": "QString"
+        },
+        {
+          "default": "Meta+Ctrl+Up",
+          "description": "Switches this monitor to the workspace above its current one.",
+          "key": "WorkspaceFocusUp",
+          "type": "QString"
+        },
+        {
+          "default": "Meta+Ctrl+Down",
+          "description": "Switches this monitor to the workspace below its current one.",
+          "key": "WorkspaceFocusDown",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the workspace above this monitor's current one.",
+          "key": "WorkspaceMoveWindowUp",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the workspace below this monitor's current one.",
+          "key": "WorkspaceMoveWindowDown",
+          "type": "QString"
+        },
+        {
+          "default": "Meta+Ctrl+Alt+PgUp",
+          "description": "Moves the focused window's whole scrolling column to the workspace above.",
+          "key": "WorkspaceMoveColumnUp",
+          "type": "QString"
+        },
+        {
+          "default": "Meta+Ctrl+Alt+PgDown",
+          "description": "Moves the focused window's whole scrolling column to the workspace below.",
+          "key": "WorkspaceMoveColumnDown",
+          "type": "QString"
+        },
+        {
+          "default": "Meta+Ctrl+Shift+PgUp",
+          "description": "Moves the current workspace one place earlier in this monitor's list.",
+          "key": "WorkspaceReorderUp",
+          "type": "QString"
+        },
+        {
+          "default": "Meta+Ctrl+Shift+PgDown",
+          "description": "Moves the current workspace one place later in this monitor's list.",
+          "key": "WorkspaceReorderDown",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Hands the current workspace to the monitor to the left.",
+          "key": "WorkspaceMoveToMonitorLeft",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Hands the current workspace to the monitor to the right.",
+          "key": "WorkspaceMoveToMonitorRight",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the named workspace assigned to quick slot 1. Unbound by default.",
+          "key": "WorkspaceMoveSlot1",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Switches this monitor to workspace 1 of its own list. Unbound by default.",
+          "key": "WorkspaceFocusSlot1",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the named workspace assigned to quick slot 2. Unbound by default.",
+          "key": "WorkspaceMoveSlot2",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Switches this monitor to workspace 2 of its own list. Unbound by default.",
+          "key": "WorkspaceFocusSlot2",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the named workspace assigned to quick slot 3. Unbound by default.",
+          "key": "WorkspaceMoveSlot3",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Switches this monitor to workspace 3 of its own list. Unbound by default.",
+          "key": "WorkspaceFocusSlot3",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the named workspace assigned to quick slot 4. Unbound by default.",
+          "key": "WorkspaceMoveSlot4",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Switches this monitor to workspace 4 of its own list. Unbound by default.",
+          "key": "WorkspaceFocusSlot4",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the named workspace assigned to quick slot 5. Unbound by default.",
+          "key": "WorkspaceMoveSlot5",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Switches this monitor to workspace 5 of its own list. Unbound by default.",
+          "key": "WorkspaceFocusSlot5",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the named workspace assigned to quick slot 6. Unbound by default.",
+          "key": "WorkspaceMoveSlot6",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Switches this monitor to workspace 6 of its own list. Unbound by default.",
+          "key": "WorkspaceFocusSlot6",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the named workspace assigned to quick slot 7. Unbound by default.",
+          "key": "WorkspaceMoveSlot7",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Switches this monitor to workspace 7 of its own list. Unbound by default.",
+          "key": "WorkspaceFocusSlot7",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the named workspace assigned to quick slot 8. Unbound by default.",
+          "key": "WorkspaceMoveSlot8",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Switches this monitor to workspace 8 of its own list. Unbound by default.",
+          "key": "WorkspaceFocusSlot8",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Moves the focused window to the named workspace assigned to quick slot 9. Unbound by default.",
+          "key": "WorkspaceMoveSlot9",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Switches this monitor to workspace 9 of its own list. Unbound by default.",
+          "key": "WorkspaceFocusSlot9",
           "type": "QString"
         }
       ]
@@ -1784,6 +2141,18 @@
           "type": "QString"
         },
         {
+          "default": "Meta+Alt+Tab",
+          "description": "Shows the next tab of the focused column, wrapping round to the first one at the end. In a column that is not tabbed it focuses the next window down the stack.",
+          "key": "CycleTab",
+          "type": "QString"
+        },
+        {
+          "default": "Meta+Alt+Shift+Tab",
+          "description": "Shows the previous tab of the focused column, wrapping round to the last one at the start. In a column that is not tabbed it focuses the previous window up the stack.",
+          "key": "CycleTabBack",
+          "type": "QString"
+        },
+        {
           "default": "Meta+Alt+Shift+F",
           "description": "Puts the focused window into its fullscreen presentation while it keeps its place in the column, so it does not cover the screen. Press again to leave it.",
           "key": "ToggleWindowedFullscreen",
@@ -1820,6 +2189,12 @@
           "type": "QString"
         },
         {
+          "default": "Meta+Alt+M",
+          "description": "Toggles the focused column between covering the whole work area with no gaps and its normal size. This is the state the window's maximize button shows.",
+          "key": "MaximizeToEdges",
+          "type": "QString"
+        },
+        {
           "default": "Meta+Alt+E",
           "description": "Grows the focused column to fill the empty space visible on screen. Other columns keep their size.",
           "key": "ExpandColumn",
@@ -1850,9 +2225,15 @@
           "type": "QString"
         },
         {
-          "default": "Meta+Ctrl+Alt+T",
-          "description": "Clears manual window sizes in the focused column so its windows share the column's space evenly.",
-          "key": "ResetWindowHeights",
+          "default": "Meta+Ctrl+Alt+F",
+          "description": "Toggles the focused window between filling its column and the height it had before, or an even share with the other windows there if it had none.",
+          "key": "MaximizeWindowHeight",
+          "type": "QString"
+        },
+        {
+          "default": "Meta+Ctrl+Alt+E",
+          "description": "Grows the focused window to fill the empty space left in its column. The other windows there keep their size.",
+          "key": "ExpandWindow",
           "type": "QString"
         },
         {
@@ -1923,7 +2304,7 @@
         },
         {
           "default": "Meta+Ctrl+Shift+T",
-          "description": "Gives every column fully on screen an equal share of the screen. Columns clipped at an edge are left alone.",
+          "description": "Gives every column on screen an equal share of the screen. A column clipped at an edge comes fully into view.",
           "key": "EqualizeColumnWidths",
           "type": "QString"
         },
@@ -1931,6 +2312,48 @@
           "default": "Meta+Alt+Shift+E",
           "description": "Shrinks the focused column to the smallest size preset.",
           "key": "MinimizeColumnWidth",
+          "type": "QString"
+        },
+        {
+          "default": "Meta+Ctrl+Alt+T",
+          "description": "Gives every window in the focused column an equal share of it.",
+          "key": "EqualizeWindowHeights",
+          "type": "QString"
+        },
+        {
+          "default": "Meta+Ctrl+Alt+Shift+E",
+          "description": "Shrinks the focused window to the smallest size preset.",
+          "key": "MinimizeWindowHeight",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Links the focused column with the previous column along the strip.",
+          "key": "LinkColumnPrevious",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Links the focused column with the next column along the strip.",
+          "key": "LinkColumnNext",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Removes the focused column from its linked column group.",
+          "key": "UnlinkColumn",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Unlinks every column in the focused linked column group.",
+          "key": "DissolveColumnGroup",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "Gives every column in the focused linked column group an equal share of the screen.",
+          "key": "EqualizeGroupColumnWidths",
           "type": "QString"
         }
       ]
@@ -1940,19 +2363,19 @@
       "keys": [
         {
           "default": "Meta+Shift+T",
-          "description": "Cycle the focused screen's placement mode.",
+          "description": "Cycles the focused screen's placement mode.",
           "key": "Toggle",
           "type": "QString"
         },
         {
           "default": "Meta+Shift+M",
-          "description": "Focus the master window.",
+          "description": "Moves focus to the master window.",
           "key": "FocusMaster",
           "type": "QString"
         },
         {
           "default": "Meta+Shift+Return",
-          "description": "Swap focused window with master.",
+          "description": "Swaps the focused window with the master window.",
           "key": "SwapMaster",
           "type": "QString"
         },
@@ -2088,7 +2511,7 @@
         },
         {
           "default": 150,
-          "description": "How long the snap-assist picker stays up after the trigger is released.",
+          "description": "How long a released snap-assist trigger still counts as held, so letting go just before the drop still brings up the picker.",
           "key": "ReleaseGraceMs",
           "range": {
             "max": 1000,
@@ -2147,7 +2570,7 @@
         },
         {
           "default": true,
-          "description": "When an unsnapped window reopens after a logout, return it to the position and monitor it was on. A rule can opt individual windows in or out.",
+          "description": "When an unsnapped window reopens, in the same session or after a logout, give it back the position, size and monitor it last had. A rule can opt individual windows in or out.",
           "key": "RestoreFloatedOnLogin",
           "type": "bool"
         },
@@ -2159,7 +2582,7 @@
         },
         {
           "default": false,
-          "description": "When you unfloat a window that was never snapped, snap it to a fallback zone instead of leaving it floating. The fallback is the last used zone, then the first empty one, then the first zone.",
+          "description": "When you unfloat a window with no zone to return to on its monitor and desktop, snap it to a fallback zone instead of leaving it floating. The fallback is the last used zone, then the first empty one, then the first zone.",
           "key": "UnfloatFallbackToZone",
           "type": "bool"
         },
@@ -2170,14 +2593,50 @@
           "type": "bool"
         },
         {
+          "choices": [
+            {
+              "token": "leave",
+              "value": 0
+            },
+            {
+              "token": "nextScreen",
+              "value": 2
+            },
+            {
+              "token": "nextDesktop",
+              "value": 3
+            },
+            {
+              "token": "nextScreenThenDesktop",
+              "value": 4
+            }
+          ],
+          "default": 0,
+          "description": "Selects what happens to a new window when auto-assign is on and every zone is full. Leave on this screen uses the normal fallback. Move choices send it to the next screen or desktop with an empty zone. If no target has an empty zone, the window stays on this screen.",
+          "key": "OverflowBehavior",
+          "type": "int"
+        },
+        {
+          "default": false,
+          "description": "When a window moves to another desktop, switch that screen to the desktop and focus the window.",
+          "key": "OverflowFollowWindow",
+          "type": "bool"
+        },
+        {
           "default": false,
           "description": "Snapping and tiling stay off until you assign a layout. A rule can re-enable the default per monitor.",
           "key": "SuppressDefaultLayoutAssignment",
           "type": "bool"
         },
         {
+          "default": false,
+          "description": "A layout that you select with a shortcut, the layout picker or the zone selector applies for this session only. A mode change from the mode toggle does too. The saved assignments do not change. A layout that you assign in the settings is always saved.",
+          "key": "SessionOnlyLayoutSwitches",
+          "type": "bool"
+        },
+        {
           "default": "",
-          "description": "Layout a screen uses until it is given one of its own. Empty picks the first layout that fits the screen.",
+          "description": "Layout a screen uses until it is given one of its own. Empty uses the layout that comes first in the default order the bundled layouts declare.",
           "key": "DefaultLayoutId",
           "type": "QString"
         }
@@ -2191,66 +2650,6 @@
           "description": "Allow a window to be snapped across two or more adjacent zones.",
           "key": "Enabled",
           "type": "bool"
-        },
-        {
-          "choices": [
-            {
-              "token": "disabled",
-              "value": 0
-            },
-            {
-              "token": "shift",
-              "value": 1
-            },
-            {
-              "token": "ctrl",
-              "value": 2
-            },
-            {
-              "token": "alt",
-              "value": 3
-            },
-            {
-              "token": "meta",
-              "value": 4
-            },
-            {
-              "token": "ctrlAlt",
-              "value": 5
-            },
-            {
-              "token": "ctrlShift",
-              "value": 6
-            },
-            {
-              "token": "altShift",
-              "value": 7
-            },
-            {
-              "token": "alwaysActive",
-              "value": 8
-            },
-            {
-              "token": "altMeta",
-              "value": 9
-            },
-            {
-              "token": "ctrlAltMeta",
-              "value": 10
-            },
-            {
-              "token": "metaShift",
-              "value": 11
-            },
-            {
-              "token": "ctrlMeta",
-              "value": 12
-            }
-          ],
-          "default": 2,
-          "description": "Modifier held while dragging to paint across zones.",
-          "key": "Modifier",
-          "type": "int"
         },
         {
           "default": [
@@ -2498,13 +2897,13 @@
             }
           ],
           "default": 0,
-          "description": "Whether preview size is chosen for you or taken from the width and height below.",
+          "description": "Whether preview size is chosen for you or taken from the preview width and height settings.",
           "key": "SizeMode",
           "type": "int"
         },
         {
           "default": 4,
-          "description": "Scrolling enabled when more rows exist.",
+          "description": "Most rows of previews the picker shows at once. It scrolls when there are more.",
           "key": "MaxRows",
           "range": {
             "max": 10,
@@ -2707,6 +3106,26 @@
           "description": "Custom parameter values per algorithm, keyed by algorithm id. The tiling page writes this, so it is not meant to be edited by hand.",
           "key": "PerAlgorithmSettings",
           "type": "QVariantMap"
+        },
+        {
+          "choices": [
+            {
+              "token": "fill",
+              "value": 0
+            },
+            {
+              "token": "widescreen",
+              "value": 1
+            },
+            {
+              "token": "ultrawide",
+              "value": 2
+            }
+          ],
+          "default": 0,
+          "description": "The widest shape a lone tiled window takes. On a screen wider than the shape, the window keeps the full height and is centered. Algorithms that lay out a lone window themselves ignore it.",
+          "key": "SingleWindowAspect",
+          "type": "int"
         }
       ]
     },
@@ -2753,7 +3172,7 @@
         },
         {
           "default": true,
-          "description": "Return a floated window to the position and monitor it was on when it reopens after a logout. A rule can opt individual windows in or out.",
+          "description": "When a floated window reopens, in the same session or after a logout, give it back the position, size and monitor it last had. A rule can opt individual windows in or out.",
           "key": "RestoreFloatedOnLogin",
           "type": "bool"
         },
@@ -2808,12 +3227,30 @@
             {
               "token": "unlimited",
               "value": 1
+            },
+            {
+              "token": "nextScreen",
+              "value": 2
+            },
+            {
+              "token": "nextDesktop",
+              "value": 3
+            },
+            {
+              "token": "nextScreenThenDesktop",
+              "value": 4
             }
           ],
           "default": 0,
-          "description": "Float leaves windows beyond the max-windows cap floating. Unlimited tiles every window regardless of count.",
+          "description": "Selects what happens to a new window when the layout is full. Float excess leaves it floating. Unlimited tiles every window. The move choices send it to the next screen or desktop that has room. If none has room, the window floats.",
           "key": "OverflowBehavior",
           "type": "int"
+        },
+        {
+          "default": false,
+          "description": "When a window moves to another desktop, switch that screen to the desktop and focus the window.",
+          "key": "OverflowFollowWindow",
+          "type": "bool"
         },
         {
           "default": "",
@@ -2866,7 +3303,7 @@
       "keys": [
         {
           "default": false,
-          "description": "Draw a colored border around windows placed by PlasmaZones.",
+          "description": "Draw a colored border around the windows the engine places.",
           "key": "ShowBorder",
           "type": "bool"
         },
@@ -2895,7 +3332,7 @@
           "description": "Thickness of the colored border around windows.",
           "key": "Width",
           "range": {
-            "max": 10,
+            "max": 20,
             "min": 0
           },
           "type": "int"
@@ -2905,7 +3342,7 @@
           "description": "Roundness of the border corners. Zero is square.",
           "key": "Radius",
           "range": {
-            "max": 20,
+            "max": 50,
             "min": 0
           },
           "type": "int"
@@ -2924,7 +3361,7 @@
         },
         {
           "default": false,
-          "description": "Remove window title bars, restored when a window floats.",
+          "description": "Remove window title bars. A window gets its title bar back when it floats.",
           "key": "HideTitleBars",
           "type": "bool"
         },
@@ -2960,7 +3397,7 @@
         },
         {
           "default": false,
-          "description": "Fade and tint windows placed by PlasmaZones.",
+          "description": "Fade and tint the windows the engine places.",
           "key": "ShowOpacityTint",
           "type": "bool"
         },
@@ -2990,13 +3427,13 @@
           "key": "Opacity",
           "range": {
             "max": 1,
-            "min": 0
+            "min": 0.1
           },
           "type": "double"
         },
         {
           "default": 0,
-          "description": "How strongly the tint color blends over the window, where 0% keeps it untinted.",
+          "description": "How strongly the tint color blends over the window, where 0 keeps it untinted.",
           "key": "TintStrength",
           "range": {
             "max": 1,
@@ -3011,8 +3448,179 @@
           "type": "QString"
         }
       ]
+    },
+    {
+      "group": "Workspaces.Behavior",
+      "keys": [
+        {
+          "default": false,
+          "description": "Gives every monitor its own list of workspaces instead of one global set shared by all screens. Requires KWin's per-output virtual desktops.",
+          "key": "Enabled",
+          "type": "bool"
+        },
+        {
+          "default": true,
+          "description": "Shows an OSD hint when a monitor switched to another monitor's workspace, for example through the Pager or the Overview, snaps back to its own. Also shows one when a window lands on a workspace that is being removed and is moved to the current one.",
+          "key": "SnapBackOsdHint",
+          "type": "bool"
+        },
+        {
+          "default": false,
+          "description": "Moves a window that goes fullscreen to a new workspace directly after the one it was on. When the window leaves fullscreen or closes, the monitor goes back to the workspace the window came from.",
+          "key": "FullscreenOwnWorkspace",
+          "type": "bool"
+        },
+        {
+          "default": false,
+          "description": "Moves a window that you maximize to a new workspace directly after the one it was on. When you restore the window or close it, the monitor goes back to the workspace the window came from.",
+          "key": "MaximizedOwnWorkspace",
+          "type": "bool"
+        },
+        {
+          "default": false,
+          "description": "Moves a window with no title bar that covers its whole screen, such as a borderless game, to a new workspace directly after the one it was on. When the window stops covering the screen or closes, the monitor goes back to the workspace the window came from.",
+          "key": "BorderlessOwnWorkspace",
+          "type": "bool"
+        },
+        {
+          "default": false,
+          "description": "Records that the user consented to PlasmaZones writing KWin's PerOutputVirtualDesktops key. The key is never written without this, and never reverted when the feature is disabled.",
+          "key": "ManageKWinPerOutput",
+          "type": "bool"
+        },
+        {
+          "default": true,
+          "description": "Takes over KWin's stock Switch One Desktop and Walk Through Desktops shortcuts while the feature is on, since they walk the whole shared desktop pool rather than one monitor's list. Restored on disable.",
+          "key": "RebindKWinDesktopShortcuts",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "group": "Workspaces.Named",
+      "keys": [
+        {
+          "default": [],
+          "description": "The named workspaces, each of which persists while empty and may be pinned to a monitor.",
+          "key": "Entries",
+          "type": "QVariantList"
+        }
+      ]
+    },
+    {
+      "group": "Workspaces.Slots",
+      "keys": [
+        {
+          "default": "",
+          "description": "The named workspace quick slot 1 targets. Empty leaves the slot unassigned.",
+          "key": "TargetId1",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The name quick slot 1's workspace had when it was assigned. Used when that workspace no longer exists under its original identity.",
+          "key": "Target1",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The named workspace quick slot 2 targets. Empty leaves the slot unassigned.",
+          "key": "TargetId2",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The name quick slot 2's workspace had when it was assigned. Used when that workspace no longer exists under its original identity.",
+          "key": "Target2",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The named workspace quick slot 3 targets. Empty leaves the slot unassigned.",
+          "key": "TargetId3",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The name quick slot 3's workspace had when it was assigned. Used when that workspace no longer exists under its original identity.",
+          "key": "Target3",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The named workspace quick slot 4 targets. Empty leaves the slot unassigned.",
+          "key": "TargetId4",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The name quick slot 4's workspace had when it was assigned. Used when that workspace no longer exists under its original identity.",
+          "key": "Target4",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The named workspace quick slot 5 targets. Empty leaves the slot unassigned.",
+          "key": "TargetId5",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The name quick slot 5's workspace had when it was assigned. Used when that workspace no longer exists under its original identity.",
+          "key": "Target5",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The named workspace quick slot 6 targets. Empty leaves the slot unassigned.",
+          "key": "TargetId6",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The name quick slot 6's workspace had when it was assigned. Used when that workspace no longer exists under its original identity.",
+          "key": "Target6",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The named workspace quick slot 7 targets. Empty leaves the slot unassigned.",
+          "key": "TargetId7",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The name quick slot 7's workspace had when it was assigned. Used when that workspace no longer exists under its original identity.",
+          "key": "Target7",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The named workspace quick slot 8 targets. Empty leaves the slot unassigned.",
+          "key": "TargetId8",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The name quick slot 8's workspace had when it was assigned. Used when that workspace no longer exists under its original identity.",
+          "key": "Target8",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The named workspace quick slot 9 targets. Empty leaves the slot unassigned.",
+          "key": "TargetId9",
+          "type": "QString"
+        },
+        {
+          "default": "",
+          "description": "The name quick slot 9's workspace had when it was assigned. Used when that workspace no longer exists under its original identity.",
+          "key": "Target9",
+          "type": "QString"
+        }
+      ]
     }
   ],
-  "keyCount": 324,
-  "schemaVersion": 6
+  "keyCount": 415,
+  "schemaVersion": 11
 }
