@@ -13,12 +13,22 @@ import { fileURLToPath } from "node:url";
 export const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const worksRoot = path.resolve(process.env.PHOSPHOR_WORKS_SRC || path.resolve(siteRoot, ".."));
 
+// The changelog of PlasmaZones that `npm run sync:plasmazones` copies.
+// The site reads its latest version from this file.
+export const syncedChangelog = path.join(siteRoot, "src/data/plasmazones/changelog.md");
+
+// The directory of one checkout: the per-repository variable, or the
+// repository's name under the directory that holds every checkout.
+export function checkoutDir(envVar, repo) {
+    return process.env[envVar]
+        ? path.resolve(process.env[envVar])
+        : path.join(worksRoot, repo);
+}
+
 // Resolve one checkout, throwing with a pointer at the fix when `marker`
 // (a path inside the repository) is missing.
 export function checkout(envVar, repo, marker) {
-    const dir = process.env[envVar]
-        ? path.resolve(process.env[envVar])
-        : path.join(worksRoot, repo);
+    const dir = checkoutDir(envVar, repo);
     if (!fs.existsSync(path.join(dir, marker))) {
         throw new Error(
             `${repo}: ${marker} not found under ${dir}\n` +

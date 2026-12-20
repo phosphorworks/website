@@ -9,7 +9,8 @@ import expressiveCode from "astro-expressive-code";
 import compress from "astro-compress";
 import icon from "astro-icon";
 import remarkAfterglowDocs from "./src/lib/remark-afterglow-docs.mjs";
-import { afterglowDocsDir } from "./scripts/upstream-checkouts.mjs";
+import { afterglowDocsDir, syncedChangelog } from "./scripts/upstream-checkouts.mjs";
+import checkPlasmaZonesVersion from "./scripts/check-plasmazones-version.mjs";
 
 // https://astro.build/config
 export default defineConfig({
@@ -34,6 +35,11 @@ export default defineConfig({
     },
 
     integrations: [
+        // Stops the build when the synced PlasmaZones data is older
+        // than the PlasmaZones checkout, so the site cannot show an
+        // old version number.
+        checkPlasmaZonesVersion(),
+
         // Build-time syntax highlighting via Shiki.  Options live
         // in ./ec.config.mjs because themeCssSelector is a function
         // (non-serializable) and the <Code> component requires the
@@ -105,6 +111,12 @@ export default defineConfig({
     // Deterministic asset naming keeps diffs between builds smaller
     // when the content hasn't actually changed.
     vite: {
+        // The absolute path of the synced PlasmaZones changelog, for
+        // src/data/apps.ts.  Bundled code cannot find the project root
+        // by itself.
+        define: {
+            __SYNCED_CHANGELOG__: JSON.stringify(syncedChangelog),
+        },
         build: {
             rollupOptions: {
                 // /pagefind/pagefind.js is emitted by astro-pagefind's

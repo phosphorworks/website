@@ -31,7 +31,7 @@ const toc = extractGuideHeadings(import.meta.url);
 
 <BaseLayout
     title="Install PlasmaZones"
-    description="Install PlasmaZones on Arch, Fedora, openSUSE, or Nix, from a portable tarball, or from source — plus requirements and the post-install daemon setup."
+    description="Install PlasmaZones on Arch, Fedora, Debian, openSUSE or Nix, or build it from source. The page also has the requirements and the step after the install."
 >
     <main id="main" class="container guide guide-with-sidebar">
 
@@ -43,7 +43,7 @@ const toc = extractGuideHeadings(import.meta.url);
 
         <PageHero
             title="Install PlasmaZones"
-            tagline="Packages for Arch, Fedora, openSUSE and Nix, a portable tarball, or a source build."
+            tagline="Packages for Arch, Fedora, Debian, openSUSE and Nix, a portable tarball, or a source build."
         >
             <p class="lede">
                 Every method below installs the same thing: a user
@@ -71,10 +71,10 @@ const toc = extractGuideHeadings(import.meta.url);
 
         <h2 id="methods">Choose a method</h2>
         <p>
-            The distribution packages are the least work and keep
-            PlasmaZones updated alongside the rest of your system. The
-            tarball suits immutable systems such as Fedora Atomic, or
-            anywhere you would rather not install as root.
+            The distribution packages are the least work, and they
+            update PlasmaZones with the rest of your system. The
+            tarball installs without root, but it runs only on a system
+            whose KWin is the same version as on Arch.
         </p>
 
         {INSTALL_METHODS.map(method => (

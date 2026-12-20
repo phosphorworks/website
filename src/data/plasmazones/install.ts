@@ -51,6 +51,25 @@ sudo dnf install plasmazones`,
         featured: true,
     },
     {
+        label: "Fedora Atomic (Kinoite)",
+        id: "fedora-atomic",
+        href: "https://github.com/phosphorworks/PlasmaZones/blob/main/docs/INSTALL.md#fedora-atomic-kinoite",
+        hrefLabel: "Install notes",
+        note: "Layer the COPR package. Replace 44 with your Fedora release.",
+        code: `sudo curl -fsSL -o /etc/yum.repos.d/plasmazones.repo https://copr.fedorainfracloud.org/coprs/fuddlesworth/PlasmaZones/repo/fedora-44/fuddlesworth-PlasmaZones-fedora-44.repo
+rpm-ostree install plasmazones && systemctl reboot`,
+    },
+    {
+        label: "Debian testing and unstable (OBS)",
+        id: "debian",
+        href: "https://github.com/phosphorworks/PlasmaZones/blob/main/docs/INSTALL.md#debian-testing-and-unstable",
+        hrefLabel: "Install notes",
+        note: "For x86_64. On Debian testing, replace Debian_Unstable with Debian_Testing in the two lines.",
+        code: `sudo curl -fsSL https://download.opensuse.org/repositories/home:fuddlesworth/Debian_Unstable/Release.key -o /etc/apt/keyrings/plasmazones.asc
+echo 'deb [signed-by=/etc/apt/keyrings/plasmazones.asc] https://download.opensuse.org/repositories/home:/fuddlesworth/Debian_Unstable/ /' | sudo tee /etc/apt/sources.list.d/plasmazones.list
+sudo apt update && sudo apt install plasmazones`,
+    },
+    {
         label: "openSUSE Tumbleweed (OBS)",
         id: "opensuse",
         href: "https://build.opensuse.org/package/show/home:ilFrance/plasmazones",
@@ -63,7 +82,7 @@ sudo zypper install plasmazones`,
     {
         label: "Nix",
         id: "nix",
-        href: "https://github.com/phosphorworks/PlasmaZones#nix",
+        href: "https://github.com/phosphorworks/PlasmaZones/blob/main/docs/INSTALL.md#nixos",
         hrefLabel: "Flake and NixOS module",
         note: "On NixOS, prefer the module — see below. This pins the package to the flake's nixpkgs, so a system KWin update can stop the effect plugin loading until you reinstall.",
         code: `nix profile install github:phosphorworks/PlasmaZones`,
@@ -73,7 +92,7 @@ sudo zypper install plasmazones`,
         id: "tarball",
         href: "https://github.com/phosphorworks/PlasmaZones/releases/latest",
         hrefLabel: "Latest release",
-        note: "Lands in ~/.local. Best for Fedora Atomic or no-root environments.",
+        note: "Installs into ~/.local without root. The tarball is built on Arch. It runs only where KWin is the same version as on Arch at the release. Do not use it on Fedora, Debian or SteamOS.",
         // The release asset carries the version in its filename
         // (plasmazones-3.4.0-linux-x86_64.tar.gz), so there is no
         // stable `/latest/download/<name>` URL to hardcode — the old
@@ -93,9 +112,9 @@ cd plasmazones-linux-x86_64 && ./install.sh`,
     {
         label: "Build from source",
         id: "source",
-        href: "https://github.com/phosphorworks/PlasmaZones#building-from-source",
+        href: "https://github.com/phosphorworks/PlasmaZones#build",
         hrefLabel: "Build instructions",
-        note: "Add -DUSE_KDE_FRAMEWORKS=OFF for the portable build, which drops the settings KCM and KGlobalAccel shortcuts.",
+        note: "Add -DPLASMAZONES_USE_KDE_FRAMEWORKS=OFF for the portable build, which drops the settings KCM and KGlobalAccel shortcuts.",
         code: `git clone https://github.com/phosphorworks/PlasmaZones.git
 cd PlasmaZones
 cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
@@ -107,23 +126,22 @@ sudo cmake --install build`,
 export const FEATURED_METHODS = INSTALL_METHODS.filter(m => m.featured);
 
 /**
- * Runtime and build requirements, mirroring the README's
- * "Requirements" line.  The Qt floor comes from `QT_MIN_VERSION` in
- * PlasmaZones' top-level CMakeLists.txt; the Plasma floor from the
- * 3.3.0 release, which moved the baseline to the 6.7 stack and
- * dropped 6.6.
+ * The runtime and build requirements, from the "Requirements" table of
+ * docs/INSTALL.md in the PlasmaZones repository.  Change them here when
+ * that table changes.
  */
 export const REQUIREMENTS = {
     runtime: [
         "KDE Plasma 6.7 or newer, on Wayland.",
-        "KWin compositing with OpenGL — the integration runs as a KWin effect, so it is unavailable under QPainter compositing.",
-        "Qt 6.10 or newer.",
+        "KWin with OpenGL compositing. The integration runs as a KWin effect.",
+        "Vulkan 1.1: the Vulkan loader and a Vulkan driver for the GPU. The PlasmaZones service draws its overlays through Vulkan only, and stops without it.",
+        "Qt 6.11 or newer.",
     ],
     build: [
-        "CMake 3.16+ and a C++20 compiler.",
+        "CMake 3.23 or newer and a C++20 compiler.",
         "wayland-scanner.",
-        "Kirigami, for the settings app — required in every build.",
-        "KDE Frameworks 6.26+ (optional) for the settings KCM and KGlobalAccel shortcuts; PlasmaActivities (optional) for activity-based layouts. -DUSE_KDE_FRAMEWORKS=OFF drops both.",
+        "Kirigami, for the settings app. Each build needs it.",
+        "KDE Frameworks 6.26 or newer (optional) for the settings KCM and the KGlobalAccel shortcuts, and PlasmaActivities (optional) for layouts for each activity. -DPLASMAZONES_USE_KDE_FRAMEWORKS=OFF builds without them.",
     ],
 };
 

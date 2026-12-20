@@ -1,11 +1,12 @@
 # SPDX-FileCopyrightText: 2026 Phosphor Works Team
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
-# Pull request check: type-check and build the Astro site, then check its
-# internal links. The deploy builds the same site with the upstream data and
-# the Doxygen API reference, and reports links only as an advisory because a
-# few /api/html/ pages are expected to be missing. This check has no API
-# reference, so it skips /api/ and fails on any other broken link.
+# Pull request check: sync the PlasmaZones data, type-check and build the
+# Astro site, then check its internal links. The deploy builds the same site
+# with the upstream data and the Doxygen API reference, and reports links only
+# as an advisory because a few /api/html/ pages are expected to be missing.
+# This check has no API reference, so it skips /api/ and fails on any other
+# broken link.
 
 name: Check
 
@@ -56,6 +57,11 @@ jobs:
       # The pinned branding release (SVGs and palette) into vendor/.
       - name: Fetch branding
         run: npm run fetch:branding
+
+      # As in deploy.yml: the pages show the data of the current
+      # upstream, and the build fails on data older than the checkout.
+      - name: Sync the PlasmaZones data
+        run: npm run sync:plasmazones
 
       - name: Type-check
         run: npm run check

@@ -108,3 +108,20 @@ export function versionKey(version: string): number[] {
     // "-rc1" suffix) still sorts rather than throwing.
     return [0, 1, 2].map(i => (Number.isFinite(parts[i]) ? parts[i] : 0));
 }
+
+/** Compares two versions.  The result is below 0 when `a` is older. */
+export function compareVersions(a: string, b: string): number {
+    const [x, y] = [versionKey(a), versionKey(b)];
+    return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+}
+
+/**
+ * The newest release of a changelog that has a date, or undefined when
+ * the text has none.  A heading with no date, such as "Unreleased", is
+ * not a release.
+ */
+export function newestRelease(raw: string): string | undefined {
+    const dated = parseChangelog(raw).releases.filter(r => r.date);
+    dated.sort((a, b) => compareVersions(b.version, a.version));
+    return dated[0]?.version;
+}
