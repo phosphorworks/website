@@ -1,0 +1,153 @@
+---
+// SPDX-FileCopyrightText: 2026 Phosphor Works Team
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// /apps/: each app of the suite, grouped by its status, and how the
+// parts fit together.  The rows come from src/data/apps.ts.
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import AppTile from "../../components/AppTile.astro";
+import { APPS, type AppStatus } from "../../data/apps";
+import { LIBRARIES } from "../../data/libraries";
+
+const GROUPS: { status: AppStatus; title: string; line: string }[] = [
+    { status: "Released",       title: "Released",       line: "This app has a tagged release, and you can install it from a package." },
+    { status: "In development", title: "In development", line: "These apps build and run from source. They have no release." },
+    { status: "In design",      title: "In design",      line: "These apps have a written design and little or no code." },
+    { status: "Planned",        title: "Planned",        line: "Each app has a name and an icon. Work on them has not started." },
+];
+const groups = GROUPS
+    .map(group => ({ ...group, apps: APPS.filter(app => app.status === group.status) }))
+    .filter(group => group.apps.length > 0);
+
+// The layers of the desktop, from the apps you see to the libraries
+// that they share.
+const STACK = [
+    {
+        layer: "Apps",
+        items: APPS
+            .filter(app => !["compositor", "plasmazones"].includes(app.slug))
+            .map(app => ({ label: app.name, href: app.href, note: `${app.role.toLowerCase()}, ${app.status.toLowerCase()}` })),
+    },
+    {
+        layer: "Window placement",
+        items: [
+            { label: "Snapping",  href: "/plasmazones/snapping/",  note: "zones" },
+            { label: "Tiling",    href: "/plasmazones/tiling/",    note: "Luau algorithms" },
+            { label: "Scrolling", href: "/plasmazones/scrolling/", note: "the strip" },
+        ],
+    },
+    {
+        layer: "Compositor",
+        items: [
+            { label: "KWin",     href: "/plasmazones/", note: "today, with PlasmaZones" },
+            { label: "Phosphor", href: "/compositor/",  note: "in development" },
+        ],
+    },
+    {
+        layer: "Libraries",
+        items: [
+            { label: `${LIBRARIES.length} LGPL libraries`, href: "/libraries/", note: "engines, rendering, shell, services" },
+        ],
+    },
+];
+---
+<BaseLayout
+    title="Apps — Phosphor"
+    description="The apps of the Phosphor desktop and the state of each one, from the released PlasmaZones to the apps that are planned."
+>
+    <main id="main" class="container container-wide">
+        <PageHero
+            title="Apps"
+            tagline="The apps of the Phosphor desktop, and the state of each one."
+        />
+
+        {groups.map(group => (
+            <section class="band">
+                <div class="band-head">
+                    <h2 class="band-title">{group.title}</h2>
+                    <p>{group.line}</p>
+                </div>
+                <ul class="app-grid">
+                    {group.apps.map(app => <li><AppTile app={app} /></li>)}
+                </ul>
+            </section>
+        ))}
+
+        <section class="band">
+            <div class="band-head">
+                <h2 class="band-title">How the parts fit together</h2>
+                <p>
+                    Window placement lives in engines that a host drives.
+                    Today the host is KWin, through PlasmaZones. The Phosphor
+                    compositor runs the same engines in its own process, and
+                    the shell draws what they decide.
+                </p>
+            </div>
+            <ol class="stack">
+                {STACK.map((band, i) => (
+                    <li class="stack-band" style={`--t: ${i / (STACK.length - 1)}`}>
+                        <span class="stack-layer">{band.layer}</span>
+                        <ul class="stack-items">
+                            {band.items.map(item => (
+                                <li>
+                                    <a href={item.href}>{item.label}</a>
+                                    <span class="stack-note">{item.note}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </li>
+                ))}
+            </ol>
+        </section>
+    </main>
+</BaseLayout>
+
+<style>
+    .stack {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+    }
+    /* Each band has a 2 px stroke on its left edge, sampled from the
+       spectrum at its depth: apps cyan, libraries rose. */
+    .stack-band {
+        --stroke: color-mix(in oklch,
+            color-mix(in oklch, #22D3EE calc((1 - var(--t)) * 100%), #A855F7),
+            #F43F5E calc(var(--t) * 60%));
+        display: grid;
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: var(--space-5);
+        align-items: center;
+        padding: var(--space-4) var(--space-5);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-left: 2px solid var(--stroke);
+        border-radius: var(--radius-sm);
+    }
+    .stack-layer {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--fg-dim);
+    }
+    .stack-items {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-6);
+    }
+    .stack-items a { color: var(--fg); font-weight: 700; text-decoration: none; }
+    .stack-items a:hover { text-decoration: underline; text-decoration-color: var(--stroke); text-underline-offset: 4px; }
+    .stack-note { margin-left: var(--space-2); color: var(--fg-muted); font-size: 13px; }
+    @media (max-width: 640px) {
+        .stack-band { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+    }
+</style>

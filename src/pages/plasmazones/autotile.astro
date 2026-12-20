@@ -17,7 +17,6 @@ import GuideToc from "../../components/GuideToc.astro";
 import AlgoCard from "../../components/AlgoCard.astro";
 import { extractGuideHeadings } from "../../lib/toc";
 import algorithmsData from "../../data/plasmazones/algorithms.json";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 interface Algorithm {
@@ -74,7 +73,7 @@ const toc = extractGuideHeadings(import.meta.url)
                 that run in a frozen, read-only sandbox and return a list of
                 zones each layout request. 27 ship in-box across four main
                 families. Custom algorithms drop into
-                <code>~/.local/share/plasmazones/algorithms/</code>
+                <code>~/.local/share/phosphor-works/algorithms/</code>
                 as <code>.luau</code> files and hot-reload on save. The
                 <a href="/guides/tiling/">Tiling authoring guide</a>
                 covers the <code>pluau</code> standard library, the contract,

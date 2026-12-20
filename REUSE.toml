@@ -26,6 +26,13 @@ path = [
 SPDX-FileCopyrightText = "2026 Phosphor Works Team"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
+# The captures of the apps, made by the project in isolated demo sessions.
+# src/data/media.ts lists them.
+[[annotations]]
+path = ["public/media/*.webp", "public/media/*.webm", "public/media/*.mp4"]
+SPDX-FileCopyrightText = "2026 Phosphor Works Team"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
 # The Phosphor mark from the branding repository, as the favicon and a
 # raster picture.
 [[annotations]]

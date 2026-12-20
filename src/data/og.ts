@@ -36,6 +36,16 @@ const STATIC_PAGES: Record<string, OgPage> = {
         title: "Phosphor",
         description: "A Linux desktop built from the window manager up.",
     },
+    "apps": {
+        eyebrow: "PHOSPHOR",
+        title: "Apps",
+        description: "The apps of the Phosphor desktop, and the state of each one.",
+    },
+    "docs": {
+        eyebrow: "PHOSPHOR",
+        title: "Documentation",
+        description: "User guides for the apps, developer guides and the API reference.",
+    },
     "developers": {
         eyebrow: "PHOSPHOR · DEVELOPERS",
         title: "Build on Phosphor",

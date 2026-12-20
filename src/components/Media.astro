@@ -1,0 +1,201 @@
+---
+// SPDX-FileCopyrightText: 2026 Phosphor Works Team
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// One frame for each capture on the site, still or loop.  The entry
+// comes from src/data/media.ts, which holds the size and the alt text.
+//
+// A loop shows its poster first and loads no video data until it is on
+// screen.  It plays only while it is in view, the button on it pauses
+// it, and it never starts by itself when the visitor asks for reduced
+// motion.  A loop has no sound track.  Without scripts the loop keeps
+// the browser's own controls, so the visitor can still play it.
+
+import { media } from "../data/media";
+
+interface Props {
+    /** Key in MEDIA. */
+    id: string;
+    /** Caption under the frame.  The default slot overrides it. */
+    caption?: string;
+    /** "eager" for the first capture of a page, "lazy" for the rest. */
+    loading?: "eager" | "lazy";
+    class?: string;
+}
+
+const { id, caption, loading = "lazy", class: cls } = Astro.props;
+const m = media(id);
+const hasCaption = Boolean(caption) || Astro.slots.has("default");
+---
+<figure class:list={["frame", cls]}>
+    {/* A loop loses the browser controls when the script runs, and
+        with them its place in the reading order of some screen
+        readers.  The group carries the text of the loop. */}
+    <div
+        class="frame-view"
+        style={`aspect-ratio: ${m.width} / ${m.height}`}
+        role={m.kind === "video" ? "group" : undefined}
+        aria-label={m.kind === "video" ? m.alt : undefined}
+    >
+        {m.kind === "image" ? (
+            <img
+                src={m.src}
+                alt={m.alt}
+                width={m.width}
+                height={m.height}
+                loading={loading}
+                decoding="async"
+                fetchpriority={loading === "eager" ? "high" : undefined}
+            />
+        ) : (
+            <>
+                <video
+                    data-loop
+                    controls
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    poster={m.poster}
+                    width={m.width}
+                    height={m.height}
+                >
+                    <source src={m.src} type="video/webm" />
+                    {m.mp4 && <source src={m.mp4} type="video/mp4" />}
+                </video>
+                <button type="button" class="frame-toggle" data-loop-toggle hidden>
+                    <span data-when="paused">Play</span>
+                    <span data-when="playing">Pause</span>
+                    <span class="visually-hidden"> the {m.label} loop</span>
+                </button>
+            </>
+        )}
+    </div>
+    {hasCaption && (
+        <figcaption><slot>{caption}</slot></figcaption>
+    )}
+</figure>
+
+<script>
+    // One observer for all loops of the current page.  Astro's client
+    // router swaps the body, so each navigation builds the set again
+    // and drops the observer of the page before.
+    let observer: IntersectionObserver | undefined;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // A visitor who asks the browser to save data gets no automatic
+    // download of a loop.  The button still plays it.
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+
+    function loops(): HTMLVideoElement[] {
+        return [...document.querySelectorAll<HTMLVideoElement>("video[data-loop]")];
+    }
+
+    function setUpLoops(): void {
+        observer?.disconnect();
+        observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                const video = entry.target as HTMLVideoElement;
+                if (entry.isIntersecting && !still.matches && !saveData && video.dataset.stopped !== "true") {
+                    void video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
+            }
+        }, { threshold: 0.35 });
+
+        for (const video of loops()) {
+            if (video.dataset.ready !== "true") {
+                video.dataset.ready = "true";
+                // The button replaces the browser's controls.
+                video.controls = false;
+                const view = video.parentElement;
+                const button = view?.querySelector<HTMLButtonElement>("[data-loop-toggle]");
+                if (button) button.hidden = false;
+                const sync = () => view?.classList.toggle("is-playing", !video.paused);
+                video.addEventListener("play", sync);
+                video.addEventListener("pause", sync);
+                button?.addEventListener("click", () => {
+                    if (video.paused) {
+                        video.dataset.stopped = "false";
+                        void video.play().catch(() => {});
+                    } else {
+                        // The visitor paused it: do not start it again on scroll.
+                        video.dataset.stopped = "true";
+                        video.pause();
+                    }
+                });
+            }
+            observer.observe(video);
+        }
+    }
+
+    // A visitor who turns reduced motion on while a loop plays gets a
+    // still page at once.
+    still.addEventListener("change", () => {
+        if (still.matches) loops().forEach(video => video.pause());
+    });
+
+    // Set up at once, so the first screen does not wait for the load
+    // event.  astro:page-load covers each client-side navigation, and a
+    // second run on the same page changes nothing.
+    setUpLoops();
+    document.addEventListener("astro:page-load", setUpLoops);
+</script>
+
+
+<style>
+    .frame {
+        margin: 0;
+        min-width: 0;
+    }
+    .frame-view {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        background: var(--card);
+    }
+    /* The spectrum rail of the shell, along the top edge of each frame. */
+    .frame-view::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 2px;
+        background: var(--accent-gradient);
+        z-index: 1;
+    }
+    .frame-view img,
+    .frame-view video {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .frame-toggle {
+        position: absolute;
+        /* Top right, so the button of a tall loop is in view with the
+           top of the loop. */
+        right: var(--space-3);
+        top: var(--space-3);
+        z-index: 2;
+        padding: var(--space-1) var(--space-3);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--fg);
+        background: color-mix(in srgb, var(--ground) 82%, transparent);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+    }
+    .frame-toggle:hover { border-color: var(--fg-dim); }
+    .frame-toggle [data-when="playing"] { display: none; }
+    .frame-view.is-playing .frame-toggle [data-when="playing"] { display: inline; }
+    .frame-view.is-playing .frame-toggle [data-when="paused"] { display: none; }
+    figcaption {
+        margin-top: var(--space-3);
+        font-size: var(--font-ui);
+        line-height: 1.5;
+        color: var(--fg-dim);
+    }
+</style>

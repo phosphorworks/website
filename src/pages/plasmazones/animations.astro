@@ -22,7 +22,6 @@ import GuideToc from "../../components/GuideToc.astro";
 import ShaderCard from "../../components/ShaderCard.astro";
 import type { TocEntry } from "../../lib/toc";
 import animationData from "../../data/plasmazones/animations.json";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 interface Animation {
@@ -151,7 +150,7 @@ function tagsFor(anim: Animation): string[] {
                 you switch desktops. {animations.length} ship in-box across
                 {grouped.length} categories, built on the same GLSL
                 contract as the other two shader families. User packs drop
-                into <code>~/.local/share/plasmazones/animations/</code>
+                into <code>~/.local/share/phosphor-works/shaders/animations/</code>
                 and hot-reload on save.
             </p>
             <p class="muted">

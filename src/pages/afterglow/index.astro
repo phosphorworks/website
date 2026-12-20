@@ -9,9 +9,9 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AppHero from "../../components/AppHero.astro";
 import Button from "../../components/Button.astro";
+import Media from "../../components/Media.astro";
 import { appBySlug } from "../../data/apps";
 import { NAV } from "../../data/nav";
-import "../../styles/home.css";
 
 const app = appBySlug("afterglow");
 
@@ -87,6 +87,10 @@ const docGroups = Object.entries(
             <Button slot="actions" href={app.repo}>GitHub</Button>
         </AppHero>
 
+        <Media id="afterglow-splits-tabs" loading="eager" class="app-shot">
+            Three tabs and three panes with a git graph, source code and an inline image. The capture shows a development build.
+        </Media>
+
         <div class="status-note" role="note">
             <p>
                 <strong>No release yet.</strong> Afterglow is in active
@@ -103,10 +107,20 @@ const docGroups = Object.entries(
                     <li class="feature" style={`--t: ${i / (FEATURES.length - 1)}`}>
                         <h3>{f.title}</h3>
                         <p>{f.body}</p>
-                        <a class="feature-more" href={f.href}>Read more →</a>
+                        <a class="feature-more" href={f.href} aria-label={`Read more: ${f.title}`}>Read more →</a>
                     </li>
                 ))}
             </ul>
+        </section>
+
+        <section class="app-section">
+            <h2>In motion</h2>
+            <div class="shot-grid">
+                <Media id="afterglow-typing-loop">Commands, output and an inline image in two panes.</Media>
+                <Media id="afterglow-reactor-loop">
+                    The shader passes of the terminal draw the <code>phosphor</code> example scene. The capture has a low frame rate. The scene itself is smooth.
+                </Media>
+            </div>
         </section>
 
         <section class="app-section">

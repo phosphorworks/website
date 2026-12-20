@@ -15,7 +15,6 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import { ICONS } from "../../data/brand";
-import "../../styles/home.css";
 
 const VARIANTS = [
     { shape: "square", theme: "dark",  label: "Dark" },
@@ -307,7 +306,7 @@ const MASCOTS = ["glim", "wisp", "nocti"];
     .color-bar > div:nth-child(2) { background: var(--brand-blue);   color: #F6F9FF; }
     .color-bar > div:nth-child(3) { background: var(--brand-purple); color: #F6F9FF; }
     .color-bar > div:nth-child(4) { background: var(--brand-rose);   color: #F6F9FF; }
-    /* The <code> hex overrides home.css's generic `code { color:
+    /* The <code> hex overrides global.css's generic `code { color:
        var(--brand-cyan) }` so the hex inherits the swatch's own
        color.  On the cyan swatch that's #050916 (dark); on the rest
        it's #F6F9FF.  Without this the hex renders in brand-cyan and

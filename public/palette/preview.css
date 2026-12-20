@@ -5,16 +5,16 @@
  * Phosphor palette preview — palette-specific content styles only.
  *
  * Chrome (body, .container, topbar, footer, skip link, theme toggle)
- * is driven by home.css via the Astro page's module import.  This
+ * is driven by global.css via the Astro page's module import.  This
  * file layers on top with hero/swatch/role/zone/ANSI/gradient-bar
  * shapes; values come from whichever of preview-{dark,light}.css is
  * enabled via the palette-local --hero-bg / --on-surface / etc.
- * tokens.  Those tokens don't overlap with home.css's site tokens
+ * tokens.  Those tokens don't overlap with global.css's site tokens
  * on purpose — the palette is its own mini design-system preview.
  */
 
 /* The palette page uses the same .container width as every other
-   landing page (980px from home.css) — no per-page override.  The
+   landing page (980px from global.css) — no per-page override.  The
    swatch / role / ANSI grids reflow at narrower widths via their
    own auto-fill rules below. */
 
@@ -95,7 +95,7 @@
 }
 
 /* ── Section headings ────────────────────────────────────────── */
-/* Section heading (h2) base comes from home.css's global eyebrow
+/* Section heading (h2) base comes from global.css's global eyebrow
    style.  The palette sections pair the eyebrow with an inline
    <small> caption — only that modifier lives here. */
 h2 small {
@@ -278,5 +278,5 @@ h2 small {
 }
 .gradient-bar .stops span { flex: 1; }
 
-/* Footer styling comes from home.css (the palette uses <SiteFooter />
+/* Footer styling comes from global.css (the palette uses <SiteFooter />
    like every other page).  No per-page override needed. */

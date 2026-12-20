@@ -3,9 +3,8 @@
 
 # phosphor-web
 
-phosphor-web is the umbrella site of the **Phosphor** library suite, at <https://phosphor-works.org>. The suite is a
-set of Qt6 / Wayland window-management primitives that [PlasmaZones][pz] and other downstream projects use. The site
-uses [Astro][astro].
+phosphor-web is the site of the **Phosphor** desktop at <https://phosphor-works.org>: the apps, such as
+[PlasmaZones][pz], the libraries that they share, the guides and the news. The site uses [Astro][astro].
 
 ## Contents
 
@@ -13,13 +12,13 @@ uses [Astro][astro].
 src/
   pages/        route files (.astro / .ts) — one file per URL
   layouts/      BaseLayout shared by every page
-  components/   reusable UI (Topbar, Sidebar, Cards, Tabs, search, …)
+  components/   reusable UI (Topbar, Sidebar, Cards, Media, search, …)
   content/      content collections (news), schema in content.config.ts
-  data/         site data (libraries, nav, palette, OG, plasmazones/*)
-  styles/       global CSS (home.css, guide.css)
+  data/         site data (apps, libraries, media, nav, palette, OG, plasmazones/*)
+  styles/       global CSS (global.css, guide.css)
   scripts/      client-side TS (theme toggle, search, palette)
   themes/       Expressive Code theme built from the palette
-public/         static assets served as-is (.nojekyll, palette CSS, robots)
+public/         static assets served as-is (.nojekyll, palette CSS, robots, media/ with the app captures)
 docs/           Doxygen tooling (Doxyfile + header/footer + CSS) for the API ref
 scripts/        build + data-sync tooling (build-docs.sh, sync-*.mjs)
 vendor/         the pinned branding release, from `npm run fetch:branding` (gitignored)
@@ -139,8 +138,9 @@ commits.
 
 ## License
 
-The code is licensed under `GPL-3.0-or-later`, and the license text is in `LICENSE`. The palette hex values are facts
-and have no license restrictions. The brand assets from the branding repository are licensed under CC-BY-SA 4.0.
+The code is licensed under `GPL-3.0-or-later`, and the license text is in `LICENSE`. The captures of the apps in
+`public/media/` have the same license, through `REUSE.toml`. The palette hex values are facts and have no license
+restrictions. The brand assets from the branding repository are licensed under CC-BY-SA 4.0.
 
 [pz]: https://github.com/phosphorworks/PlasmaZones
 [astro]: https://astro.build/

@@ -29,12 +29,14 @@ const here = Astro.url.pathname;
 
 {sec && (
     <aside class="sidebar" aria-label={`${sec.title} navigation`}>
-        {/* Open by default — mobile users get the section list
-            visible on landing, can collapse via the chevron.
-            Desktop hides the chevron entirely (the panel is the
-            persistent rail).  Avoids needing JS to "force open"
-            against the browser's default collapsed-children rule. */}
-        <details class="sidebar-details" open>
+        {/* On a phone the section menu starts closed, so the page
+            content comes first.  From 1100 px the menu is the rail at
+            the side and must be open: a CSS rule shows its content at
+            that width.  The inline script below also sets `open`, for
+            browsers that do not know ::details-content.  The client
+            router runs an inline script one time only, so the script
+            has data-astro-rerun and listens for astro:after-swap. */}
+        <details class="sidebar-details" data-sidebar>
             <summary class="sidebar-toggle">
                 <span class="sidebar-eyebrow">{sec.title}</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sidebar-chev">
@@ -60,6 +62,32 @@ const here = Astro.url.pathname;
                 </ul>
             </nav>
         </details>
+        <script is:inline data-astro-rerun>
+            (() => {
+                const wide = window.matchMedia("(min-width: 1100px)");
+                const apply = () => {
+                    const details = document.querySelector("details[data-sidebar]");
+                    if (!details) return;
+                    if (wide.matches) details.open = true;
+                    // At this width the summary is the title of the
+                    // rail and not a switch, so the keyboard skips it.
+                    const summary = details.querySelector("summary");
+                    if (summary) summary.tabIndex = wide.matches ? -1 : 0;
+                    if (!details.dataset.keepOpen) {
+                        details.dataset.keepOpen = "true";
+                        details.addEventListener("toggle", () => {
+                            if (wide.matches && !details.open) details.open = true;
+                        });
+                    }
+                };
+                apply();
+                if (!window.__sidebarWatch) {
+                    window.__sidebarWatch = true;
+                    wide.addEventListener("change", apply);
+                    document.addEventListener("astro:after-swap", apply);
+                }
+            })();
+        </script>
     </aside>
 )}
 
@@ -147,6 +175,18 @@ const here = Astro.url.pathname;
 
     /* ── Desktop sticky rail (≥1100px) ─────────────────────── */
     @media (min-width: 1100px) {
+        /* The rail is always open at this width, also when no script
+           runs and when the client router brings a new page. */
+        .sidebar-details::details-content {
+            content-visibility: visible;
+            display: block;
+        }
+        /* Where that rule works, the summary is the title of the rail
+           and not a switch.  An older browser keeps the switch, so a
+           visitor without scripts can still open the rail. */
+        @supports selector(::details-content) {
+            .sidebar-toggle { pointer-events: none; }
+        }
         .sidebar {
             position: sticky;
             /* Breathing room between the topbar's bottom edge and
@@ -176,7 +216,7 @@ const here = Astro.url.pathname;
     .sidebar-group {
         margin: var(--space-4) 0 var(--space-1);
         padding: 0 var(--space-3);
-        font-size: 10px;
+        font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;

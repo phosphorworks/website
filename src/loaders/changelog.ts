@@ -46,6 +46,24 @@ interface Options {
     file: string;
 }
 
+// Moves each heading of level 3 to 6 up one level.  Lines inside a
+// fenced code block stay as they are.
+export function promoteHeadings(markdown: string): string {
+    // The marker of the open fence, or "" outside a fence.  Only a run
+    // of the same character that is as long as the opening run closes a
+    // fence, so a ``` line inside a ~~~ or a ```` block is text.
+    let fence = "";
+    return markdown.split("\n").map(line => {
+        const marker = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+        // A closing fence has nothing after its run.
+        const closes = /^\s*(`{3,}|~{3,})\s*$/.test(line);
+        if (marker && fence === "") fence = marker;
+        else if (marker && closes && marker[0] === fence[0] && marker.length >= fence.length) fence = "";
+        else if (fence === "") return line.replace(/^#(#{2,5}) /, "$1 ");
+        return line;
+    }).join("\n");
+}
+
 export function changelogLoader({ file }: Options): Loader {
     return {
         name: "plasmazones-changelog",
@@ -98,12 +116,17 @@ export function changelogLoader({ file }: Options): Loader {
                     ? `${release.body}\n\n${linkDefs}\n`
                     : release.body;
 
+                // The page title is the h1, and the changelog writes
+                // its sections as h3.  Move them up one level so the
+                // page has no gap in its heading levels.
+                const leveled = promoteHeadings(withRefs);
+
                 store.set({
                     id: release.version,
                     data,
                     body: release.body,
-                    rendered: await renderMarkdown(withRefs),
-                    digest: generateDigest(withRefs),
+                    rendered: await renderMarkdown(leveled),
+                    digest: generateDigest(leveled),
                 });
             }
             logger.info(`parsed ${store.keys().length} releases from ${path.basename(abs)}`);

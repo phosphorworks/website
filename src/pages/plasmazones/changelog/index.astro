@@ -12,7 +12,6 @@ import { getCollection } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PageHero from "../../../components/PageHero.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
-import "../../../styles/home.css";
 import "../../../styles/guide.css";
 
 const releases = (await getCollection("releases"))
@@ -163,7 +162,7 @@ const sectionClass = (heading: string) =>
     .release-link:hover .release-version { color: var(--link-hover); }
     .release-feature {
         font-family: inherit;
-        font-size: 9.5px;
+        font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.09em;
         text-transform: uppercase;
@@ -184,7 +183,7 @@ const sectionClass = (heading: string) =>
         gap: 5px;
     }
     .release-sec {
-        font-size: 10.5px;
+        font-size: 12px;
         font-weight: 600;
         letter-spacing: 0.03em;
         color: var(--fg-muted);

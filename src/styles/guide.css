@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * Shared styles for long-form guide pages under /guides/.  Layered on
- * top of home.css, which provides the topbar, colors, and container.
+ * top of global.css, which provides the topbar, colors, and container.
  */
 
 .guide { padding-top: 32px; max-width: 860px; }
@@ -118,7 +118,7 @@
 .guide-header .muted {
     margin-top: 4px;
     /* Short page-intro blurbs wrap awkwardly without a balance hint
-       — see the matching note in home.css for section > p.muted. */
+       — see the matching note in global.css for section > p.muted. */
     text-wrap: balance;
 }
 .guide-header .tagline { text-wrap: balance; }
@@ -158,7 +158,7 @@
 .guide li { margin-bottom: 6px; }
 
 /* Inline <code> in prose — flat, color-only, matching the rest of
-   the site's `code` rule in home.css.  The previous pill-style
+   the site's `code` rule in global.css.  The previous pill-style
    (1px 6px padding, card-high background) created a visible gap
    before and after every inline code span because the padding
    stacked on top of the normal text whitespace.  Reading a
@@ -204,7 +204,7 @@
 .guide table th {
     color: var(--fg-dim);
     font-weight: 600;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     border-bottom: 1px solid var(--border);

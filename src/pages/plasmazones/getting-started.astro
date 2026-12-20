@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 // First-run tour for PlasmaZones.  Values sourced from the repo
-// at /home/nlavender/Documents/PlasmaZones — CMakeLists.txt,
+// of PlasmaZones: CMakeLists.txt,
 // configdefaults.h, kcm/*.desktop.
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -14,7 +14,6 @@ import Sidebar from "../../components/Sidebar.astro";
 import GuideToc from "../../components/GuideToc.astro";
 import PrevNext from "../../components/PrevNext.astro";
 import { extractGuideHeadings } from "../../lib/toc";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 const toc = extractGuideHeadings(import.meta.url);
@@ -77,7 +76,7 @@ const toc = extractGuideHeadings(import.meta.url);
         </p>
         <p class="muted">
             Layouts persist as JSON under
-            <code>~/.config/plasmazones/</code> with normalized
+            <code>~/.config/phosphor-works/plasmazones/</code> with normalized
             0..1 coordinates, so the same layout works at any
             screen size. Three files live there:
             <code>config.json</code> for settings,
@@ -136,7 +135,7 @@ const toc = extractGuideHeadings(import.meta.url);
                 <span class="muted">
                     Write GLSL for zone highlights and snap
                     previews; drop them into
-                    <code>~/.local/share/plasmazones/shaders/</code>
+                    <code>~/.local/share/phosphor-works/shaders/overlays/</code>
                     and they hot-reload.
                 </span>
             </li>
@@ -145,7 +144,7 @@ const toc = extractGuideHeadings(import.meta.url);
                 <span class="muted">
                     Write autotile algorithms in Luau and
                     drop them into
-                    <code>~/.local/share/plasmazones/algorithms/</code>.
+                    <code>~/.local/share/phosphor-works/algorithms/</code>.
                 </span>
             </li>
             <li>

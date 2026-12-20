@@ -22,7 +22,6 @@ import PrevNext from "../../components/PrevNext.astro";
 import ScrollTemplateCard from "../../components/ScrollTemplateCard.astro";
 import { extractGuideHeadings } from "../../lib/toc";
 import templateData from "../../data/plasmazones/scrolling-templates.json";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 interface TemplateColumn {
@@ -240,7 +239,7 @@ const SECTIONS: { title: string; id: string; rows: Shortcut[] }[] = [
             next monitor at the strip's edge, so these exist for users who
             want niri's exact edge behavior. Bind them under
             <code>Shortcuts.Scrolling</code> in
-            <code>~/.config/plasmazones/config.json</code> — an unbound
+            <code>~/.config/phosphor-works/plasmazones/config.json</code> — an unbound
             entry never registers with KGlobalAccel, so it does not appear
             in the system Shortcuts page until it has a sequence.
         </p>
@@ -257,7 +256,7 @@ const SECTIONS: { title: string; id: string; rows: Shortcut[] }[] = [
             </li>
             <li>
                 <a href="/plasmazones/dbus/#interfaces">Scrolling over D-Bus →</a>
-                <span class="muted">Inspect and drive the strip from a script on <code>org.plasmazones</code>.</span>
+                <span class="muted">Inspect and drive the strip from a script on <code>org.phosphor_works.Placement</code>.</span>
             </li>
             <li>
                 <a href="https://github.com/phosphorworks/phosphor-engine-libs/tree/main/data/scrolling-templates">Bundled template sources on GitHub →</a>
@@ -286,7 +285,7 @@ const SECTIONS: { title: string; id: string; rows: Shortcut[] }[] = [
         padding: 8px 12px;
         border-bottom: 1px solid var(--border);
         color: var(--fg-dim);
-        font-size: 11px;
+        font-size: 12px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
         font-weight: 600;

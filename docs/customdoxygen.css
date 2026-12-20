@@ -246,7 +246,7 @@ html.dark-mode {
    Phosphor topbar (injected by docs/header.html above Doxygen content)
    ══════════════════════════════════════════════════════════════════════
 
-   Mirrors src/styles/home.css::.pz-topbar so the Astro topbar and the
+   Mirrors src/styles/global.css::.pz-topbar so the Astro topbar and the
    doxygen topbar render identically.  Colors route through
    doxygen-awesome's own CSS vars (--page-background-color /
    --page-foreground-color / --primary-color) so theme toggle flips
@@ -388,7 +388,7 @@ html.dark-mode {
 html[data-theme="dark"]  .site-theme-icon-light { display: block; }
 html[data-theme="light"] .site-theme-icon-dark  { display: block; }
 
-/* Global focus-visible ring — matches home.css so keyboard users
+/* Global focus-visible ring — matches global.css so keyboard users
    get a consistent affordance across the site ↔ doxygen boundary. */
 a:focus-visible,
 button:focus-visible,

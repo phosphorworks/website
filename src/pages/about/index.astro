@@ -4,7 +4,6 @@
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 import { APPS } from "../../data/apps";
 import { LIBRARIES } from "../../data/libraries";
@@ -170,6 +169,6 @@ import { LIBRARIES } from "../../data/libraries";
 </BaseLayout>
 
 <style>
-    .about { max-width: 780px; padding-top: 32px; }
+    .about { max-width: var(--w-prose); padding-top: 32px; }
     .about-apps { margin-bottom: var(--space-4); }
 </style>

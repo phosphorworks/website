@@ -15,12 +15,16 @@ const COLUMNS: Array<{
 }> = [
     {
         label: "Apps",
-        links: APPS.map(app => ({ label: app.name, href: app.href })),
+        links: [
+            ...APPS.map(app => ({ label: app.name, href: app.href })),
+            { label: "All apps", href: "/apps/" },
+        ],
     },
     {
-        label: "Developers",
+        label: "Docs and developers",
         links: [
-            { label: "Overview",          href: "/developers/"     },
+            { label: "Documentation",     href: "/docs/"           },
+            { label: "Developer overview", href: "/developers/"    },
             { label: "Libraries",         href: "/libraries/"      },
             { label: "Guides",            href: "/guides/"         },
             { label: "API reference",     href: "/api/"            },
@@ -93,7 +97,7 @@ const COLUMNS: Array<{
         border-top: 1px solid var(--border);
     }
     .site-footer-inner {
-        max-width: 1120px;
+        max-width: var(--w-wide);
         margin: 0 auto;
         padding: var(--space-9) var(--space-7);
     }
