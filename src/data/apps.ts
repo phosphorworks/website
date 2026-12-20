@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 // The Phosphor desktop suite: one row per app.  The topbar Apps menu,
-// the home page app grid, the footer, and each app's landing page all
+// the home page, /apps/, the footer, and each app's landing page all
 // read from here, so adding an app or changing its status is one edit.
 //
 // `status` must stay honest.  "Released" means there is a tagged
@@ -10,6 +10,29 @@
 // runs but has not shipped; "In design" means a written design and
 // little or no app code; "Planned" means the app is decided on but
 // not started.
+
+import fs from "node:fs";
+import { newestRelease } from "../loaders/changelog-parse.ts";
+
+// The version of PlasmaZones is the newest dated release of the
+// changelog that `npm run sync:plasmazones` copies, so a release needs
+// no edit here.  The build check in scripts/check-plasmazones-version.mjs
+// reads the same file with the same function.  A missing file is an
+// error: without it each status chip would lose its version.
+//
+// astro.config.mjs defines __SYNCED_CHANGELOG__ as the absolute path of
+// the file.  The built code does not sit beside the data, and the build
+// can start in another directory, so no relative path is right here.
+const syncedChangelog = __SYNCED_CHANGELOG__;
+
+function latestPlasmaZones(): string {
+    if (!fs.existsSync(syncedChangelog)) {
+        throw new Error(`${syncedChangelog} is missing. Run \`npm run sync:plasmazones\`.`);
+    }
+    const version = newestRelease(fs.readFileSync(syncedChangelog, "utf8"));
+    if (!version) throw new Error(`${syncedChangelog} has no dated release.`);
+    return version;
+}
 
 export type AppStatus = "Released" | "In development" | "In design" | "Planned";
 
@@ -59,7 +82,7 @@ export const APPS: SuiteApp[] = [
         role: "Window management",
         summary: "Window snapping, tiling and scrolling for KDE Plasma, with zone layouts, Luau tiling scripts and shader effects.",
         status: "Released",
-        version: "3.5.5",
+        version: latestPlasmaZones(),
         href: "/plasmazones/",
         repo: "https://github.com/phosphorworks/PlasmaZones",
     },
