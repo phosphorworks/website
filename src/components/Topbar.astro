@@ -6,8 +6,9 @@
 // Three-zone grid: brand mark on the left, nav links centered,
 // controls (search / theme / GitHub) on the right.
 //
-// IA: the site leads with the desktop suite.  Four top-level entries:
-//   Apps        the five suite apps, from src/data/apps.ts
+// IA: the site leads with the desktop suite.  Five top-level entries:
+//   Apps        the suite apps, from src/data/apps.ts
+//   Docs        the user docs of each app, and the hub at /docs/
 //   Developers  libraries, guides and the API reference
 //   News        latest posts + RSS
 //   About       project, contributing, brand, palette
@@ -61,11 +62,38 @@ interface NavLink  {
 const LINKS: NavLink[] = [
     {
         label: "Apps",
-        href: "/#apps",
-        match: APPS.map(a => a.href),
+        href: "/apps/",
+        match: ["/apps/", ...APPS.map(a => a.href)],
         apps: true,
         // Text form of the same list, used by the mobile drawer.
         groups: [{ items: APPS.map(a => ({ label: a.name, href: a.href })) }],
+    },
+    {
+        label: "Docs",
+        href: "/docs/",
+        match: ["/docs/"],
+        groups: [
+            {
+                label: "PlasmaZones",
+                items: [
+                    { label: "Install",         href: "/plasmazones/install/"         },
+                    { label: "Getting started", href: "/plasmazones/getting-started/" },
+                    { label: "Settings",        href: "/plasmazones/settings/"        },
+                ],
+            },
+            {
+                label: "Afterglow",
+                items: [
+                    { label: "Build and install", href: "/afterglow/build/"         },
+                    { label: "Configuration",     href: "/afterglow/configuration/" },
+                ],
+            },
+            {
+                items: [
+                    { label: "All documentation", href: "/docs/" },
+                ],
+            },
+        ],
     },
     {
         label: "Developers",
@@ -187,9 +215,9 @@ const isCurrent = (l: NavLink) => l.match.some(m => !m.includes("#") && path.sta
                     </svg>
                 </a>
                 {l.apps ? (
-                    <div class="pz-link-panel pz-apps-panel" role="menu">
+                    <div class="pz-link-panel pz-apps-panel">
                         {APPS.map(app => (
-                            <a class="pz-app-item" role="menuitem" href={app.href}>
+                            <a class="pz-app-item" href={app.href}>
                                 <img src={`/brand/assets/square/dark/${app.icon}.svg`} data-logo="dark" alt="" width="36" height="36" />
                                 <img src={`/brand/assets/square/light/${app.icon}.svg`} data-logo="light" alt="" width="36" height="36" />
                                 <span class="pz-app-text">
@@ -200,14 +228,14 @@ const isCurrent = (l: NavLink) => l.match.some(m => !m.includes("#") && path.sta
                         ))}
                     </div>
                 ) : (
-                    <div class="pz-link-panel" role="menu">
+                    <div class="pz-link-panel">
                         {l.groups!.map(g => (
                             <div class="pz-link-section">
                                 {g.label && (
                                     <div class="pz-link-eyebrow">{g.label}</div>
                                 )}
                                 {g.items.map(i => (
-                                    <a class="pz-link-sub" role="menuitem" href={i.href}>{i.label}</a>
+                                    <a class="pz-link-sub" href={i.href}>{i.label}</a>
                                 ))}
                             </div>
                         ))}

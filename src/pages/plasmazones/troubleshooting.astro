@@ -14,7 +14,6 @@ import Sidebar from "../../components/Sidebar.astro";
 import GuideToc from "../../components/GuideToc.astro";
 import PrevNext from "../../components/PrevNext.astro";
 import { extractGuideHeadings } from "../../lib/toc";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 const toc = extractGuideHeadings(import.meta.url);
@@ -166,8 +165,8 @@ systemctl --user start plasmazones.service`} />
             When filing a bug, attach a support report. It bundles:
         </p>
         <ul>
-            <li>Your <code>~/.config/plasmazones/config.json</code></li>
-            <li>All layouts under <code>~/.local/share/plasmazones/layouts/</code></li>
+            <li>Your <code>~/.config/phosphor-works/plasmazones/config.json</code></li>
+            <li>All layouts under <code>~/.local/share/phosphor-works/layouts/</code></li>
             <li>Current screen topology (monitor geometry + virtual-screen splits)</li>
             <li>Recent daemon logs (default 30 min, configurable)</li>
         </ul>
@@ -181,8 +180,8 @@ plasmazones-report --since 60
 # Write to a specific directory
 plasmazones-report --output ~/Desktop`} />
         <p>Or trigger the same collection over D-Bus:</p>
-        <Code lang="bash" code={`qdbus6 org.plasmazones /PlasmaZones \\
-  org.plasmazones.Control.generateSupportReport 0`} />
+        <Code lang="bash" code={`qdbus6 org.phosphor_works.Placement /org/phosphor_works/Placement \\
+  org.phosphor_works.Placement.Control.generateSupportReport 0`} />
         <p class="muted">
             The D-Bus path is what the
             <code>plasmazones-report</code> CLI calls internally, and

@@ -12,7 +12,6 @@ import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import Breadcrumb from "../../components/Breadcrumb.astro";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 export async function getStaticPaths() {
@@ -111,7 +110,7 @@ const KIND_LABEL = {
         display: inline-block;
         padding: 2px 8px;
         border-radius: var(--radius-sm, 4px);
-        font-size: 11px;
+        font-size: 12px;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;

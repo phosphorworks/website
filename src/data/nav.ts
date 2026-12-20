@@ -131,7 +131,7 @@ export const NAV: Record<string, NavSection> = {
             {
                 label: "Settings reference",
                 href: "/plasmazones/settings/",
-                desc: "All 324 configuration keys, generated from the schema",
+                desc: "Each configuration key, generated from the schema",
             },
             {
                 label: "From FancyZones",
@@ -141,7 +141,7 @@ export const NAV: Record<string, NavSection> = {
             {
                 label: "D-Bus scripting",
                 href: "/plasmazones/dbus/",
-                desc: "17 interfaces on org.plasmazones",
+                desc: "The interfaces on org.phosphor_works.Placement",
             },
             {
                 label: "Troubleshooting",

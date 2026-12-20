@@ -12,7 +12,6 @@ import Sidebar from "../../components/Sidebar.astro";
 import GuideToc from "../../components/GuideToc.astro";
 import PrevNext from "../../components/PrevNext.astro";
 import { extractGuideHeadings } from "../../lib/toc";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 const toc = extractGuideHeadings(import.meta.url);
@@ -51,7 +50,7 @@ const FEATURE_MAP: FeatureRow[] = [
     {
         fancyzones: "Custom zone colors + opacity",
         plasmazones: "Same per-zone colors and opacity, plus optional GLSL shader effects",
-        note: "highlightColor, activeOpacity, and inactiveOpacity are per-zone controls just like FancyZones. For more, the overlay runs through a multipass ShaderEffect with 27 bundled presets, or your own GLSL in ~/.local/share/plasmazones/overlays/.",
+        note: "highlightColor, activeOpacity, and inactiveOpacity are per-zone controls just like FancyZones. For more, the overlay runs through a multipass ShaderEffect with 27 bundled presets, or your own GLSL in ~/.local/share/phosphor-works/shaders/overlays/.",
     },
     {
         fancyzones: "App exclusion list by window class",
@@ -65,7 +64,7 @@ const FEATURE_MAP: FeatureRow[] = [
     {
         fancyzones: "Auto-apply layout to newly-created windows",
         plasmazones: "Auto-apply, plus 27 Luau autotile algorithms",
-        note: "Ships with BSP, Spiral, Master+Stack, Grid, and Monocle among others, and hot-reloads custom ones from ~/.local/share/plasmazones/algorithms/.",
+        note: "Ships with BSP, Spiral, Master+Stack, Grid, and Monocle among others, and hot-reloads custom ones from ~/.local/share/phosphor-works/algorithms/.",
     },
     {
         fancyzones: "Settings UI via PowerToys",
@@ -94,7 +93,7 @@ const DIFFERENCES = [
     },
     {
         title: "Three-file config split",
-        body: "Three files live under ~/.config/plasmazones/: config.json for settings, assignments.json for per-screen layouts, and session.json for ephemeral state. Splitting them avoids write contention.",
+        body: "Three files live under ~/.config/phosphor-works/plasmazones/: config.json for settings, assignments.json for per-screen layouts, and session.json for ephemeral state. Splitting them avoids write contention.",
     },
     {
         title: "Wayland-only",

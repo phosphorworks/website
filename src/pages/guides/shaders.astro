@@ -9,7 +9,6 @@ import Sidebar from "../../components/Sidebar.astro";
 import GuideToc from "../../components/GuideToc.astro";
 import PrevNext from "../../components/PrevNext.astro";
 import { extractGuideHeadings } from "../../lib/toc";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 const toc = extractGuideHeadings(import.meta.url);
@@ -70,11 +69,15 @@ const toc = extractGuideHeadings(import.meta.url);
 └── helpers.glsl        # optional. Pack-local includes.`} />
 
         <p>
-            Bundled effects ship under <code>data/&lt;family&gt;/&lt;id&gt;/</code>
-            in the PlasmaZones source tree, where <code>&lt;family&gt;</code> is
-            <code>overlays</code>, <code>surface</code>, or
-            <code>animations</code>. User-installed effects go under
-            <code>~/.local/share/plasmazones/&lt;family&gt;/&lt;id&gt;/</code> and take
+            Bundled effects are in the
+            <a href="https://github.com/phosphorworks/phosphor-shader-packs">phosphor-shader-packs</a>
+            repository under <code>packs/overlay/</code>,
+            <code>packs/surface/</code> and <code>packs/animation/</code>.
+            They install to
+            <code>share/phosphor-works/shaders/&lt;family&gt;/&lt;id&gt;/</code>,
+            where <code>&lt;family&gt;</code> is <code>overlays</code>,
+            <code>surface</code> or <code>animations</code>. User-installed effects go under
+            <code>~/.local/share/phosphor-works/shaders/&lt;family&gt;/&lt;id&gt;/</code> and take
             precedence over bundled ones with the same <code>id</code> (search paths
             are scanned low-to-high priority, last writer wins). Every
             <code>.frag</code> / <code>.vert</code> / <code>.glsl</code> /
@@ -562,7 +565,7 @@ void main() {
 
         <h2 id="install">Install, validate, and hot-reload</h2>
         <p>
-            Drop the directory under <code>~/.local/share/plasmazones/shaders/&lt;id&gt;/</code>.
+            Drop the directory under <code>~/.local/share/phosphor-works/shaders/overlays/&lt;id&gt;/</code>.
             PlasmaZones picks it up on next settings open; if the file watcher
             hot-reload is on (default), GLSL changes re-compile and re-apply
             within a frame or two. Compile errors surface through the
@@ -592,7 +595,7 @@ void main() {
 
         <p>
             Point your language server (glslls / glsl-language-server) at
-            <code>/usr/share/plasmazones/shaders/shared</code> so
+            <code>/usr/share/phosphor-works/shaders/overlays/shared</code> so
             <code>&lt;common.glsl&gt;</code> resolves too. Re-run
             <code>--emit-preamble</code> whenever you change parameters;
             <code>p_generated.glsl</code> is git-ignored.

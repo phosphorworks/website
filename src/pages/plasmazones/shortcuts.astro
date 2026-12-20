@@ -14,7 +14,6 @@ import Sidebar from "../../components/Sidebar.astro";
 import GuideToc from "../../components/GuideToc.astro";
 import PrevNext from "../../components/PrevNext.astro";
 import { extractGuideHeadings } from "../../lib/toc";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 const toc = extractGuideHeadings(import.meta.url);
@@ -58,7 +57,7 @@ const SNAP: Shortcut[] = [
 
 const LAYOUT: Shortcut[] = [
     { binding: "Meta+Alt+1 … Meta+Alt+9",     action: "Load quick-layout slot 1…9",
-      note: "Slots are defined in ~/.config/plasmazones/assignments.json; assign in the layout picker." },
+      note: "Slots are defined in ~/.config/phosphor-works/plasmazones/assignments.json; assign in the layout picker." },
 ];
 
 const AUTOTILE: Shortcut[] = [
@@ -114,7 +113,7 @@ const SECTIONS: { title: string; id: string; subtitle?: string; rows: Shortcut[]
       subtitle: "Assign Tiling to a screen (or cycle to it with Meta+Shift+T), then pick one of the 27 built-in algorithms or a custom Luau one in Settings. Master+Stack, BSP, Spiral, Grid, and Monocle are the common picks.",
       rows: AUTOTILE },
     { title: "Scrolling",          id: "scrolling",
-      subtitle: "Assign Scrolling to a screen and the whole vocabulary lives on Meta+Alt. Four directional variants ship unbound — a stop-at-the-edge and a wrapping pair for the previous and next column — for users who want niri's exact edge behavior; bind them under Shortcuts.Scrolling in ~/.config/plasmazones/config.json.",
+      subtitle: "Assign Scrolling to a screen and the whole vocabulary lives on Meta+Alt. Four directional variants ship unbound — a stop-at-the-edge and a wrapping pair for the previous and next column — for users who want niri's exact edge behavior; bind them under Shortcuts.Scrolling in ~/.config/phosphor-works/plasmazones/config.json.",
       rows: SCROLLING },
     { title: "Virtual screens",    id: "virtual-screens", rows: VIRTUAL_SCREEN },
 ];
@@ -142,7 +141,7 @@ const SECTIONS: { title: string; id: string; subtitle?: string; rows: Shortcut[]
                 KGlobalAccel with component key
                 <code>plasmazonesd</code>, or an XDG Portal fallback
                 in the portable build
-                (<code>-DUSE_KDE_FRAMEWORKS=OFF</code>). Settings are
+                (<code>-DPLASMAZONES_USE_KDE_FRAMEWORKS=OFF</code>). Settings are
                 keyed by action ID, so rebinding one never touches
                 another.
             </p>

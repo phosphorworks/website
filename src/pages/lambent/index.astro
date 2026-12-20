@@ -10,8 +10,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AppHero from "../../components/AppHero.astro";
 import Button from "../../components/Button.astro";
+import Media from "../../components/Media.astro";
 import { appBySlug } from "../../data/apps";
-import "../../styles/home.css";
 
 const app = appBySlug("lambent");
 const DESIGN = "https://github.com/phosphorworks/Lambent/tree/main/docs/design";
@@ -23,7 +23,7 @@ const IDEAS = [
     },
     {
         title: "Popouts are placed like windows",
-        body: "The control center and the notification center are real windows that the engine positions in a zone, a tile or a strip column, with your gaps and frame style, tied back to the bar by a thin line.",
+        body: "The control center and the notification center are real windows. The engine puts them in a zone, a tile or a strip column, with your gaps and frame style. A thin line ties each one to the bar.",
     },
     {
         title: "Feedback lands on the window it concerns",
@@ -53,7 +53,7 @@ const SERVICES = [
 
 <BaseLayout
     title="Lambent — the Phosphor desktop shell"
-    description="Lambent is the desktop shell for Phosphor: a QML shell whose bar draws the live window layout and whose popouts are placed like windows."
+    description="Lambent is the desktop shell for Phosphor, written in QML. With a placement host, its bar draws the window layout and its popouts open where the engine puts them."
 >
     <main id="main" class="container app-page">
 
@@ -61,13 +61,17 @@ const SERVICES = [
             <p>
                 Lambent is the shell for the Phosphor desktop: the bar,
                 launcher, control center, notifications, on-screen displays
-                and lock screen. It is written in QML on the Phosphor
-                libraries and reads the same placement engines that move your
-                windows, so it can show and act on your layout directly.
+                and lock screen. It is QML on the Phosphor libraries. A
+                placement host gives it the layout of your windows, so the
+                shell can show that layout and act on it.
             </p>
             <Button slot="actions" href={DESIGN} variant="primary">Read the design</Button>
             <Button slot="actions" href={app.repo}>Source</Button>
         </AppHero>
+
+        <Media id="lambent-control-center" loading="eager" class="app-shot">
+            The bar and the quick settings of Lambent on the Phosphor compositor, from a development build. No placement host runs in this session, so the bar shows no window map.
+        </Media>
 
         <div class="status-note" role="note">
             <p>
@@ -80,8 +84,9 @@ const SERVICES = [
         <section class="app-section">
             <h2>Three ideas</h2>
             <p class="lede">
-                Every surface in Lambent carries at least one of these. A
-                surface that carries none is a candidate for removal.
+                These ideas are the design of Lambent. Each surface carries
+                at least one of them. The development build in the pictures
+                does not match each idea yet.
             </p>
             <ul class="feature-grid">
                 {IDEAS.map((idea, i) => (
@@ -94,11 +99,23 @@ const SERVICES = [
         </section>
 
         <section class="app-section">
+            <h2>In pictures</h2>
+            <div class="shot-grid">
+                <Media id="lambent-launcher">The launcher lists open windows and apps together.</Media>
+                <Media id="lambent-notification-osd">A notification and the volume display. With no placement host, the toast opens at its anchor.</Media>
+                <Media id="lambent-notification-center">The notification center keeps the history.</Media>
+                <Media id="lambent-appearance">The wallpaper page of the appearance settings.</Media>
+            </div>
+        </section>
+
+        <section class="app-section">
             <h2>Surfaces</h2>
             <p class="lede">
                 Each surface is a layer-shell or session-lock window that
                 Lambent owns. The wallpaper, the lock screen, the polkit agent
-                and the notification server are all part of the shell.
+                and the notification server are all part of the shell. This
+                list is the design of each surface, and the development build
+                does not match each item yet.
             </p>
             <dl class="surface-list">
                 {SURFACES.map(s => (
@@ -132,9 +149,10 @@ const SERVICES = [
             <h2>Underneath</h2>
             <p class="lede">
                 Lambent's data comes from the <a href="/libraries/">Phosphor
-                service libraries</a>, and its placement state from whichever
-                placement host is running over the Phosphor placement API: the
-                PlasmaZones daemon today, the Phosphor compositor later.
+                service libraries</a>. A placement host supplies its placement
+                state over the Phosphor placement API. The PlasmaZones daemon
+                is one such host. With no host, the bar shows no window map and
+                each popout opens at its anchor.
             </p>
             <ul class="service-list">
                 {SERVICES.map(s => <li>{s}</li>)}

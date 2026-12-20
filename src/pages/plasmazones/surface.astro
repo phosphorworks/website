@@ -21,7 +21,6 @@ import GuideToc from "../../components/GuideToc.astro";
 import ShaderCard from "../../components/ShaderCard.astro";
 import type { TocEntry } from "../../lib/toc";
 import surfaceData from "../../data/plasmazones/surface.json";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 interface SurfaceShader {
@@ -118,7 +117,7 @@ function tagsFor(shader: SurfaceShader): string[] {
                 scene behind the window through a downscaled multipass
                 chain; border packs paint the frame; ambience packs tint,
                 shadow, or texture the result. User packs drop into
-                <code>~/.local/share/plasmazones/surface/</code> and
+                <code>~/.local/share/phosphor-works/shaders/surface/</code> and
                 hot-reload on save.
             </p>
             <p class="muted">

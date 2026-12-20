@@ -27,10 +27,9 @@ import {
     type RoleMap,
 } from "../../data/palette";
 
-// home.css drives all site chrome (topbar, skip link, footer, body,
+// global.css drives all site chrome (topbar, skip link, footer, body,
 // theme toggle).  preview.css layers palette-specific content
 // styles (swatches, roles grid, ANSI cells, gradient bar) on top.
-import "../../styles/home.css";
 
 // Render helpers that pre-compute the on-color + hex lookups once at
 // build time.  The template below just iterates the results; no logic
@@ -103,7 +102,7 @@ const ansi       = ANSI.map(c => ({ ...c, on: onColor(c.hex) }));
                         </div>
                         <div>
                             <div class="hex">{c.hex}</div>
-                            <div class="alias" style="font-size:10px">{c.alias}</div>
+                            <div class="alias" style="font-size: 12px">{c.alias}</div>
                         </div>
                     </div>
                 ))}
@@ -117,7 +116,7 @@ const ansi       = ANSI.map(c => ({ ...c, on: onColor(c.hex) }));
                         </div>
                         <div>
                             <div class="hex">{c.hex}</div>
-                            <div class="alias" style="font-size:10px">{c.alias}</div>
+                            <div class="alias" style="font-size: 12px">{c.alias}</div>
                         </div>
                     </div>
                 ))}

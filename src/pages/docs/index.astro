@@ -1,0 +1,179 @@
+---
+// SPDX-FileCopyrightText: 2026 Phosphor Works Team
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// /docs/: one entry point to all documentation: the user docs of each
+// app, then the developer docs.  The page holds links only.  Each
+// section's own pages and sidebar stay where they are.
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import StatusChip from "../../components/StatusChip.astro";
+import { appBySlug } from "../../data/apps";
+import { NAV } from "../../data/nav";
+import { LIBRARIES } from "../../data/libraries";
+
+const USER_DOCS = [
+    {
+        app: appBySlug("plasmazones"),
+        line: "Install it, learn the three placement modes, and look up each setting.",
+        start: { label: "Getting started", href: "/plasmazones/getting-started/" },
+        links: [
+            { label: "Install",            href: "/plasmazones/install/" },
+            { label: "Snapping",           href: "/plasmazones/snapping/" },
+            { label: "Tiling",             href: "/plasmazones/tiling/" },
+            { label: "Scrolling",          href: "/plasmazones/scrolling/" },
+            { label: "Window rules",       href: "/plasmazones/rules/" },
+            { label: "Keyboard shortcuts", href: "/plasmazones/shortcuts/" },
+            { label: "Settings reference", href: "/plasmazones/settings/" },
+            { label: "Troubleshooting",    href: "/plasmazones/troubleshooting/" },
+        ],
+        count: NAV.plasmazones.entries.length,
+    },
+    {
+        app: appBySlug("afterglow"),
+        line: "Build it from source, configure it, and extend it with Luau scripts and shaders.",
+        start: { label: "Build and install", href: "/afterglow/build/" },
+        links: [
+            { label: "Configuration",      href: "/afterglow/configuration/" },
+            { label: "Appearance",         href: "/afterglow/appearance/" },
+            { label: "Input",              href: "/afterglow/input/" },
+            { label: "Panes and projects", href: "/afterglow/projects/" },
+            { label: "Luau scripting",     href: "/afterglow/scripting/" },
+            { label: "Package index",      href: "/afterglow/package-index/" },
+            { label: "Shaders",            href: "/afterglow/shaders/" },
+            { label: "All documents",      href: "/afterglow/docs/" },
+        ],
+        count: NAV.afterglow.entries.length,
+    },
+];
+
+const SOURCE_DOCS = [
+    {
+        app: appBySlug("compositor"),
+        line: "The repository holds the documents of the compositor.",
+        href: "https://github.com/phosphorworks/Phosphor/blob/main/docs/README.md",
+    },
+    {
+        app: appBySlug("lambent"),
+        line: "The repository tells you how to run and control the shell.",
+        href: "https://github.com/phosphorworks/Lambent/blob/main/docs/RUN.md",
+    },
+];
+
+const DEVELOPER_DOCS = [
+    { title: "Libraries",         href: "/libraries/",       line: `One page for each of the ${LIBRARIES.length} libraries: what it does, its main types and how to link it.` },
+    { title: "Install a library", href: "/guides/install/",  line: "Use a library with find_package, FetchContent or Nix." },
+    { title: "Shader authoring",  href: "/guides/shaders/",  line: "Write a GLSL shader pack: the uniforms, the metadata and multipass." },
+    { title: "Tiling algorithms", href: "/guides/tiling/",   line: "Write a tiling algorithm in sandboxed Luau." },
+    { title: "D-Bus scripting",   href: "/plasmazones/dbus/", line: "Query and drive the PlasmaZones daemon from a script." },
+    { title: "API reference",     href: "/api/",             line: "Generated reference for each public header." },
+];
+---
+<BaseLayout
+    title="Documentation — Phosphor"
+    description="All Phosphor documentation in one place: the user guides for PlasmaZones and Afterglow, the developer guides, the library pages and the API reference."
+>
+    <main id="main" class="container">
+        <PageHero
+            title="Documentation"
+            tagline="Choose an app, or go to the developer docs."
+        />
+
+        <section class="band">
+            <div class="band-head">
+                <h2 class="band-title">Use the apps</h2>
+            </div>
+            <div class="doc-apps">
+                {USER_DOCS.map(doc => (
+                    <article class="doc-app card-surface">
+                        <header>
+                            <img src={`/brand/assets/square/dark/${doc.app.icon}.svg`} data-logo="dark" alt="" width="48" height="48" loading="lazy" />
+                            <img src={`/brand/assets/square/light/${doc.app.icon}.svg`} data-logo="light" alt="" width="48" height="48" loading="lazy" />
+                            <div>
+                                <h3><a href={doc.app.href}>{doc.app.name}</a></h3>
+                                <StatusChip status={doc.app.status} version={doc.app.version} />
+                            </div>
+                        </header>
+                        <p>{doc.line}</p>
+                        <a class="doc-start" href={doc.start.href}>Start here: {doc.start.label} →</a>
+                        <ul>
+                            {doc.links.map(link => <li><a href={link.href}>{link.label}</a></li>)}
+                        </ul>
+                    </article>
+                ))}
+            </div>
+            <ul class="doc-source">
+                {SOURCE_DOCS.map(doc => (
+                    <li>
+                        <strong>{doc.app.name}.</strong> {doc.line}
+                        <a href={doc.href}>Read it on GitHub →</a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+
+        <section class="band">
+            <div class="band-head">
+                <h2 class="band-title">Build with the libraries</h2>
+            </div>
+            <ul class="tile-grid">
+                {DEVELOPER_DOCS.map(doc => (
+                    <li>
+                        <a class="tile card-surface card-link" href={doc.href}>
+                            <h3>{doc.title}</h3>
+                            <p>{doc.line}</p>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </main>
+</BaseLayout>
+
+<style>
+    .doc-apps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: var(--space-4);
+    }
+    .doc-app { padding: var(--space-6); }
+    .doc-app header {
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+        margin-bottom: var(--space-4);
+    }
+    .doc-app header img { width: 48px; height: 48px; }
+    .doc-app h3 { margin: 0 0 var(--space-1); font-size: 20px; font-weight: 800; }
+    .doc-app h3 a { color: inherit; text-decoration: none; }
+    .doc-app h3 a:hover { color: var(--link); }
+    .doc-app p { margin: 0 0 var(--space-4); color: var(--fg-dim); }
+    .doc-start {
+        display: inline-block;
+        margin-bottom: var(--space-4);
+        font-weight: 700;
+        text-decoration: none;
+    }
+    .doc-app ul {
+        list-style: none;
+        margin: 0;
+        padding: var(--space-4) 0 0;
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-2) var(--space-4);
+        font-size: 14px;
+    }
+    .doc-app ul a { text-decoration: none; }
+    .doc-app ul a:hover { text-decoration: underline; }
+    .doc-source {
+        list-style: none;
+        margin: var(--space-5) 0 0;
+        padding: 0;
+        color: var(--fg-dim);
+        font-size: 14px;
+    }
+    .doc-source li { margin-bottom: var(--space-2); }
+    .doc-source strong { color: var(--fg); }
+</style>

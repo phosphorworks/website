@@ -4,50 +4,69 @@
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
-import "../../styles/home.css";
 
 const GUIDES = [
     {
         href: "/guides/install/",
         title: "Install a Phosphor library",
-        blurb: "Link phosphor-* into your Qt6 CMake project three ways: " +
-               "system find_package, FetchContent, and Nix.",
+        blurb: "Link a library into your Qt 6 CMake project with find_package, FetchContent or Nix.",
     },
     {
         href: "/guides/shaders/",
         title: "Shader authoring",
-        blurb: "Write custom GLSL shaders for zone overlays. Uniform contract, " +
-               "metadata schema, audio reactivity, multipass.",
+        blurb: "Write a GLSL shader pack for zone overlays: the uniforms, the metadata, audio input and multipass.",
     },
     {
         href: "/guides/tiling/",
         title: "Tiling algorithms",
-        blurb: "Author custom tiling algorithms in Luau. The pluau library, " +
-               "the sandbox contract, hot-reload.",
+        blurb: "Write a tiling algorithm in Luau: the helper library, the sandbox and how it loads again.",
     },
+];
+
+// Guides that live with one app's docs.
+const RELATED = [
+    { href: "/plasmazones/dbus/",      title: "PlasmaZones D-Bus scripting", blurb: "Query and drive the daemon from a script." },
+    { href: "/afterglow/scripting/",   title: "Afterglow Luau scripting",    blurb: "Scripts and packages that react to terminal events." },
+    { href: "/afterglow/shader-api/",  title: "Afterglow shader API",        blurb: "Write shader passes for the terminal." },
+    { href: "/api/",                   title: "API reference",               blurb: "Generated reference for each public header." },
 ];
 ---
 
-<BaseLayout title="Phosphor — Guides" description="Authoring guides for Phosphor shaders, tiling algorithms, and more.">
-    <main id="main" class="container guides-index">
-
+<BaseLayout title="Phosphor — Guides" description="Guides for developers: install a Phosphor library, write a shader pack, and write a tiling algorithm.">
+    <main id="main" class="container">
         <PageHero
             title="Guides"
-            tagline="Authoring guides for the pluggable extension points of Phosphor and PlasmaZones."
+            tagline="How to build on Phosphor and extend the apps."
         />
 
-        <ul class="links">
-            {GUIDES.map(g => (
-                <li>
-                    <a href={g.href}>{g.title} →</a>
-                    <span class="muted">{g.blurb}</span>
-                </li>
-            ))}
-        </ul>
+        <section class="band">
+            <h2 class="visually-hidden">Developer guides</h2>
+            <ul class="tile-grid">
+                {GUIDES.map(g => (
+                    <li>
+                        <a class="tile card-surface card-link" href={g.href}>
+                            <h3>{g.title}</h3>
+                            <p>{g.blurb}</p>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
 
-        </main>
+        <section class="band">
+            <div class="band-head">
+                <h2 class="band-title">In the app docs</h2>
+            </div>
+            <ul class="tile-grid">
+                {RELATED.map(g => (
+                    <li>
+                        <a class="tile card-surface card-link" href={g.href}>
+                            <h3>{g.title}</h3>
+                            <p>{g.blurb}</p>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </main>
 </BaseLayout>
-
-<style>
-    .guides-index { padding-top: 40px; }
-</style>

@@ -29,7 +29,6 @@ import SettingsTable from "../../components/SettingsTable.astro";
 import type { SettingKey } from "../../components/SettingsTable.astro";
 import { extractGuideHeadings } from "../../lib/toc";
 import settingsData from "../../data/plasmazones/settings.json";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 interface SchemaGroup {
@@ -185,7 +184,7 @@ const toc = extractGuideHeadings(import.meta.url);
                 script, or set by hand.
             </p>
             <p class="muted">
-                Settings live in <code>~/.config/plasmazones/config.json</code>,
+                Settings live in <code>~/.config/phosphor-works/plasmazones/config.json</code>,
                 grouped under the dotted paths below. You can also read and
                 write any of them at runtime over
                 <a href="/plasmazones/dbus/">D-Bus</a>, which is the better

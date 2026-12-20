@@ -22,7 +22,6 @@ import GuideToc from "../../components/GuideToc.astro";
 import ShaderCard from "../../components/ShaderCard.astro";
 import type { TocEntry } from "../../lib/toc";
 import overlayData from "../../data/plasmazones/overlays.json";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 // Detect which shaders have captured preview videos.  import.meta.glob
@@ -138,7 +137,7 @@ const videoFor = (shader: Shader) =>
                 previews, and drag ghosts. {shaders.length} ship in-box
                 across {grouped.length} categories, each taking up to
                 four image textures; user shaders drop into
-                <code>~/.local/share/plasmazones/overlays/</code> and
+                <code>~/.local/share/phosphor-works/shaders/overlays/</code> and
                 hot-reload on save. Authoring contract, uniform
                 block, and helper functions are in the
                 <a href="/guides/shaders/">Shader authoring guide</a>.

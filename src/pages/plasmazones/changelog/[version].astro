@@ -11,7 +11,6 @@ import type { CollectionEntry } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import PageHero from "../../../components/PageHero.astro";
 import Breadcrumb from "../../../components/Breadcrumb.astro";
-import "../../../styles/home.css";
 import "../../../styles/guide.css";
 
 export async function getStaticPaths() {
@@ -132,11 +131,16 @@ const jsonLd = {
 
     /* Reuse the guide prose rhythm rather than redeclaring the type
        scale — same approach as the news body. */
-    .release-body :global(h3) {
+    /* The loader moves the changelog's section headings up to h2.
+       They keep the small look that they had as h3. */
+    .release-body :global(h2) {
         margin-top: var(--space-6);
         margin-bottom: var(--space-3);
         font-size: var(--font-h3);
+        letter-spacing: 0;
+        padding-top: 0;
         padding-bottom: var(--space-2);
+        border-top: 0;
         border-bottom: 1px solid var(--border);
     }
     .release-body :global(p),
@@ -178,7 +182,7 @@ const jsonLd = {
     }
     .release-nav a { text-decoration: none; color: var(--link); }
     .release-nav a:hover { color: var(--link-hover); }
-    .release-nav span { display: block; font-size: 11px; color: var(--fg-muted); }
+    .release-nav span { display: block; font-size: 12px; color: var(--fg-muted); }
     .release-nav b { font-family: var(--font-mono); }
     .release-nav-next { text-align: right; }
     .release-nav-all { color: var(--fg-dim); }

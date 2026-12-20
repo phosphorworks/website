@@ -9,7 +9,6 @@ import Sidebar from "../../components/Sidebar.astro";
 import GuideToc from "../../components/GuideToc.astro";
 import PrevNext from "../../components/PrevNext.astro";
 import { extractGuideHeadings } from "../../lib/toc";
-import "../../styles/home.css";
 import "../../styles/guide.css";
 
 const toc = extractGuideHeadings(import.meta.url);
@@ -54,9 +53,9 @@ const toc = extractGuideHeadings(import.meta.url);
         <h2 id="layout">Where algorithms live</h2>
         <table>
             <tbody>
-                <tr><td><strong>Your algorithms</strong></td><td><code>~/.local/share/plasmazones/algorithms/*.luau</code></td></tr>
-                <tr><td><strong>Bundled (read-only)</strong></td><td><code>/usr/share/plasmazones/algorithms/*.luau</code></td></tr>
-                <tr><td><strong><code>pluau</code> type stubs</strong></td><td><code>/usr/share/plasmazones/pluau.d.luau</code></td></tr>
+                <tr><td><strong>Your algorithms</strong></td><td><code>~/.local/share/phosphor-works/algorithms/*.luau</code></td></tr>
+                <tr><td><strong>Bundled (read-only)</strong></td><td><code>/usr/share/phosphor-works/algorithms/*.luau</code></td></tr>
+                <tr><td><strong><code>pluau</code> type stubs</strong></td><td><a href="https://github.com/phosphorworks/phosphor-engine-libs/blob/main/libs/phosphor-tiles/src/pluau/pluau.d.luau"><code>pluau.d.luau</code></a> in phosphor-engine-libs</td></tr>
             </tbody>
         </table>
         <p>
@@ -71,7 +70,7 @@ const toc = extractGuideHeadings(import.meta.url);
         <h2 id="quickstart">Quick start</h2>
         <p>
             Save this as
-            <code>~/.local/share/plasmazones/algorithms/my-columns.luau</code>:
+            <code>~/.local/share/phosphor-works/algorithms/my-columns.luau</code>:
         </p>
 
 <Code lang="lua" code={`local pluau = pluau
@@ -528,7 +527,7 @@ return pluau.algorithm {
             and <code>luau-analyze</code> know about the injected <code>pluau</code> global:
         </p>
 
-<Code lang="jsonc" code={`// ~/.local/share/plasmazones/algorithms/.luaurc
+<Code lang="jsonc" code={`// ~/.local/share/phosphor-works/algorithms/.luaurc
 {
     "languageMode": "nonstrict",
     "lint": { "*": true },
@@ -537,12 +536,12 @@ return pluau.algorithm {
 }`} />
 
         <p>
-            For full <code>pluau.*</code> type information, point your editor at the shipped
-            stubs (<code>/usr/share/plasmazones/pluau.d.luau</code>). Type-check before
+            For full <code>pluau.*</code> type information, point your editor at the type
+            stubs (<a href="https://github.com/phosphorworks/phosphor-engine-libs/blob/main/libs/phosphor-tiles/src/pluau/pluau.d.luau"><code>pluau.d.luau</code></a> in phosphor-engine-libs). Type-check before
             relying on a layout — CI runs exactly this over the bundled set:
         </p>
 
-<Code lang="bash" code={`luau-analyze ~/.local/share/plasmazones/algorithms/my-columns.luau`} />
+<Code lang="bash" code={`luau-analyze ~/.local/share/phosphor-works/algorithms/my-columns.luau`} />
 
         <p>
             A parse or type error means the daemon will skip the algorithm, so a clean
@@ -577,7 +576,7 @@ return pluau.algorithm {
         <h2 id="install">Install and hot-reload</h2>
         <p>
             Drop your <code>&lt;id&gt;.luau</code> into
-            <code>~/.local/share/plasmazones/algorithms/</code>. The settings app picks
+            <code>~/.local/share/phosphor-works/algorithms/</code>. The settings app picks
             it up immediately and shows it in the picker. Edits hot-reload: save the
             file, switch windows, and the new layout applies within a tick.
         </p>

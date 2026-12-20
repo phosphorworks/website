@@ -16,7 +16,6 @@ import CardGrid from "../../components/CardGrid.astro";
 import Button from "../../components/Button.astro";
 import { LIBRARIES, type Library } from "../../data/libraries";
 import { apiPage, isCppNamespace } from "../../lib/api-pages";
-import "../../styles/home.css";
 
 export function getStaticPaths() {
     return LIBRARIES.map(lib => ({
