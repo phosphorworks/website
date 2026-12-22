@@ -143,12 +143,12 @@ export const MEDIA: Record<string, MediaEntry> = {
         height: 1080,
         alt: "The Lambent notification center with one unread demo notification and the do-not-disturb switch.",
     },
-    "lambent-notification-osd": {
+    "lambent-notification-toast": {
         kind: "image",
-        src: "/media/lambent-notification-osd.webp",
+        src: "/media/lambent-notification-toast.webp",
         width: 1920,
         height: 1080,
-        alt: "A Lambent notification toast 'Build finished' and the volume indicator at 64% over tiled terminals.",
+        alt: "A Lambent notification toast 'Build finished' at the top right, over tiled terminals.",
     },
     "lambent-appearance": {
         kind: "image",
