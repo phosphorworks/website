@@ -819,7 +819,7 @@ export const LIBRARIES: Library[] = [
         description:
             "The `Phosphor.Notifications` QML module holds the notification center " +
             "of the shell. `NotificationCenter` shows the history in stacks, one for " +
-            "each app, with a filter for the unread notifications and an undo for " +
+            "each app, with an undo for " +
             "Clear. A card opens to its full text, its picture, its buttons and its " +
             "reply field. `NotificationRulesPanel` edits the rules for each app: no " +
             "popup, or a popup with a different time. `NotificationRulesModel` keeps " +
@@ -827,7 +827,7 @@ export const LIBRARIES: Library[] = [
             "`ToastDrawerCard` in `Phosphor.Bar`. The host gives the center a " +
             "`backend` object, so the module is not tied to a notification server.",
         keyTypes: [
-            { name: "NotificationCenter",     purpose: "The inbox: Do Not Disturb, unread filter, stacks for each app, undo for Clear, and the rules as a second page." },
+            { name: "NotificationCenter",     purpose: "The inbox: stacks for each app, undo for Clear, and the rules as a second page." },
             { name: "NotificationCard",       purpose: "One notification: icon, title, text, time, picture, actions and reply." },
             { name: "NotificationRulesPanel", purpose: "Editor of the rules: silent switch, duration, list of recent apps, and entry of a desktop ID." },
             { name: "NotificationRulesModel", purpose: "C++ list model and JSON store of the rules. `evaluate()` gives the rule of a notification." },
@@ -1029,13 +1029,14 @@ export const LIBRARIES: Library[] = [
         slug: "theme",
         namespace: "PhosphorTheme",
         group: "Rendering",
-        oneLiner: "Active design-token store with hot reload and matugen retint.",
+        oneLiner: "Active design-token store with hot reload and palettes from the wallpaper.",
         description:
             "The live design-token store shells bind colors through instead of " +
             "literals. `PaletteStore` keeps one token map per engine, shipping the " +
             "canonical dark palette as its default and merging three input paths " +
             "into the same map: JSON file load with a watcher, in-process " +
-            "`applyTokens()` pushes, and matugen subprocess output. It covers " +
+            "`applyTokens()` pushes, and the palettes that `PaletteGenerator` makes " +
+            "from a wallpaper with no external program. It covers " +
             "Material 3, ANSI 16, and brand-gradient tokens, exposes them through " +
             "the `Phosphor.Theme` QML module and the `IThemeService` C++ surface, " +
             "and renders `{{token}}` templates so external apps can be themed from " +
@@ -1043,7 +1044,8 @@ export const LIBRARIES: Library[] = [
         keyTypes: [
             { name: "PaletteStore",   purpose: "Concrete `IThemeService` with dark defaults, JSON parsing, file watching, QML singleton." },
             { name: "IThemeService",  purpose: "Abstract service: `palette()`, `token()`, `loadFromFile()`, `applyTokens()`, `resetToDefaults()`." },
-            { name: "MatugenRunner",  purpose: "`QProcess` wrapper around matugen; emits `paletteReady(tokens, wallpaper)` / `failed`." },
+            { name: "PaletteGenerator", purpose: "Makes a palette from a wallpaper in the process. Emits `paletteReady(tokens, wallpaper)` or `failed`." },
+            { name: "MatugenRunner",  purpose: "Optional wrapper around the external matugen program, for its JSON output." },
             { name: "TemplateEngine", purpose: "Static renderer for `{{token[.field]}}` substitution with hex/rgb/channel variants." },
         ],
         deps: ["QtCore", "QtGui", "QtQml"],
@@ -1600,7 +1602,7 @@ export const LIBRARIES: Library[] = [
             "`WindowsProvider` are duck-typed over their source models, so the core " +
             "does not link the clipboard service or the Wayland stack. The " +
             "`Phosphor.Launcher` QML module draws the surface: a search field, a " +
-            "filter for each provider, a result list, and a grid for emoji.",
+            "row of provider filters, a result list, and a grid for emoji.",
         keyTypes: [
             { name: "LauncherModel",       purpose: "The rows of every provider for the query, ranked within a provider and filterable to one." },
             { name: "FuzzyMatcher",        purpose: "fzf-compatible fuzzy scorer, with a perfect score for exact-answer providers." },
@@ -1642,7 +1644,7 @@ export const LIBRARIES: Library[] = [
             { name: "LockCard",       purpose: "The card with the user and the password field." },
             { name: "LockAuthField",  purpose: "Password field that shows the idle, authenticating, and failed states." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "QtWaylandClient", "phosphor-wayland", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "QtWaylandClient", "xkbcommon", "phosphor-wayland", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets"],
         seeAlso: [
             { slug: "service-lock", reason: "The `LockService` that holds the session lock and authenticates." },
             { slug: "wayland",      reason: "Provides the session-lock primitives the surface is built on." },
@@ -1654,8 +1656,9 @@ export const LIBRARIES: Library[] = [
         group: "Shell",
         oneLiner: "Appearance window for the style, palettes, wallpaper, bar, and dock of the shell.",
         description:
-            "The `Phosphor.Picker` QML module holds `AppearanceWorkspace`, a window " +
-            "with a sidebar of pages for the look of the shell, such as Style, " +
+            "The `Phosphor.Picker` QML module holds `AppearanceWorkspace`, the " +
+            "content of the Appearance window. A sidebar has the pages for the look " +
+            "of the shell, such as Style, " +
             "Palettes, Dock and apps, and Presets. `AppearanceLibrary` keeps the " +
             "wallpaper catalog and the saved looks. It reads images away from the " +
             "GUI thread and makes a palette from the wallpaper. `ThemePresets` " +
@@ -1666,7 +1669,7 @@ export const LIBRARIES: Library[] = [
             "one. The module also ships `WallpaperSurface`, the background " +
             "wallpaper of each output.",
         keyTypes: [
-            { name: "AppearanceWorkspace", purpose: "The window with the pages for the look of the shell." },
+            { name: "AppearanceWorkspace", purpose: "The content of the window: the pages for the look of the shell." },
             { name: "AppearanceLibrary",   purpose: "The wallpaper catalog, imported images, and saved looks." },
             { name: "RetintController",    purpose: "Debounced live retint with a restore snapshot. `commit()` keeps the palette." },
             { name: "WallpaperCandidates", purpose: "Scans the wallpaper directories for image files, current wallpaper first." },
@@ -1675,7 +1678,7 @@ export const LIBRARIES: Library[] = [
         ],
         deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "phosphor-paths", "phosphor-theme", "phosphor-design", "phosphor-style", "phosphor-shell-widgets", "phosphor-shell"],
         seeAlso: [
-            { slug: "theme", reason: "`PaletteStore` and `MatugenRunner`, the store and runner the retint drives." },
+            { slug: "theme", reason: "`PaletteStore` and `PaletteGenerator`, the store and the runner that the retint drives." },
         ],
     },
     {
