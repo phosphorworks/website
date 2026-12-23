@@ -384,7 +384,7 @@
       "group": "Gestures",
       "keys": [
         {
-          "default": true,
+          "default": false,
           "description": "Enable touchpad swipe, pinch, and hold gestures across placement modes.",
           "key": "Enabled",
           "type": "bool"
@@ -438,20 +438,6 @@
         {
           "default": [
             {
-              "action": "snap.focus_direction",
-              "direction": "any",
-              "fingers": 3,
-              "gestureType": "swipe",
-              "mode": "snap"
-            },
-            {
-              "action": "tile.focus_direction",
-              "direction": "any",
-              "fingers": 3,
-              "gestureType": "swipe",
-              "mode": "autotile"
-            },
-            {
               "action": "scroll.pan_strip",
               "direction": "along_axis",
               "fingers": 3,
@@ -493,7 +479,7 @@
       "keys": [
         {
           "default": {},
-          "description": "Zone-overlay shader assignments (global baseline plus per-layout overrides). The settings app's Appearance \u2192 Overlays \u2192 Layouts page writes this, so it is not meant to be edited by hand.",
+          "description": "Zone-overlay shader assignments (global baseline plus per-layout overrides). The settings app's Appearance → Overlays → Layouts page writes this, so it is not meant to be edited by hand.",
           "key": "OverlayShaderTree",
           "type": "QVariantMap"
         }
@@ -2697,6 +2683,12 @@
         },
         {
           "default": true,
+          "description": "Show on-screen displays.",
+          "key": "ShowOsd",
+          "type": "bool"
+        },
+        {
+          "default": true,
           "description": "Show notification when switching between zone layouts.",
           "key": "OsdOnLayoutSwitch",
           "type": "bool"
@@ -2712,26 +2704,6 @@
           "description": "Show notification when moving windows with keyboard shortcuts.",
           "key": "NavigationOsd",
           "type": "bool"
-        },
-        {
-          "choices": [
-            {
-              "token": "none",
-              "value": 0
-            },
-            {
-              "token": "text",
-              "value": 1
-            },
-            {
-              "token": "preview",
-              "value": 2
-            }
-          ],
-          "default": 2,
-          "description": "Visual style of on-screen notifications.",
-          "key": "OsdStyle",
-          "type": "int"
         },
         {
           "choices": [
@@ -2917,7 +2889,7 @@
       "group": "Snapping.Zones.Border",
       "keys": [
         {
-          "default": 2,
+          "default": 1,
           "description": "Thickness of zone borders in pixels.",
           "key": "Width",
           "range": {
@@ -2927,7 +2899,7 @@
           "type": "int"
         },
         {
-          "default": 8,
+          "default": 14,
           "description": "Corner rounding of zones in pixels.",
           "key": "Radius",
           "range": {
@@ -3020,7 +2992,7 @@
       "group": "Snapping.Zones.Opacity",
       "keys": [
         {
-          "default": 0.5,
+          "default": 0.3,
           "description": "Opacity of the zone under the cursor.",
           "key": "Active",
           "range": {
@@ -3030,8 +3002,8 @@
           "type": "double"
         },
         {
-          "default": 0.3,
-          "description": "Opacity of zones not under the cursor.",
+          "default": 0.45,
+          "description": "Opacity of zones not under the cursor. With the default color, the default of 0.45 draws as 0.85 in a light color scheme.",
           "key": "Inactive",
           "range": {
             "max": 1,
@@ -3622,5 +3594,5 @@
     }
   ],
   "keyCount": 415,
-  "schemaVersion": 11
+  "schemaVersion": 12
 }

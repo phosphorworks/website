@@ -1,9 +1,9 @@
 [
   {
     "id": "{1c85ee9a-25f6-4109-a074-b0bc7072418c}",
-    "name": "BSP",
+    "name": "Offset Grid",
     "defaultOrder": 0,
-    "description": "Binary space partitioning with a recursive split layout",
+    "description": "Four zones in two columns with offset rows",
     "type": 5,
     "showZoneNumbers": true,
     "aspectRatioClass": "standard",
@@ -370,15 +370,15 @@
   },
   {
     "id": "{2fda280b-728a-4ad6-9969-b94014017ba8}",
-    "name": "Master + Stack",
-    "description": "Classic tiling layout with 60% master and 40% stacked",
+    "name": "Main and Stack",
+    "description": "A main zone with 60% of the width, and three zones in a stack",
     "type": 5,
     "showZoneNumbers": true,
     "aspectRatioClass": "standard",
     "zones": [
       {
         "id": "{f1be23ab-dd54-4562-afe0-9024be856142}",
-        "name": "Master",
+        "name": "Main",
         "zoneNumber": 1,
         "relativeGeometry": {
           "x": 0,
@@ -499,15 +499,15 @@
   },
   {
     "id": "{b5ec7a8b-4c9d-4fbc-db6a-8eaf2b4c6d8e}",
-    "name": "Portrait Master + Stack",
-    "description": "Top master with side-by-side stack below for vertical monitors",
+    "name": "Portrait Main and Stack",
+    "description": "Main zone at the top, and two zones side by side below, for vertical monitors",
     "type": 5,
     "showZoneNumbers": true,
     "aspectRatioClass": "portrait",
     "zones": [
       {
         "id": "{b5c6d7e8-1111-4444-bbbb-111111111111}",
-        "name": "Master",
+        "name": "Main",
         "zoneNumber": 1,
         "relativeGeometry": {
           "x": 0,
@@ -1146,15 +1146,15 @@
   },
   {
     "id": "{e2b94d5e-1f6a-4c8b-ae3d-5b7c9e1f3a5b}",
-    "name": "Ultrawide Master + Stack",
-    "description": "40% master with 3 stacked zones, proportioned for 21:9 monitors",
+    "name": "Ultrawide Main and Stack",
+    "description": "A main zone with 40% of the width, and three more zones, for 21:9 monitors",
     "type": 5,
     "showZoneNumbers": true,
     "aspectRatioClass": "ultrawide",
     "zones": [
       {
         "id": "{e2b3c4d5-1111-4444-eeee-aaaaaaaaaaaa}",
-        "name": "Master",
+        "name": "Main",
         "zoneNumber": 1,
         "relativeGeometry": {
           "x": 0,
