@@ -812,58 +812,30 @@ export const LIBRARIES: Library[] = [
     },
 
     {
-        slug: "shell-osd",
-        namespace: "Phosphor.OSD",
-        group: "Shell",
-        oneLiner: "On-screen-display framework for volume, brightness, and friends.",
-        description:
-            "The `Phosphor.OSD` framework owns the transient overlay a shell " +
-            "flashes when you change the volume, the brightness, or toggle the " +
-            "mic. `OSDHost` shows one at a time, holds it for a timeout, fades it " +
-            "out, and routes it to the right screen, debouncing repeated triggers " +
-            "so spinning a volume key keeps one surface alive and refreshed " +
-            "instead of stacking a dozen. The framework owns presentation and " +
-            "timing only: the content comes from delegates (four ship built in, " +
-            "and plugins can contribute more) and the triggers come from the host, " +
-            "whether that is a hotkey handler, an IPC call, or a service signal.",
-        keyTypes: [
-            { name: "OSDHost",       purpose: "Per-screen surface manager: one-at-a-time display, hold timer, debounce, fade, screen routing." },
-            { name: "OSDCard",       purpose: "Shared chrome: elevated rounded card with a glyph, label, and optional progress bar." },
-            { name: "VolumeOSD",     purpose: "Speaker glyph and progress; muted cross at zero." },
-            { name: "BrightnessOSD", purpose: "Sun glyph and progress." },
-            { name: "MicOSD",        purpose: "Microphone glyph; a red slash and label when muted." },
-            { name: "CapsLockOSD",   purpose: "Caps-lock glyph, primary-tinted when on." },
-        ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "phosphor-theme", "phosphor-shell-widgets"],
-        seeAlso: [
-            { slug: "shell-widgets",  reason: "The atoms the cards and delegates are composed from." },
-            { slug: "service-pipewire", reason: "A typical trigger source for the volume delegate." },
-        ],
-    },
-
-    {
         slug: "shell-notifications",
         namespace: "Phosphor.Notifications",
         group: "Shell",
-        oneLiner: "Toast framework for notification popups.",
+        oneLiner: "Notification center, its cards and the rules for each app.",
         description:
-            "The `Phosphor.Notifications` toast framework: the transient popups a " +
-            "shell flashes when an app posts a notification. `ToastHost` stacks " +
-            "them newest-on-top, shows up to `maxVisible` at once and queues the " +
-            "rest, auto-dismisses each after a timeout that pauses while you hover " +
-            "it, and animates the reflow when one leaves. It owns presentation, " +
-            "queueing, and timing only — notification ingest is a separate " +
-            "concern, and the host feeds toasts in by calling `show()`, typically " +
-            "wiring `phosphor-service-notifications` to that call. A seam is left " +
-            "where a rules service can suppress or retime a toast.",
+            "The `Phosphor.Notifications` QML module holds the notification center " +
+            "of the shell. `NotificationCenter` shows the history in stacks, one for " +
+            "each app, with a filter for the unread notifications and an undo for " +
+            "Clear. A card opens to its full text, its picture, its buttons and its " +
+            "reply field. `NotificationRulesPanel` edits the rules for each app: no " +
+            "popup, or a popup with a different time. `NotificationRulesModel` keeps " +
+            "the rules in a JSON file. The popup of a new notification is " +
+            "`ToastDrawerCard` in `Phosphor.Bar`. The host gives the center a " +
+            "`backend` object, so the module is not tied to a notification server.",
         keyTypes: [
-            { name: "ToastHost", purpose: "Top-right toast stack: queueing beyond `maxVisible`, dismiss and promote, slide and reflow transitions." },
-            { name: "Toast",     purpose: "One toast card: image, app name, summary, rich-text body, close, urgency accent, hover-to-pause." },
+            { name: "NotificationCenter",     purpose: "The inbox: Do Not Disturb, unread filter, stacks for each app, undo for Clear, and the rules as a second page." },
+            { name: "NotificationCard",       purpose: "One notification: icon, title, text, time, picture, actions and reply." },
+            { name: "NotificationRulesPanel", purpose: "Editor of the rules: silent switch, duration, list of recent apps, and entry of a desktop ID." },
+            { name: "NotificationRulesModel", purpose: "C++ list model and JSON store of the rules. `evaluate()` gives the rule of a notification." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "phosphor-theme", "phosphor-shell-widgets"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "QtQuickControls2", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets"],
         seeAlso: [
-            { slug: "shell-widgets",         reason: "The atoms a toast card is composed from." },
-            { slug: "service-notifications", reason: "The `org.freedesktop.Notifications` server that feeds `show()`." },
+            { slug: "shell-bar",             reason: "Shows the center and the popups in the drawer of the bar." },
+            { slug: "service-notifications", reason: "The `org.freedesktop.Notifications` server that a host connects to the center." },
         ],
     },
     {
@@ -1529,68 +1501,59 @@ export const LIBRARIES: Library[] = [
         slug: "shell-bar",
         namespace: "Phosphor.Bar",
         group: "Shell",
-        oneLiner: "The spectrum-rail bar surface and its built-in widgets.",
+        oneLiner: "The bar of the shell, the drawer of its panels, and the dock.",
         description:
             "The `Phosphor.Bar` QML module. `BarHost` is one layer-shell " +
-            "`PanelWindow` per output: a 2 px spectrum rail on the screen edge " +
-            "over a 26 px band, reserving both as its exclusive zone and taking no " +
-            "keyboard focus. Widgets sit on the band in three `Slot` regions " +
-            "(left, center, right), and each slot mounts them by id through a " +
-            "widget registry the shell provides, so the bar owns no widget code. " +
-            "A popout hangs from the bar as a pane joined to the rail by a " +
-            "`PaneTether`. When the placement engine positions the pane as its " +
-            "own toplevel the bar draws only the tether, routed along the rail to " +
-            "where the pane landed; on an output with no placement engine the " +
-            "pane is drawn inside the bar's own surface. The built-in widgets " +
-            "cover the clock, audio, network, Bluetooth, battery, media, tray, CPU " +
-            "and memory, the focused app, and a placement map that replaces the " +
-            "workspace pager, plus the buttons that open the control center, " +
-            "notifications, and power menu.",
+            "`PanelWindow` for each output. Its widgets are in three `Slot` regions " +
+            "(left, center and right). Each slot makes them by ID through a widget " +
+            "registry that the shell supplies. Each panel of the bar opens in one " +
+            "drawer, which is one shape with the bar. A press on a different widget " +
+            "moves and resizes the same drawer. The on-screen displays and the " +
+            "notification popups use this drawer too. While a window covers the bar, " +
+            "they show on a surface of their own. The module also holds the panels " +
+            "for the calendar, the media, the tray and the system numbers, and the " +
+            "map of the windows.",
         keyTypes: [
-            { name: "BarHost",      purpose: "Per-output layer-shell bar: rail, band, three slots, and the anchored pane with its tether." },
-            { name: "Slot",         purpose: "One left/center/right region; mounts widget groups by id through the shell's widget registry." },
-            { name: "PaneTether",   purpose: "2 px wire from a chip to its pane, routed along the rail when the pane sits elsewhere." },
-            { name: "MapPane",      purpose: "Expanded placement map with desktop buttons and the map's layout and algorithm menu." },
-            { name: "BarWidget",    purpose: "Base for a widget that collapses to zero width when it has nothing to show." },
-            { name: "PlacementMap", purpose: "Live miniature of this screen's placement geometry, with one tick per virtual desktop." },
+            { name: "BarHost",         purpose: "The bar of one output: its widgets, and the one drawer for each panel." },
+            { name: "DockHost",        purpose: "The dock with the apps, Downloads and the trash." },
+            { name: "Slot",            purpose: "One region of the bar. It makes its widgets by ID through the widget registry of the shell." },
+            { name: "MapPane",         purpose: "The map of the windows, with the desktops and the placement mode." },
+            { name: "OsdDrawerPanel",  purpose: "The on-screen display for a level, a state, a power profile or a track." },
+            { name: "ToastDrawerCard", purpose: "The popup of a new notification, with its actions and a line for the time that is left." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "KF6Kirigami", "phosphor-theme", "phosphor-shell-widgets"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets", "phosphor-shell-notifications"],
         seeAlso: [
             { slug: "shell",                reason: "Supplies `PanelWindow` and the placement map the bar draws from." },
-            { slug: "shell-control-center", reason: "The quick-settings surface the shell hangs from the bar as a pane." },
+            { slug: "shell-control-center", reason: "The quick-settings panel in the drawer of the bar." },
         ],
     },
     {
         slug: "shell-control-center",
         namespace: "Phosphor.ControlCenter",
         group: "Shell",
-        oneLiner: "Quick-settings rails for Wi-Fi, Bluetooth, audio, brightness, and idle.",
+        oneLiner: "Quick settings: tiles, volume, brightness, media and battery.",
         description:
-            "The `Phosphor.ControlCenter` QML module: the quick-settings panel a " +
-            "shell opens from the bar. `ControlCenter` lays out a vertical list of " +
-            "52 px control rails and slides a `DetailPanel` over them when the user " +
-            "drills into one. Tiles come from a provider exposing " +
-            "`createTile(id, parent)`, backed in the shell by a " +
-            "`Registry<IControlCenterTileFactory>`, and a null return means the " +
-            "tile is unavailable in this environment. Like `OSDHost` and " +
-            "`ToastHost` it renders into whatever item it is parented to, so the " +
-            "shell decides whether it appears as a pane under the bar or in a " +
-            "standalone popout. Five built-in tiles cover the Wi-Fi radio, " +
-            "Bluetooth power, idle inhibition, default-sink volume, and display " +
-            "brightness. They bind `Phosphor.Service.*` QML types the host " +
-            "registers at runtime, so the library links no service. Tiles do not " +
-            "latch locally: `active` follows the service, and a toggle only asks " +
-            "the service to change.",
+            "The `Phosphor.ControlCenter` QML module holds the quick-settings panel that a " +
+            "shell opens from the bar. `ControlCenter` shows a grid of tiles, the " +
+            "volume and the brightness, the track that plays and the battery. A tile " +
+            "can open a page with its details in the same panel. Tiles come from a " +
+            "provider with `createTile(id, parent)`, which a shell backs with a " +
+            "`Registry<IControlCenterTileFactory>`. A null return means that the tile " +
+            "is not available on this computer. The panel draws into the item that is " +
+            "its parent, so the shell decides where it appears. The built-in tiles " +
+            "bind `Phosphor.Service.*` QML types that the host registers at runtime, " +
+            "so the library links no service.",
         keyTypes: [
-            { name: "ControlCenter", purpose: "Rail list and detail routing: materializes tiles from a provider, one detail view at a time." },
-            { name: "Tile",          purpose: "Chrome for a toggle: icon, label, live readout, and a 2 px underline that shows the state." },
-            { name: "SliderTile",    purpose: "Chrome for a range such as volume or brightness, where the underline is the slider." },
-            { name: "DetailPanel",   purpose: "Drill-in view with a back affordance; the tile supplies its content." },
+            { name: "ControlCenter", purpose: "Main page and routing: makes the tiles from a provider and shows one detail page at a time." },
+            { name: "Tile",          purpose: "A toggle. It shows its name or a value, and a chevron opens its details." },
+            { name: "SliderTile",    purpose: "A range, such as volume or brightness, with an optional details button." },
+            { name: "TrackCard",     purpose: "The track that plays, with its artwork, its title and its buttons." },
+            { name: "DetailPanel",   purpose: "The page of a tile that supplies its own content, with a back control." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "KF6Kirigami", "phosphor-theme", "phosphor-shell-widgets"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets"],
         seeAlso: [
             { slug: "registry",  reason: "Defines `IControlCenterTileFactory`, the registry behind the tile provider." },
-            { slug: "shell-bar", reason: "Hosts the control center as a pane tethered to its chip." },
+            { slug: "shell-bar", reason: "Shows the control center in the drawer of the bar." },
         ],
     },
     {
@@ -1625,31 +1588,30 @@ export const LIBRARIES: Library[] = [
         slug: "shell-launcher",
         namespace: "PhosphorShellLauncher",
         group: "Shell",
-        oneLiner: "Spotlight-style launcher over apps, windows, clipboard, arithmetic, and commands.",
+        oneLiner: "Launcher over apps, actions, windows, clipboard, emoji, arithmetic, and commands.",
         description:
             "Two targets in one directory. The `PhosphorShellLauncher` C++ core " +
             "links without any UI: a port of fzf's default scorer in " +
             "`FuzzyMatcher`, a Desktop Entry parser and scanner, the ranked " +
-            "`LauncherModel`, and five built-in providers implementing " +
+            "`LauncherModel`, and seven built-in providers that implement " +
             "`PhosphorRegistry::ILauncherProvider`. A provider is a pure data " +
-            "source: it takes the query, reports when its results change, and " +
-            "performs a row's primary or alternate action. `ClipboardProvider` " +
-            "and `WindowsProvider` are duck-typed over their source models, so the " +
-            "core does not link the clipboard service or the Wayland stack. The " +
+            "source. It takes the query, reports when its results change, and does " +
+            "the primary or alternate action of a row. `ClipboardProvider` and " +
+            "`WindowsProvider` are duck-typed over their source models, so the core " +
+            "does not link the clipboard service or the Wayland stack. The " +
             "`Phosphor.Launcher` QML module draws the surface: a search field, a " +
-            "provider filter that Tab cycles, a result list with a sliding " +
-            "selection line, and a placement-map miniature of the current screen " +
-            "on which window results are drawn over their cells. All keyboard " +
-            "handling runs from the search field, so focus never leaves it.",
+            "filter for each provider, a result list, and a grid for emoji.",
         keyTypes: [
-            { name: "LauncherModel",       purpose: "Every provider's rows for the query, ranked within a provider and filterable to one." },
+            { name: "LauncherModel",       purpose: "The rows of every provider for the query, ranked within a provider and filterable to one." },
             { name: "FuzzyMatcher",        purpose: "fzf-compatible fuzzy scorer, with a perfect score for exact-answer providers." },
-            { name: "DesktopEntryScanner", purpose: "Walks the applications directories, first match wins per desktop-file id." },
-            { name: "AppsProvider",        purpose: "Installed applications, rescanned when an applications directory changes." },
+            { name: "DesktopEntryScanner", purpose: "Walks the applications directories. The first match wins for each desktop-file id." },
+            { name: "AppsProvider",        purpose: "Installed applications, scanned again when an applications directory changes." },
+            { name: "ActionsProvider",     purpose: "The actions of the shell, from a list that the host gives." },
+            { name: "EmojiProvider",       purpose: "Searches the bundled Unicode emoji by name, shortcode, and keyword." },
             { name: "CommandProvider",     purpose: "Runs the typed line through `/bin/sh -c` when its first word resolves on `PATH`." },
-            { name: "Launcher",            purpose: "QML surface: query field, provider filter, result rows, and the placement-map miniature." },
+            { name: "Launcher",            purpose: "QML surface: search field, provider filter, result rows, and emoji grid." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "KF6Kirigami", "phosphor-registry", "phosphor-theme", "phosphor-shell-widgets"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "phosphor-registry", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets"],
         seeAlso: [
             { slug: "registry",          reason: "Defines `ILauncherProvider` and `ILauncherProviderFactory`." },
             { slug: "service-clipboard", reason: "History source `ClipboardProvider` reaches by name." },
@@ -1659,29 +1621,28 @@ export const LIBRARIES: Library[] = [
         slug: "shell-lock",
         namespace: "PhosphorShellLock",
         group: "Shell",
-        oneLiner: "Lockscreen surface that draws the layout you left as outlines.",
+        oneLiner: "Lock screen with a clock, a password card, media, and a power menu.",
         description:
-            "The `Phosphor.Lock` lockscreen. `LockSurface` is a `QQuickWindow` " +
+            "The `Phosphor.Lock` lock screen. `LockSurface` is a `QQuickWindow` " +
             "marked through `phosphor-wayland` so the QPA plugin gives it the " +
             "`ext_session_lock_surface_v1` role on its output, and it refuses to " +
-            "show while no session lock is held. `LockScreen` is one output's " +
-            "content: every window of that screen's placement map drawn at 1:1 as " +
-            "a static spectrum outline, with the clock, date, and password field " +
-            "placed in the largest empty region of the map, or centered when there " +
-            "is no room. One `LockController` holds the single password behind " +
-            "every screen, so whichever output has keyboard focus feeds the same " +
-            "field. Authentication is not in this library: the shell hands " +
+            "show while no session lock is held. `LockScreen` is the content of one " +
+            "output: a backdrop, the clock with the date, and the card with the " +
+            "password field, in a centered or a split layout. It can also show the " +
+            "media that plays, the number of notifications, and a power menu. One " +
+            "`LockController` holds the single password behind every screen, so " +
+            "whichever output has keyboard focus feeds the same field. " +
+            "Authentication is not in this library. The shell gives " +
             "`LockController` a `LockService` from `phosphor-service-lock`, " +
-            "duck-typed so tests can use a fake. On unlock the outlines fill as the " +
-            "real windows come back.",
+            "duck-typed so tests can use a fake.",
         keyTypes: [
-            { name: "LockSurface",    purpose: "QML window that is one output's session-lock surface; refuses to show without a held lock." },
-            { name: "LockScreen",     purpose: "One output's lock content: layout outlines, clock, date, auth field, battery figure." },
-            { name: "LockController", purpose: "The one password behind every screen; submits to the lock service and tracks its state." },
-            { name: "LockLayout",     purpose: "The placement map's windows as static outlines, filled on unlock." },
-            { name: "LockAuthField",  purpose: "Password field whose edge shows idle, authenticating, and failed states." },
+            { name: "LockSurface",    purpose: "QML window that is the session-lock surface of one output. It refuses to show without a held lock." },
+            { name: "LockScreen",     purpose: "The content of one output: backdrop, clock, card, media, and power menu." },
+            { name: "LockController", purpose: "The one password behind every screen. It submits to the lock service and tracks its state." },
+            { name: "LockCard",       purpose: "The card with the user and the password field." },
+            { name: "LockAuthField",  purpose: "Password field that shows the idle, authenticating, and failed states." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "KF6Kirigami", "phosphor-wayland", "phosphor-theme", "phosphor-shell-widgets"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "QtWaylandClient", "phosphor-wayland", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets"],
         seeAlso: [
             { slug: "service-lock", reason: "The `LockService` that holds the session lock and authenticates." },
             { slug: "wayland",      reason: "Provides the session-lock primitives the surface is built on." },
@@ -1691,30 +1652,28 @@ export const LIBRARIES: Library[] = [
         slug: "shell-picker",
         namespace: "PhosphorShellPicker",
         group: "Shell",
-        oneLiner: "Wallpaper and theme strip that previews palettes on the live desktop.",
+        oneLiner: "Appearance window for the style, palettes, wallpaper, bar, and dock of the shell.",
         description:
-            "The `Phosphor.Picker` strip runs along the bottom screen edge with " +
-            "wallpaper candidates, theme presets, and Apply actions. It has no " +
-            "preview pane. Hovering a wallpaper runs matugen on it and retints the " +
-            "live `PaletteStore`, so the whole shell takes that palette while the " +
-            "pointer rests there, and leaving without Apply restores the previous " +
-            "one. `RetintController` debounces the hover so a sweep across the " +
-            "strip runs matugen once, snapshots the palette on the first preview, " +
-            "and then either restores or commits it. The four fixed spectrum stops " +
-            "are stripped from every incoming palette. `WallpaperCandidates` scans " +
-            "the XDG wallpaper directories for plain images and Plasma wallpaper " +
-            "packages, and `ThemePresets` lists the built-in Dark and Light " +
-            "palettes plus any palette files in the user's directory. The module " +
-            "also ships `WallpaperSurface`, the shell's per-output background " +
-            "wallpaper, which crossfades to a hovered candidate.",
+            "The `Phosphor.Picker` QML module holds `AppearanceWorkspace`, a window " +
+            "with a sidebar of pages for the look of the shell, such as Style, " +
+            "Palettes, Dock and apps, and Presets. `AppearanceLibrary` keeps the " +
+            "wallpaper catalog and the saved looks. It reads images away from the " +
+            "GUI thread and makes a palette from the wallpaper. `ThemePresets` " +
+            "lists the included palettes and the palette files in the directory of " +
+            "the user. `WallpaperCandidates` scans the XDG wallpaper directories " +
+            "for plain image files. `RetintController` tries a palette on the live " +
+            "`PaletteStore`, and then restores the previous one or commits the new " +
+            "one. The module also ships `WallpaperSurface`, the background " +
+            "wallpaper of each output.",
         keyTypes: [
-            { name: "Picker",              purpose: "The bottom-edge strip: candidates, theme tiles, Apply and Apply on all screens." },
-            { name: "RetintController",    purpose: "Debounced live retint with a restore snapshot; `commit()` keeps the palette." },
-            { name: "WallpaperCandidates", purpose: "Scans wallpaper directories for images and Plasma packages, current wallpaper first." },
-            { name: "ThemePresets",        purpose: "Built-in Dark and Light palettes plus user palette files, each with five swatches." },
-            { name: "WallpaperSurface",    purpose: "Per-output Background-layer wallpaper with a two-slot crossfade." },
+            { name: "AppearanceWorkspace", purpose: "The window with the pages for the look of the shell." },
+            { name: "AppearanceLibrary",   purpose: "The wallpaper catalog, imported images, and saved looks." },
+            { name: "RetintController",    purpose: "Debounced live retint with a restore snapshot. `commit()` keeps the palette." },
+            { name: "WallpaperCandidates", purpose: "Scans the wallpaper directories for image files, current wallpaper first." },
+            { name: "ThemePresets",        purpose: "Included palettes plus user palette files, each with six swatches." },
+            { name: "WallpaperSurface",    purpose: "Background-layer wallpaper of one output with a two-slot crossfade." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "phosphor-theme", "phosphor-shell-widgets", "phosphor-shell"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "phosphor-paths", "phosphor-theme", "phosphor-design", "phosphor-style", "phosphor-shell-widgets", "phosphor-shell"],
         seeAlso: [
             { slug: "theme", reason: "`PaletteStore` and `MatugenRunner`, the store and runner the retint drives." },
         ],
@@ -1723,28 +1682,24 @@ export const LIBRARIES: Library[] = [
         slug: "shell-polkit",
         namespace: "Phosphor.Polkit",
         group: "Shell",
-        oneLiner: "PolicyKit authentication prompt attached to the requesting window.",
+        oneLiner: "PolicyKit authentication prompt over a dimmed screen.",
         description:
-            "The `Phosphor.Polkit` QML module draws the prompt for the session's " +
-            "PolicyKit agent. `PolkitPrompt` is a 360 px card hanging under a 2 px " +
-            "rose band across the requesting window's top edge, with the request's " +
-            "message, the requester and action id, a password field, and Cancel " +
-            "and Authenticate actions. `PolkitAnchor` finds that window by looking " +
-            "up the requester's pid through a window tracker and its rect through " +
-            "the screen's placement map; when any link is missing the prompt falls " +
-            "back to the screen edge. `PolkitDim` dims everything except the " +
-            "requesting window while a request is open. The agent itself is " +
-            "`phosphor-service-polkit`. This module only draws for it, duck-typing " +
-            "the agent's `respond()` and `cancel()` so tests can use a fake, and " +
-            "the response goes straight to the agent and is cleared from the field " +
-            "at once.",
+            "The `Phosphor.Polkit` QML module draws the prompt for the PolicyKit " +
+            "agent of the session. `PolkitSurface` covers one screen: `PolkitDim` " +
+            "shades it, and `PolkitPrompt` is a card in the center. The card shows " +
+            "the message of the request, the program that asks, details such as the " +
+            "action id, a password field, and the actions. The agent itself is " +
+            "`phosphor-service-polkit`. This module only draws for it, duck-typed " +
+            "so tests can use a fake. A card acts only on the request that it " +
+            "opened for.",
         keyTypes: [
-            { name: "PolkitPrompt", purpose: "The band and card: message, requester, action id, password field, and actions." },
-            { name: "PolkitAnchor", purpose: "Resolves the requesting window's rect from its pid and the placement map." },
-            { name: "PolkitDim",    purpose: "20 % dim of the screen with a hole left clear for the requester." },
-            { name: "PolkitAction", purpose: "Text action with a 2 px underline, used for Cancel and Authenticate." },
+            { name: "PolkitSurface",       purpose: "The full-screen surface with the shade and the prompt." },
+            { name: "PolkitPrompt",        purpose: "The card: message, requester, details, password field, and actions." },
+            { name: "PolkitPasswordField", purpose: "The password field of the card." },
+            { name: "PolkitDim",           purpose: "The shade over the screen while a request is open." },
+            { name: "PolkitAction",        purpose: "The button for an action of the card." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "phosphor-theme", "phosphor-shell-widgets"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "QtQuickControls2", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets"],
         seeAlso: [
             { slug: "service-polkit", reason: "The PolicyKit agent whose requests this module draws." },
         ],
@@ -1755,22 +1710,18 @@ export const LIBRARIES: Library[] = [
         group: "Shell",
         oneLiner: "Session menu for lock, suspend, hibernate, log out, restart, and shut down.",
         description:
-            "The `Phosphor.Power` QML module holds `PowerMenu`, the panel the " +
-            "shell opens as a modal popout. The shell creates the surface and " +
-            "paints the scrim; this module draws only the panel on it. The six " +
-            "session actions are words in a column on one screen edge, colored by " +
-            "how destructive they are, each with a one-letter shortcut, and a " +
-            "selection line on the edge slides between them. The column sits on " +
-            "the edge the menu was summoned from, so a menu opened from the bar's " +
-            "power button does not make the pointer cross the screen. Log out, " +
-            "restart, and shut down take two presses: the first arms the action " +
-            "and starts a 3 s countdown, the second confirms. Lock is selected by " +
-            "default. Availability comes from logind through a `SessionHost`, and " +
-            "an action logind will not perform is hidden rather than grayed out.",
+            "The `Phosphor.Power` QML module holds `PowerMenu`, the session panel that " +
+            "a shell opens from the bar. The shell creates the surface, and this " +
+            "module draws only the panel on it. Each action is a row with an icon and " +
+            "a name, and a key of one letter runs it. Log out, restart and shut down " +
+            "take two presses. The first press fills the row with the accent color, " +
+            "and the second press runs the action. The arrow keys start at Lock. " +
+            "Availability comes from logind through a `SessionHost`, and the panel " +
+            "hides an action that the system cannot do.",
         keyTypes: [
-            { name: "PowerMenu", purpose: "The session menu panel: action column, selection line, two-press confirm for destructive actions." },
+            { name: "PowerMenu", purpose: "The session panel: a column of actions, a key for each action, and two presses for an action that stops work." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "KF6Kirigami", "phosphor-theme", "phosphor-shell-widgets"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "phosphor-design"],
         seeAlso: [
             { slug: "service-session", reason: "`SessionHost` supplies the logind actions and their availability." },
         ],
