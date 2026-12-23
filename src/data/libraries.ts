@@ -785,26 +785,26 @@ export const LIBRARIES: Library[] = [
         slug: "shell-widgets",
         namespace: "Phosphor.Widgets",
         group: "Shell",
-        oneLiner: "Material 3 QML atoms every shell surface composes from.",
+        oneLiner: "QML parts that the shell surfaces share.",
         description:
-            "The `Phosphor.Widgets` atom library: buttons, sliders, text fields, " +
-            "cards, pills, and the interaction and elevation layers underneath " +
-            "them. Pure QML, themed entirely through `phosphor-theme`'s `Theme` / " +
-            "`Motion` / `StateLayer` singletons, so retuning a palette or a motion " +
-            "curve propagates to every widget with no per-widget edit. It also " +
-            "carries the connected-corner primitives a Phosphor bar is built " +
-            "from, where a panel's bottom edge weaves into the popouts growing out " +
-            "of it as a single continuous `Shape` rather than separate rectangles.",
+            "The `Phosphor.Widgets` module holds the parts that the shell surfaces " +
+            "share. These are the ground of a surface, buttons, icons, the focus " +
+            "ring, and the spectrum rail, stroke and underline. It also has the " +
+            "miniature of the placement map, the audio spectrum, and live thumbnails " +
+            "of windows. The singletons of `phosphor-theme` supply the colors and the " +
+            "motion, so a new palette reaches each widget with no change to the " +
+            "widget. Sliders, text fields and cards come from `Phosphor.Design`.",
         keyTypes: [
-            { name: "PhosphorButton",  purpose: "M3 button in Filled, Tonal, Outlined, and Text variants." },
-            { name: "PhosphorSlider",  purpose: "Continuous horizontal slider; drag the handle or tap the track." },
-            { name: "PhosphorCard",    purpose: "Elevated rounded surface container with a padded content area." },
-            { name: "PhosphorRipple",  purpose: "Shared hover/press state-layer tint plus expanding press ripple." },
-            { name: "ElevationShadow", purpose: "M3 elevation shadow (levels 0-5), used as a `layer.effect`." },
-            { name: "BarCanvas",       purpose: "Connected-corner bar surface whose edge weaves into its popout sockets." },
-            { name: "ConnectedShape",  purpose: "Generic `Shape` painter for an SVG path; the renderer behind BarCanvas." },
+            { name: "ShellSurface",       purpose: "Ground of a shell surface, with its border and its shadow." },
+            { name: "ShellButton",        purpose: "Button with an icon, a text or both. It can be flat or outlined." },
+            { name: "ShellIcon",          purpose: "Icon by name or URL, with an optional tint." },
+            { name: "FocusRing",          purpose: "Keyboard focus of a filled control: a ring outside it, with a gap." },
+            { name: "SpectrumRail",       purpose: "Gradient rail on a screen edge, sampled by position." },
+            { name: "PlacementMiniature", purpose: "Placement map of a screen (zones, tiles or strip columns) as a miniature." },
+            { name: "DecorationSlot",     purpose: "Place where a surface pack decorates the chrome." },
+            { name: "WindowThumbnail",    purpose: "Live thumbnail of a window or an output." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "phosphor-theme", "phosphor-popout"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "QtSvg", "QtWaylandClient", "phosphor-theme", "phosphor-design", "phosphor-animation", "phosphor-audio", "phosphor-identity", "phosphor-wayland"],
         seeAlso: [
             { slug: "theme", reason: "Supplies the tokens every widget binds its colors and motion through." },
             { slug: "shell", reason: "The framework that hosts surfaces built from these atoms." },
@@ -1597,33 +1597,28 @@ export const LIBRARIES: Library[] = [
         slug: "shell-dashboard",
         namespace: "Phosphor.Dashboard",
         group: "Shell",
-        oneLiner: "Full-screen dashboard and keybind cheatsheet drawn on the placement map.",
+        oneLiner: "Full-screen window overview and shortcut reference.",
         description:
-            "The `Phosphor.Dashboard` QML module holds two full-screen overlays. " +
-            "`Dashboard` shows every virtual desktop's live placement map at once, " +
-            "one cell per desktop with the current one outlined, followed by " +
-            "calendar and media cells in the same style. Clicking a cell switches " +
-            "to that desktop, and on open the grid starts scaled so the current " +
-            "desktop's cell covers the screen, then settles. `Cheatsheet` draws " +
-            "the keybind sheet on the screen's own placement map: " +
-            "`ChordLayout.js` puts each spatial chord's label on the rect or gap " +
-            "it acts on, and the non-spatial chords go in a column on the right " +
-            "edge. Typing filters both. The sheet takes keyboard focus on demand " +
-            "rather than exclusively, so a chord pressed while it is open still " +
-            "reaches the compositor. `ShortcutCatalog` reads the bound chords from " +
-            "the PlasmaZones daemon over D-Bus and re-reads them on " +
-            "`shortcutsChanged`. Inputs are properties rather than singletons, so " +
-            "tests drive both surfaces with fakes.",
+            "The `Phosphor.Dashboard` QML module holds two full-screen surfaces. " +
+            "`StageOverview` shows the workspaces of a screen and a preview of the " +
+            "current workspace from its placement map. In scrolling mode, it also " +
+            "lists the windows of that workspace. Press Enter to open the selected " +
+            "window, or drag a window to a different workspace. `Cheatsheet` lists " +
+            "the shortcuts in sections for tiling, snapping, scrolling, general and " +
+            "shell actions. It opens with the section for the mode of the screen, and " +
+            "a search looks in all the modes. `ShortcutCatalog` reads the shortcuts " +
+            "from the placement service over D-Bus, and reads them again after a " +
+            "change. The host gives each surface its data as properties, so tests " +
+            "drive the two surfaces with fakes.",
         keyTypes: [
-            { name: "Dashboard",       purpose: "Every desktop's placement map in one grid, plus calendar and media cells." },
-            { name: "Cheatsheet",      purpose: "Keybind sheet with chord labels on the rects they act on and a column for the rest." },
-            { name: "ShortcutCatalog", purpose: "Reads `getShortcutsJson` from the daemon and exposes the chords as `rows`." },
-            { name: "DesktopCell",     purpose: "One desktop's placement miniature, outlined by current, urgent, or hovered state." },
-            { name: "FullMap",         purpose: "The screen's cells drawn at 1:1, handing their rects to the cheatsheet." },
+            { name: "StageOverview",          purpose: "Workspaces of a screen, and a preview of the current one from its placement map." },
+            { name: "Cheatsheet",             purpose: "Shortcut reference with sections, a search and a filter for assigned shortcuts." },
+            { name: "ShortcutCatalog",        purpose: "Reads `getShortcutsJson` from the placement service and gives the shortcuts as `rows`." },
+            { name: "ShortcutReferenceModel", purpose: "Filters the shortcuts by mode and search text, and puts them in groups." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtDBus", "phosphor-protocol", "phosphor-theme", "phosphor-shell-widgets"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtDBus", "QtQuickShapes", "QtQuickControls2", "phosphor-protocol", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets"],
         seeAlso: [
-            { slug: "shell-widgets", reason: "Supplies `PlacementMiniature`, `TabularText`, and `SpectrumUnderline`." },
+            { slug: "shell-widgets", reason: "Supplies `PlacementMiniature`, `WindowThumbnail`, and `ShellSurface`." },
         ],
     },
     {
