@@ -138,7 +138,7 @@ export const REQUIREMENTS = {
         "Qt 6.11 or newer.",
     ],
     build: [
-        "CMake 3.23 or newer and a C++20 compiler.",
+        "CMake 3.23 or newer and a C++23 compiler.",
         "wayland-scanner.",
         "Kirigami, for the settings app. Each build needs it.",
         "KDE Frameworks 6.26 or newer (optional) for the settings KCM and the KGlobalAccel shortcuts, and PlasmaActivities (optional) for layouts for each activity. -DPLASMAZONES_USE_KDE_FRAMEWORKS=OFF builds without them.",
