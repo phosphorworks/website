@@ -927,7 +927,7 @@ export const LIBRARIES: Library[] = [
         oneLiner: "Typed JSON-over-Unix-socket invocation channel for the shell.",
         description:
             "Lets compositor keybinds, scripts, and other shells drive Phosphor " +
-            "actions by verb, for example `phosphorctl call launcher.toggle`. It " +
+            "actions by verb, for example `lambentctl call launcher.toggle`. It " +
             "runs alongside the D-Bus adaptors rather than replacing them. The " +
             "`IpcRouter` listens on `$XDG_RUNTIME_DIR/phosphor.sock`, registers " +
             "`QObject` targets by name, derives JSON schemas from their " +
