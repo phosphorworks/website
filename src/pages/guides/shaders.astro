@@ -153,7 +153,7 @@ const toc = extractGuideHeadings(import.meta.url);
         <table>
             <thead><tr><th>Field</th><th>Type</th><th>Meaning</th></tr></thead>
             <tbody>
-                <tr><td><code>id</code></td><td><code>string</code></td><td>Key the value is stored under, and the name you read it by in GLSL (<code>p_&lt;id&gt;</code>). Must be a valid GLSL identifier. Also used when querying from D-Bus.</td></tr>
+                <tr><td><code>id</code></td><td><code>string</code></td><td>Key the value is stored under, and the name you read it by in GLSL (<code>p_&lt;id&gt;</code>). Must be a valid GLSL identifier.</td></tr>
                 <tr><td><code>name</code></td><td><code>string</code></td><td>Label in the settings UI. Falls back to <code>id</code>.</td></tr>
                 <tr><td><code>group</code></td><td><code>string</code></td><td>Collapsible section name. Common groups: Motion, Appearance, Audio, Colors, Labels, Camera.</td></tr>
                 <tr><td><code>type</code></td><td><code>string</code></td><td>One of <code>float</code>, <code>int</code>, <code>bool</code>, <code>color</code>, <code>image</code>. Defaults to <code>float</code>.</td></tr>

@@ -644,15 +644,15 @@ export const LIBRARIES: Library[] = [
         group: "Foundations",
         oneLiner: "Pluggable global-shortcut backends.",
         description:
-            "A `Registry` and `IBackend` pair. Client code registers shortcut IDs; " +
-            "backends translate them into platform shortcut primitives. Ships with " +
-            "a KGlobalAccel backend, an XDG Portal backend, and a D-Bus fallback.",
+            "A `Registry` and `IBackend` pair. Client code registers shortcut IDs, " +
+            "and backends translate them into platform shortcut primitives. Ships with " +
+            "a KGlobalAccel backend and an XDG Portal backend.",
         keyTypes: [
             { name: "Registry",        purpose: "Client-facing API: bind / rebind / unbind shortcut ids with callbacks." },
-            { name: "IBackend",        purpose: "Abstract backend; shipped impls are KGlobalAccel, XDG-Portal, and D-Bus." },
+            { name: "IBackend",        purpose: "Abstract backend. Shipped implementations are KGlobalAccel and XDG Portal." },
             { name: "IAdhocRegistrar", purpose: "Transient binding (PhosphorShortcutsIntegration) that skips persistent storage." },
             { name: "createBackend",   purpose: "Factory free function: builds the right IBackend from a BackendHint." },
-            { name: "BackendHint",     purpose: "Enum selecting or auto-detecting the backend (Auto / KGlobalAccel / Portal / DBus)." },
+            { name: "BackendHint",     purpose: "Enum selecting or auto-detecting the backend (Auto / KGlobalAccel / Portal)." },
         ],
         deps: ["QtCore", "QtGui"],
     },

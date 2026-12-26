@@ -9,8 +9,8 @@
 // Trail rules:
 //   • Top-level landings (single URL segment, e.g. /plasmazones/)
 //     render nothing — there's no parent to link back to.
-//   • Sub-pages render Section / … / Page (e.g. PlasmaZones / D-Bus
-//     scripting, or PlasmaZones / Changelog / 3.4.0).  Every segment
+//   • Sub-pages render Section / … / Page (e.g. PlasmaZones / Scripting
+//     and D-Bus, or PlasmaZones / Changelog / 3.4.0).  Every segment
 //     between the section and the leaf becomes its own link, so a
 //     nested page can walk back up one level at a time.  The leaf is
 //     the current page and renders as a non-link <span>.
@@ -59,7 +59,7 @@ const LEAF_LABELS: Record<string, string> = {
     "/plasmazones/install/":            "Install",
     "/plasmazones/getting-started/":    "Getting started",
     "/plasmazones/from-fancyzones/":    "From FancyZones",
-    "/plasmazones/dbus/":               "D-Bus scripting",
+    "/plasmazones/dbus/":               "Scripting and D-Bus",
     "/plasmazones/troubleshooting/":    "Troubleshooting",
     "/plasmazones/shortcuts/":          "Keyboard shortcuts",
     "/plasmazones/settings/":           "Settings reference",

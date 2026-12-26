@@ -8,8 +8,8 @@
 #   1. Check out the upstream repositories the site is built from, side
 #      by side under _src/: phosphor-libs, phosphor-engine-libs and
 #      phosphor-shell-libs (the headers doxygen scans, and the pluau
-#      prelude in phosphor-engine-libs), PlasmaZones (gallery data, changelog,
-#      D-Bus XML), phosphor-shader-packs (the shader galleries) and
+#      prelude in phosphor-engine-libs), PlasmaZones (gallery data and
+#      changelog), phosphor-shader-packs (the shader galleries) and
 #      Afterglow (its docs).  Branding is not checked out: the site
 #      pins a branding release, as the apps do (scripts/fetch-branding.mjs).
 #   2. Run scripts/build-docs.sh before astro build, and fold its

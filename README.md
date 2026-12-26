@@ -71,7 +71,7 @@ repositories are checked out next to this one:
 
 | Checkout | Used for | Override |
 | --- | --- | --- |
-| `../PlasmaZones` | changelog, D-Bus XML, the overlay preview renderer | `PLASMAZONES_SRC` |
+| `../PlasmaZones` | changelog, the overlay preview renderer | `PLASMAZONES_SRC` |
 | `../phosphor-shader-packs` | the overlay, surface and animation galleries | `PHOSPHOR_SHADER_PACKS_SRC` |
 | `../phosphor-libs` | core library headers, the Luau pin for the algorithm previews | `PHOSPHOR_LIBS_SRC` |
 | `../phosphor-engine-libs` | placement engine headers, the `pluau` prelude for the algorithm previews | `PHOSPHOR_ENGINE_LIBS_SRC` |
@@ -98,9 +98,10 @@ The algorithm previews need the `luau` binary on `PATH`. Without it, the script 
 ## API documentation (Doxygen)
 
 The build makes the Phosphor API reference under `/api/` from the `libs/phosphor-*/include/` headers. These headers
-are in the sibling [phosphor-libs](https://github.com/phosphorworks/phosphor-libs) and
-[phosphor-shell-libs](https://github.com/phosphorworks/phosphor-shell-libs) checkouts. The D-Bus pages come from
-PlasmaZones. `docs/mainpage.md` is the start page of the reference. Install `doxygen` and `graphviz`, then run:
+are in the sibling [phosphor-libs](https://github.com/phosphorworks/phosphor-libs),
+[phosphor-engine-libs](https://github.com/phosphorworks/phosphor-engine-libs) and
+[phosphor-shell-libs](https://github.com/phosphorworks/phosphor-shell-libs) checkouts. `docs/mainpage.md` is the start
+page of the reference. Install `doxygen` and `graphviz`, then run:
 
 ```sh
 npm run docs                                # uses the sibling checkouts

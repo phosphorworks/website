@@ -186,11 +186,12 @@ const toc = extractGuideHeadings(import.meta.url);
             <p class="muted">
                 Settings live in <code>~/.config/phosphor-works/plasmazones/config.json</code>,
                 grouped under the dotted paths below. You can also read and
-                write any of them at runtime over
-                <a href="/plasmazones/dbus/">D-Bus</a>, which is the better
-                route for scripting. The daemon reloads a D-Bus write
-                immediately, whereas editing the file by hand while the
-                daemon is running risks having your change overwritten on
+                write settings at runtime with
+                <a href="/plasmazones/dbus/#recipe-settings"><code>plasmazonesctl settings</code></a>.
+                That command uses flat camelCase IPC key names from
+                <code>plasmazonesctl settings schema</code>, not the dotted
+                paths on this page. The daemon applies IPC writes immediately,
+                whereas editing the file while the daemon runs can race with
                 the next save.
             </p>
         </PageHero>
@@ -272,8 +273,8 @@ const toc = extractGuideHeadings(import.meta.url);
         <h2 id="elsewhere">Related</h2>
         <ul class="links">
             <li>
-                <a href="/plasmazones/dbus/">D-Bus scripting →</a>
-                <span class="muted">Read and write any of these keys at runtime, and subscribe to changes.</span>
+                <a href="/plasmazones/dbus/#recipe-settings">Scripting and D-Bus →</a>
+                <span class="muted">Read and write settings at runtime with <code>plasmazonesctl</code> using flat camelCase IPC keys, and subscribe to changes.</span>
             </li>
             <li>
                 <a href="/plasmazones/shortcuts/">Keyboard shortcuts →</a>
