@@ -4,9 +4,9 @@
 # Doxygen configuration for the Phosphor library suite.
 #
 # Invoke via scripts/build-docs.sh, which fetches the doxygen-awesome-css
-# theme, finds the phosphor-libs and phosphor-shell-libs checkouts, writes
-# their header paths to docs/generated/Doxyfile.inputs and runs doxygen from
-# the repo root.  The output lands in ./api/ and is gitignored.
+# theme, finds the phosphor-libs, phosphor-engine-libs and phosphor-shell-libs
+# checkouts, writes their header paths to docs/generated/Doxyfile.inputs and
+# runs doxygen from the repo root. The output lands in ./api/ and is gitignored.
 
 # ── Project identity ────────────────────────────────────────────────────────
 PROJECT_NAME           = "Phosphor"
@@ -15,7 +15,7 @@ PROJECT_BRIEF          = "Qt6 / Wayland library suite for window-management tool
 PROJECT_LOGO           =
 OUTPUT_DIRECTORY       = ./api
 
-# ── Input — mainpage + lib pages + generated dbus pages + every phosphor lib
+# ── Input: mainpage, library pages and every phosphor library
 # All Markdown input routes through docs/generated/ because
 # scripts/preprocess-md-fences.py rewrites fenced code blocks into
 # @htmlonly <pre><code class="hljs language-X"> so highlight.js can find
@@ -25,11 +25,10 @@ OUTPUT_DIRECTORY       = ./api
 # its repository (staged by scripts/readme-to-doxypage.py) so the
 # docs live next to the code and stay in sync with renames and additions.
 INPUT                  = docs/generated/pages/mainpage.md \
-                         docs/generated/libs \
-                         docs/generated/dbus
-# Library include/ trees from phosphor-libs and phosphor-shell-libs,
-# discovered by scripts/build-docs.sh, which also sets STRIP_FROM_PATH,
-# STRIP_FROM_INC_PATH and INCLUDE_PATH from the same trees.
+                         docs/generated/libs
+# Library include/ trees from phosphor-libs, phosphor-engine-libs and
+# phosphor-shell-libs, discovered by scripts/build-docs.sh, which also sets
+# STRIP_FROM_PATH, STRIP_FROM_INC_PATH and INCLUDE_PATH from the same trees.
 @INCLUDE               = docs/generated/Doxyfile.inputs
 INPUT_ENCODING         = UTF-8
 FILE_PATTERNS          = *.h *.hh *.hpp *.md

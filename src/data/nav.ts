@@ -139,9 +139,9 @@ export const NAV: Record<string, NavSection> = {
                 desc: "Feature-map for PowerToys users",
             },
             {
-                label: "D-Bus scripting",
+                label: "Scripting and D-Bus",
                 href: "/plasmazones/dbus/",
-                desc: "The interfaces on org.phosphor_works.Placement",
+                desc: "plasmazonesctl, local sockets, and 3.x D-Bus migration",
             },
             {
                 label: "Troubleshooting",

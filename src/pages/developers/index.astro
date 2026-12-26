@@ -4,7 +4,7 @@
 //
 // /developers/ — the way in for people building on Phosphor: the
 // libraries, the guides, the API reference, and the extension points
-// the apps expose (shader packs, Luau algorithms and scripts, D-Bus).
+// the apps expose (shader packs, Luau algorithms and scripts, placement IPC).
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
@@ -29,8 +29,8 @@ const EXTEND = [
     },
     {
         app: "PlasmaZones",
-        title: "D-Bus scripting",
-        body: "Query and drive the daemon from scripts over its interfaces on org.phosphor_works.Placement.",
+        title: "Scripting and D-Bus",
+        body: "Query and control the daemon with plasmazonesctl over local Unix sockets, or migrate 3.x D-Bus scripts.",
         href: "/plasmazones/dbus/",
     },
     {
@@ -50,7 +50,7 @@ const EXTEND = [
 
 <BaseLayout
     title="Developers — Phosphor"
-    description="Build on Phosphor: LGPL libraries for window placement, rendering and desktop shells, plus shader packs, Luau scripting and D-Bus for the apps."
+    description="Build on Phosphor: LGPL libraries for window placement, rendering and desktop shells, plus shader packs, Luau scripting and placement IPC for the apps."
 >
     <main id="main" class="container dev-page">
 
@@ -82,7 +82,7 @@ const EXTEND = [
                     <a class="card-surface card-link" href="/api/">
                         <span class="dev-figure">API</span>
                         <h2>Reference</h2>
-                        <p>Generated documentation for every public header, and pages for each D-Bus interface.</p>
+                        <p>Generated documentation for every public header across the Phosphor libraries.</p>
                     </a>
                 </li>
             </ul>

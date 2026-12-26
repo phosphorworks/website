@@ -75,8 +75,8 @@ const STATIC_PAGES: Record<string, OgPage> = {
     },
     "plasmazones/dbus": {
         eyebrow: "PLASMAZONES",
-        title: "D-Bus scripting",
-        description: "Service map, common recipes, signal watching, and the interface XML.",
+        title: "Scripting and D-Bus",
+        description: "Control PlasmaZones 4.0 with plasmazonesctl, migrate 3.x D-Bus scripts, and see external D-Bus services.",
     },
     "plasmazones/troubleshooting": {
         eyebrow: "PLASMAZONES",

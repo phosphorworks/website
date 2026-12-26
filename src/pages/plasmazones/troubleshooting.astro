@@ -179,15 +179,14 @@ plasmazones-report --since 60
 
 # Write to a specific directory
 plasmazones-report --output ~/Desktop`} />
-        <p>Or trigger the same collection over D-Bus:</p>
-        <Code lang="bash" code={`qdbus6 org.phosphor_works.Placement /org/phosphor_works/Placement \\
-  org.phosphor_works.Placement.Control.generateSupportReport 0`} />
+        <p>You can also request the report through <code>plasmazonesctl</code>:</p>
+        <Code lang="bash" code={`plasmazonesctl daemon report 0`} />
         <p class="muted">
-            The D-Bus path is what the
-            <code>plasmazones-report</code> CLI calls internally, and
-            what scripting integrations should prefer. See the
-            <a href="/plasmazones/dbus/">D-Bus scripting guide</a>
-            for the other interfaces and recipes.
+            The <code>plasmazones-report</code> tool calls the same local
+            placement IPC endpoint and adds archive options. This command fails
+            with <code>SESSION_LOCKED</code> while the screen is locked. See
+            the <a href="/plasmazones/dbus/">Scripting and D-Bus guide</a>
+            for other <code>plasmazonesctl</code> commands and recipes.
         </p>
 
         <h2 id="next">Still stuck?</h2>
@@ -205,8 +204,8 @@ plasmazones-report --output ~/Desktop`} />
                 <span class="muted">Verify the install, open the editor, snap a window.</span>
             </li>
             <li>
-                <a href="/plasmazones/dbus/">D-Bus scripting →</a>
-                <span class="muted">Inspect daemon state and drive it from scripts.</span>
+                <a href="/plasmazones/dbus/">Scripting and D-Bus →</a>
+                <span class="muted">Inspect daemon state and drive it from scripts with <code>plasmazonesctl</code>.</span>
             </li>
         </ul>
 

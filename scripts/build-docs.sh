@@ -13,7 +13,6 @@
 #   PHOSPHOR_LIBS_SRC        phosphor-libs checkout (core libraries)
 #   PHOSPHOR_ENGINE_LIBS_SRC phosphor-engine-libs checkout (placement engines)
 #   PHOSPHOR_SHELL_LIBS_SRC  phosphor-shell-libs checkout (shell libraries)
-#   PLASMAZONES_SRC          PlasmaZones checkout (D-Bus interface XML)
 #   DOXYGEN_AWESOME          Tag of doxygen-awesome-css to fetch (default: v2.3.4)
 #
 # Output: ./api/html/  (gitignored)
@@ -31,7 +30,7 @@ for arg in "$@"; do
         --clean) CLEAN=1 ;;
         --open)  OPEN=1  ;;
         -h|--help)
-            sed -n '3,21p' "${BASH_SOURCE[0]}"
+            sed -n '5,18p' "${BASH_SOURCE[0]}"
             exit 0
             ;;
         *) echo "unknown flag: $arg" >&2; exit 2 ;;
@@ -56,13 +55,11 @@ echo "doxygen: $(doxygen --version)"
 # ── Source checkouts ────────────────────────────────────────────────────────
 # The libraries live in three repositories, each under libs/: core libraries in
 # phosphor-libs, the placement engines in phosphor-engine-libs and shell
-# libraries in phosphor-shell-libs.  PlasmaZones only
-# contributes its D-Bus interface XML.
+# libraries in phosphor-shell-libs.
 : "${PHOSPHOR_WORKS_SRC:=$(dirname "$ROOT")}"
 : "${PHOSPHOR_LIBS_SRC:=$PHOSPHOR_WORKS_SRC/phosphor-libs}"
 : "${PHOSPHOR_ENGINE_LIBS_SRC:=$PHOSPHOR_WORKS_SRC/phosphor-engine-libs}"
 : "${PHOSPHOR_SHELL_LIBS_SRC:=$PHOSPHOR_WORKS_SRC/phosphor-shell-libs}"
-: "${PLASMAZONES_SRC:=$PHOSPHOR_WORKS_SRC/PlasmaZones}"
 
 # Parallel arrays: the repository each library root belongs to, so README
 # links can be rewritten to the right GitHub repository.
@@ -145,21 +142,6 @@ if [ "$CLEAN" = "1" ]; then
     rm -rf "$ROOT/docs/generated" 2>/dev/null || true
 fi
 
-# ── Generate D-Bus interface pages from introspection XML ───────────────────
-# scripts/dbus-to-doxygen.py reads $PLASMAZONES_SRC/plasmazones/data/dbus/*.xml and emits one
-# Markdown page per interface under docs/generated/dbus-raw/, plus an index
-# page.  Output goes to the `-raw` staging dir so the subsequent fence
-# preprocessor can rewrite fenced code blocks before doxygen sees them.
-DBUS_DIR="$PLASMAZONES_SRC/plasmazones/data/dbus"
-DBUS_RAW="$ROOT/docs/generated/dbus-raw"
-if [ -d "$DBUS_DIR" ]; then
-    echo "generating D-Bus API pages from $DBUS_DIR..."
-    mkdir -p "$DBUS_RAW"
-    "$ROOT/scripts/dbus-to-doxygen.py" "$DBUS_DIR" "$DBUS_RAW"
-else
-    echo "note: $DBUS_DIR not found, skipping D-Bus page generation"
-fi
-
 # ── Stage per-library READMEs as Doxygen pages ──────────────────────────────
 # Source-of-truth for each library's hand-written explanation lives at
 # <lib root>/phosphor-<slug>/README.md so contributors edit it
@@ -169,7 +151,7 @@ fi
 # sibling-lib relative links into @ref anchors, and pointing any other
 # relative link at the library's own GitHub repository.
 LIBS_RAW="$ROOT/docs/generated/libs-raw"
-mkdir -p "$LIBS_RAW" "$ROOT/docs/generated/dbus" "$ROOT/docs/generated/libs" "$ROOT/docs/generated/pages"
+mkdir -p "$LIBS_RAW" "$ROOT/docs/generated/libs" "$ROOT/docs/generated/pages"
 for i in "${!LIB_REPOS[@]}"; do
     echo "staging library READMEs from ${LIB_ROOTS[$i]} ..."
     "$ROOT/scripts/readme-to-doxypage.py" \
@@ -206,13 +188,10 @@ echo "header inputs: $(grep -c '^INPUT' "$INPUTS") library include trees"
 # The preprocessor rewrites each fence as @htmlonly + <pre><code
 # class="hljs language-X"> which doxygen passes through verbatim;
 # highlight.js picks up the language-X class at load time.
-# Results land under docs/generated/dbus and docs/generated/libs, which
+# Results land under docs/generated/libs and docs/generated/pages, which
 # are where Doxyfile's INPUT points.
 echo "preprocessing markdown fences..."
 "$ROOT/scripts/preprocess-md-fences.py" "$LIBS_RAW" "$ROOT/docs/generated/libs"
-if [ -d "$DBUS_RAW" ]; then
-    "$ROOT/scripts/preprocess-md-fences.py" "$DBUS_RAW" "$ROOT/docs/generated/dbus"
-fi
 # mainpage lives alone — copy into a single-file staging dir and process it
 # (the preprocessor expects a directory input).
 STAGE_MAIN="$CACHE/mainpage-stage"
