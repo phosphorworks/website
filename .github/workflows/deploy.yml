@@ -71,7 +71,7 @@ jobs:
           done
 
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
@@ -103,7 +103,7 @@ jobs:
 
       - name: Restore luau
         id: luau-cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: _luau/bin/luau
           key: luau-cli-${{ runner.os }}-${{ steps.luau-pin.outputs.sha256 }}
