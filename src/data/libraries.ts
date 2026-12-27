@@ -1562,28 +1562,23 @@ export const LIBRARIES: Library[] = [
         slug: "shell-dashboard",
         namespace: "Phosphor.Dashboard",
         group: "Shell",
-        oneLiner: "Full-screen window overview and shortcut reference.",
+        oneLiner: "Full-screen shortcut reference.",
         description:
-            "The `Phosphor.Dashboard` QML module holds two full-screen surfaces. " +
-            "`StageOverview` shows the workspaces of a screen and a preview of the " +
-            "current workspace from its placement map. In scrolling mode, it also " +
-            "lists the windows of that workspace. Press Enter to open the selected " +
-            "window, or drag a window to a different workspace. `Cheatsheet` lists " +
-            "the shortcuts in sections for tiling, snapping, scrolling, general and " +
-            "shell actions. It opens with the section for the mode of the screen, and " +
-            "a search looks in all the modes. `ShortcutCatalog` reads the shortcuts " +
-            "from the placement service over D-Bus, and reads them again after a " +
-            "change. The host gives each surface its data as properties, so tests " +
-            "drive the two surfaces with fakes.",
+            "The `Phosphor.Dashboard` QML module holds a full-screen reference of the " +
+            "shortcuts. `Cheatsheet` lists the shortcuts in sections for tiling, " +
+            "snapping, scrolling, general and shell actions. It opens with the section " +
+            "for the mode of the screen, and a search looks in all the modes. " +
+            "`ShortcutCatalog` reads the shortcuts from the socket of the placement " +
+            "host, and reads them again after a change. The host gives the reference " +
+            "its data as properties, so tests drive it with fakes.",
         keyTypes: [
-            { name: "StageOverview",          purpose: "Workspaces of a screen, and a preview of the current one from its placement map." },
             { name: "Cheatsheet",             purpose: "Shortcut reference with sections, a search and a filter for assigned shortcuts." },
-            { name: "ShortcutCatalog",        purpose: "Reads `getShortcutsJson` from the placement service and gives the shortcuts as `rows`." },
+            { name: "ShortcutCatalog",        purpose: "Reads `placement.shortcuts` from the placement host and gives the shortcuts as `rows`." },
             { name: "ShortcutReferenceModel", purpose: "Filters the shortcuts by mode and search text, and puts them in groups." },
         ],
-        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtDBus", "QtQuickShapes", "QtQuickControls2", "phosphor-protocol", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets"],
+        deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "QtQuickShapes", "QtQuickControls2", "phosphor-ipc", "phosphor-theme", "phosphor-design", "phosphor-shell-widgets"],
         seeAlso: [
-            { slug: "shell-widgets", reason: "Supplies `PlacementMiniature`, `WindowThumbnail`, and `ShellSurface`." },
+            { slug: "shell-widgets", reason: "Supplies `ShellSurface`." },
         ],
     },
     {
