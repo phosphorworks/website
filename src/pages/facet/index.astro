@@ -2,17 +2,19 @@
 // SPDX-FileCopyrightText: 2026 Phosphor Works Team
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// /facet/ — the Facet settings manager.  Facet is planned: it will be
-// split out of the PlasmaZones settings app (settings/src)
-// and built on phosphor-control.  The page describes the starting
-// point and the intent, and claims nothing that does not exist yet.
+// /facet/ — the Facet settings manager.  Facet is in design: it has
+// its own repository and builds on phosphor-control and
+// phosphor-placement-settings.  The page describes the design and
+// starting point, and claims nothing that does not exist yet.
 
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AppHero from "../../components/AppHero.astro";
 import Button from "../../components/Button.astro";
+import { appBySlug } from "../../data/apps";
 
-// Areas the PlasmaZones settings app covers today, from its page
-// controllers in PlasmaZones' settings/src/pages/.
+const app = appBySlug("facet");
+
+// Areas the placement settings control module covers today.
 const TODAY = [
     "General", "Snapping", "Zone layouts", "Tiling algorithms", "Scrolling",
     "Window rules", "Window appearance", "Animations", "Zone overlays",
@@ -29,42 +31,48 @@ const FRAMEWORK = [
         body: "A ranked, typo-tolerant index built from every page and setting, so you can find an option without knowing where it lives.",
     },
     {
-        title: "One window, many apps",
-        body: "The sidebar, breadcrumbs and unsaved-changes handling are shared, so each app only writes its own pages.",
+        title: "One window, loadable modules",
+        body: "Facet hosts the window, sidebar, breadcrumbs and deep links while each app ships its own settings module as a Qt plugin.",
     },
 ];
 ---
 
 <BaseLayout
     title="Facet — settings for the Phosphor desktop"
-    description="Facet is the planned settings manager for the Phosphor desktop, grown out of the PlasmaZones settings app and built on phosphor-control."
+    description="Facet is the settings manager in design for the Phosphor suite, where each app plugs in its own settings module over phosphor-control."
 >
     <main id="main" class="container app-page">
 
         <AppHero app="facet">
             <p>
-                Facet will be the one settings app for the Phosphor desktop:
-                window placement, the shell, the terminal and the compositor
-                in a single window. Each page covers one facet of the whole.
+                Facet is the single settings host for the Phosphor suite. Window
+                placement, the shell, the terminal and the compositor plug their
+                own settings modules into one window. Shared search,
+                single-instance deep links and staged apply cover every module.
             </p>
             <Button slot="actions" href="/libraries/control/" variant="primary">phosphor-control library</Button>
-            <Button slot="actions" href="/plasmazones/settings/">PlasmaZones settings today</Button>
+            <Button slot="actions" href="/libraries/placement-settings/">Placement module</Button>
+            <Button slot="actions" href={app.repo}>Repository</Button>
         </AppHero>
 
         <div class="status-note" role="note">
             <p>
-                <strong>Planned.</strong> Facet does not exist as its own app
-                yet. It will be split out of the PlasmaZones settings window,
-                which you can use today.
+                <strong>In design.</strong> The Facet repository holds the
+                module architecture and has no standalone host binary yet. The
+                shared framework lives in
+                <a href="/libraries/control/">phosphor-control</a> and the
+                placement module lives in
+                <a href="/libraries/placement-settings/">phosphor-placement-settings</a>,
+                powering <a href="/plasmazones/settings/">PlasmaZones settings</a> today.
             </p>
         </div>
 
         <section class="app-section">
             <h2>Where it starts</h2>
             <p class="lede">
-                The PlasmaZones settings app already covers these areas. They
-                become Facet's first pages, and the shell, terminal and
-                compositor add their own next to them.
+                The placement settings module already covers these areas. They
+                form Facet's first module, and the shell, terminal and
+                compositor add their own next to it.
             </p>
             <ul class="area-list">
                 {TODAY.map(area => <li>{area}</li>)}
@@ -74,9 +82,10 @@ const FRAMEWORK = [
         <section class="app-section">
             <h2>What it is built on</h2>
             <p class="lede">
-                Facet is built on <a href="/libraries/control/">phosphor-control</a>,
-                the settings-app framework that the PlasmaZones settings window
-                is moving onto now.
+                Facet builds on <a href="/libraries/control/">phosphor-control</a>
+                for the host window and plugin contract, and loads modules such
+                as <a href="/libraries/placement-settings/">phosphor-placement-settings</a>
+                at run time.
             </p>
             <ul class="feature-grid">
                 {FRAMEWORK.map((f, i) => (

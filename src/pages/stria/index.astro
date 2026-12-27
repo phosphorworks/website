@@ -1,0 +1,150 @@
+---
+// SPDX-FileCopyrightText: 2026 Phosphor Works Team
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// /stria/: the Stria systems programming language.  Content follows
+// the README and docs/ of the Stria repository.  Stria is in
+// development: the self-hosted compiler builds and runs from source
+// and has no binary packages yet.
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AppHero from "../../components/AppHero.astro";
+import Button from "../../components/Button.astro";
+import { Code } from "astro-expressive-code/components";
+import { appBySlug } from "../../data/apps";
+
+const app = appBySlug("stria");
+const docs = `${app.repo}/blob/main/docs`;
+
+const FEATURES = [
+    {
+        title: "Self-hosted compiler and CLI",
+        body: "One self-hosted stria binary runs check, build, build-native, emit-c, run, test, fmt, lint, new, query, lsp and mcp.",
+    },
+    {
+        title: "Native and C/C++ backends",
+        body: "Native code generation emits standalone zero-libc ELF64, Wasm32, Wasm64, PE/COFF and Mach-O outputs. Pass --backend=c for ISO C11 and C++23 bridges.",
+    },
+    {
+        title: "Compile-time memory safety",
+        body: "The semantic checker enforces explicit casts, inout borrows, aliasing rules, affine moves, linear must-consume types, generational Id[T] handles and Scratch arenas.",
+    },
+    {
+        title: "Data-oriented layout and SIMD",
+        body: "Layout attributes (@flat, @zero_pad, @packed, @layout, @repr(C), @align, @abi_hash), static_assert, vec[T, N] and table iteration make memory layout explicit.",
+    },
+    {
+        title: "Structured concurrency",
+        body: "Scoped tasks (scope, Scope.spawn, Task.join), Send and Share bounds, @thread_confined, Table.par_each, independent for, Atomic[T] and WeakLock[T] check concurrency at compile time.",
+    },
+    {
+        title: "Direct C and C++ interop",
+        body: "cimport, cppimport, overlay c, overlay cpp, CPtr and a .cidx header cache bridge existing C and C++ code inside quarantined ffi_modules.",
+    },
+    {
+        title: "Structured diagnostics and queries",
+        body: "stria check --json reports exact byte spans and edits. stria query inspects symbols, types, byte layouts, capability traces, RVSDG IR and headers.",
+    },
+    {
+        title: "Built-in LSP and MCP servers",
+        body: "stria lsp and stria mcp run zero-dependency JSON-RPC 2.0 stdio servers for code editors and AI coding agents.",
+    },
+];
+
+const BUILD = `git clone https://github.com/phosphorworks/Stria
+cd Stria
+cmake --workflow --preset dev`;
+
+const RUN = `./build/stria run examples/hello.stria
+./build/stria check --json examples/particles.stria
+./build/stria query layout --json examples/layouts_simd.stria PaddedKey`;
+---
+
+<BaseLayout
+    title="Stria — real-time systems programming language"
+    description="Stria is a real-time systems programming language for data-oriented design, compile-time memory safety, structured concurrency and direct C and C++ interop."
+>
+    <main id="main" class="container container-wide app-page">
+
+        <AppHero app="stria">
+            <p>
+                Stria is a real-time systems programming language built for
+                data-oriented design, compile-time memory safety, structured
+                concurrency and direct C and C++ interop. The repository holds
+                the self-hosted <code>stria</code> compiler, the C++23 bootstrap
+                seed, the standard library and the language specification.
+            </p>
+            <Button slot="actions" href="#build" variant="primary">Build from source</Button>
+            <Button slot="actions" href={`${docs}/README.md`}>Read the spec</Button>
+            <Button slot="actions" href={app.repo}>Source</Button>
+        </AppHero>
+
+        <div class="status-note" role="note">
+            <p>
+                <strong>In development.</strong> Stria has no binary packages
+                yet. The CMake build compiles the C++23 bootstrap seed and
+                bootstraps the self-hosted <code>stria</code> compiler from
+                source.
+            </p>
+        </div>
+
+        <section class="app-section">
+            <h2>What it does</h2>
+            <ul class="feature-grid">
+                {FEATURES.map((f, i) => (
+                    <li class="feature" style={`--t: ${i / (FEATURES.length - 1)}`}>
+                        <h3>{f.title}</h3>
+                        <p>{f.body}</p>
+                    </li>
+                ))}
+            </ul>
+        </section>
+
+        <section class="app-section" id="build">
+            <h2>Build and run</h2>
+            <p class="lede">
+                You need a <span class="nowrap">C++23</span> compiler, a C11
+                compiler, CMake 3.25 or later, Ninja and GoogleTest.
+            </p>
+            <div class="run-steps">
+                <div>
+                    <h3>1. Bootstrap and test</h3>
+                    <Code lang="bash" code={BUILD} wrap />
+                </div>
+                <div>
+                    <h3>2. Run the compiler</h3>
+                    <Code lang="bash" code={RUN} wrap />
+                </div>
+            </div>
+        </section>
+
+        <section class="app-section">
+            <h2>Documentation and examples</h2>
+            <ul class="links">
+                <li>
+                    <a href={`${docs}/SPEC.llm.md`}>Language specification →</a>
+                    <span class="muted">Grammar, type system, ownership, concurrency, FFI and manifest rules.</span>
+                </li>
+                <li>
+                    <a href={`${docs}/DESIGN.md`}>Compiler architecture →</a>
+                    <span class="muted">Soundness invariants, RVSDG IR and bootstrap architecture.</span>
+                </li>
+                <li>
+                    <a href="https://github.com/phosphorworks/doomfire-stria">doomfire-stria →</a>
+                    <span class="muted">Terminal DOOM fire benchmark written in Stria.</span>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+</BaseLayout>
+
+<style>
+    .run-steps {
+        display: grid;
+        gap: var(--space-5);
+        margin-top: var(--space-5);
+        max-width: 860px;
+    }
+    .run-steps h3 { margin: 0 0 var(--space-2); font-size: 15px; font-weight: 700; }
+</style>

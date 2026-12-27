@@ -1,0 +1,108 @@
+---
+// SPDX-FileCopyrightText: 2026 Phosphor Works Team
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// /lumen/: the Lumen terminal media player built on the Afterglow
+// sideband media protocol.  Content follows Lumen's README and
+// CHANGELOG.
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AppHero from "../../components/AppHero.astro";
+import Button from "../../components/Button.astro";
+import { Code } from "astro-expressive-code/components";
+import { appBySlug } from "../../data/apps";
+
+const app = appBySlug("lumen");
+
+const FEATURES = [
+    {
+        title: "Afterglow sideband media protocol",
+        body: "Connects to afterglow.media.v1 via OSC 24569 discovery or AFTERGLOW_MEDIA_SOCKET, and falls back to text mode on standard terminals.",
+    },
+    {
+        title: "Zero-copy memfd video rings",
+        body: "Streams local RGBA8 video frames through reusable sealed memfd ring pools (SCM_RIGHTS) and uploads queue thumbnails over v1 handles.",
+    },
+    {
+        title: "System ffmpeg and PipeWire audio",
+        body: "Probes metadata and chapters with ffprobe, decodes media with ffmpeg and plays audio through PipeWire, ALSA or PulseAudio with no bundled codecs.",
+    },
+    {
+        title: "48-band Braille audio spectrum",
+        body: "Computes a 2048-sample sliding FFT with adaptive gain and draws a multi-row Braille spectrum across a 24-bit color gradient.",
+    },
+    {
+        title: "Subtitles, speed and mouse control",
+        body: "Renders live WebVTT subtitle overlays, adjusts playback speed, switches v1 and v2 transports live and accepts SGR mouse clicks.",
+    },
+    {
+        title: "Visibility pause and telemetry",
+        body: "Pauses video decoding automatically when a pane is hidden, and includes a docked protocol telemetry panel and filterable queue cards.",
+    },
+];
+
+const BUILD = `git clone https://github.com/phosphorworks/Lumen
+cd Lumen
+cmake --workflow --preset dev`;
+---
+
+<BaseLayout
+    title="Lumen — terminal media player for Afterglow"
+    description="Lumen is a terminal media player built on the Afterglow sideband media protocol, with sealed memfd video rings, subtitles and a 48-band Braille spectrum."
+>
+    <main id="main" class="container container-wide app-page">
+
+        <AppHero app="lumen">
+            <p>
+                Lumen is a terminal media player built on the
+                <a href="/afterglow/">Afterglow</a> sideband media protocol. It
+                streams video through shared-memory rings, decodes through
+                system <code>ffmpeg</code> and falls back to a text TUI on
+                standard terminals.
+            </p>
+            <Button slot="actions" href="#build" variant="primary">Build from source</Button>
+            <Button slot="actions" href="/afterglow/">Afterglow terminal</Button>
+            <Button slot="actions" href={app.repo}>Source</Button>
+        </AppHero>
+
+        <div class="status-note" role="note">
+            <p>
+                <strong>In development.</strong> Lumen builds and runs from
+                source with Qt 6 Core, <code>ffmpeg</code> and
+                <code>ffprobe</code>. It has no tagged release yet.
+            </p>
+        </div>
+
+        <section class="app-section">
+            <h2>What it does</h2>
+            <ul class="feature-grid">
+                {FEATURES.map((f, i) => (
+                    <li class="feature" style={`--t: ${i / (FEATURES.length - 1)}`}>
+                        <h3>{f.title}</h3>
+                        <p>{f.body}</p>
+                    </li>
+                ))}
+            </ul>
+        </section>
+
+        <section class="app-section" id="build">
+            <h2>Build from source</h2>
+            <p class="lede">
+                You need CMake 3.25, Ninja, a <span class="nowrap">C++23</span>
+                compiler, Qt 6.10 or newer and KDE Extra CMake Modules. At run
+                time, install <code>ffmpeg</code> and <code>ffprobe</code>.
+            </p>
+            <div class="run-steps">
+                <Code lang="bash" code={BUILD} wrap />
+            </div>
+        </section>
+
+    </main>
+</BaseLayout>
+
+<style>
+    .run-steps {
+        margin-top: var(--space-5);
+        max-width: 860px;
+    }
+</style>

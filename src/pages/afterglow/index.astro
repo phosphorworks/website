@@ -18,8 +18,13 @@ const app = appBySlug("afterglow");
 const FEATURES = [
     {
         title: "Tabs, splits and projects",
-        body: "Tabs, split panes and pane zoom, with whole layouts saved as projects you can reopen.",
+        body: "Tabs, split panes, pane zoom, pane overview and quick terminal, with whole layouts saved as projects you can reopen.",
         href: "/afterglow/projects/",
+    },
+    {
+        title: "Persistent mux sessions",
+        body: "Terminal sessions stay running without a window through afterglow mux, with logout window restore and remote attach.",
+        href: "/afterglow/mux/",
     },
     {
         title: "Shell integration",
@@ -32,8 +37,8 @@ const FEATURES = [
         href: "/afterglow/appearance/",
     },
     {
-        title: "Images and files",
-        body: "Kitty graphics, Sixel and iTerm2 inline images, plus Kitty file transfers, drag and drop, and file downloads.",
+        title: "Images, media and files",
+        body: "Kitty graphics, Sixel and iTerm2 inline images, sideband media streaming for Lumen, Kitty file transfers and drag and drop.",
         href: "/afterglow/compatibility/",
     },
     {
@@ -42,14 +47,14 @@ const FEATURES = [
         href: "/afterglow/shaders/",
     },
     {
-        title: "Luau scripting",
-        body: "Scripts, local packages and saved script state, with typed declarations for the whole API.",
+        title: "Luau scripting and packages",
+        body: "Scripts, reviewed packages installed with afterglow pkg and saved script state, including the Agent Fleet dashboard.",
         href: "/afterglow/scripting/",
     },
     {
-        title: "Remote control",
-        body: "Drive a running instance from the command line or over its control socket.",
-        href: "/afterglow/control/",
+        title: "CLI, socket and MCP control",
+        body: "Drive running instances with afterglow ctl, run script commands through aglow, or expose terminal sessions over afterglow mcp.",
+        href: "/afterglow/mcp/",
     },
     {
         title: "Accessible by default",
@@ -145,8 +150,9 @@ const docGroups = Object.entries(
         <section class="app-section">
             <h2>License</h2>
             <p class="lede">
-                The application is GPL-3.0-or-later and its libraries are
-                LGPL-2.1-or-later. Most bundled shader packs are
+                The application, the <code>aglow-mux</code> daemon and the
+                <code>aglow</code> client are GPL-3.0-or-later, and the
+                libraries are LGPL-2.1-or-later. Most bundled shader packs are
                 LGPL-2.1-or-later, third-party themes are MIT, and the icon is
                 CC-BY-SA-4.0.
             </p>

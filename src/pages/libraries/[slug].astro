@@ -29,12 +29,14 @@ const { lib } = Astro.props;
 
 // Doxygen filename rules: dashes in the lib slug become underscores for
 // the overview page (which exists only when the library has a README),
-// and `::` mangles to `_1_1` for a namespace page.  QML-only libraries
-// list a QML module name, which has no Doxygen page.
-const cppNamespace = isCppNamespace(lib.namespace);
+// and `::` mangles to `_1_1` for a namespace page.  QML modules use
+// `lib.namespace` for the module URI and optional `lib.cppNamespace`
+// when they also ship public C++ headers.
+const isQmlModule = !isCppNamespace(lib.namespace);
+const cppNs = lib.cppNamespace ?? (isCppNamespace(lib.namespace) ? lib.namespace : null);
 const overviewHref = apiPage(`lib_phosphor_${lib.slug.replace(/-/g, "_")}.html`);
-const namespaceHref = cppNamespace
-    ? apiPage(`namespace${lib.namespace.replace(/::/g, "_1_1")}.html`)
+const namespaceHref = cppNs
+    ? apiPage(`namespace${cppNs.replace(/::/g, "_1_1")}.html`)
     : null;
 const apiHref = overviewHref ?? namespaceHref ?? "/api/";
 
@@ -50,7 +52,7 @@ const jsonLd = {
     codeRepository: "https://github.com/phosphorworks",
     programmingLanguage: "C++",
     url: `https://phosphor-works.org/libraries/${lib.slug}/`,
-    license: "https://spdx.org/licenses/GPL-3.0-or-later.html",
+    license: "https://spdx.org/licenses/LGPL-2.1-or-later.html",
 };
 ---
 
@@ -114,16 +116,20 @@ const jsonLd = {
                         <span class="muted">The library's design notes in the API reference.</span>
                     </li>
                 )}
-                {namespaceHref && (
+                {namespaceHref && cppNs && (
                     <li>
                         <a href={namespaceHref}>Namespace index →</a>
-                        <span class="muted">Every symbol under <code>{lib.namespace}::</code>.</span>
+                        <span class="muted">Every symbol under <code>{cppNs}::</code>.</span>
                     </li>
                 )}
-                {!cppNamespace && (
+                {isQmlModule && (
                     <li>
                         <span>QML module <code>{lib.namespace}</code></span>
-                        <span class="muted">This library has no C++ API. Import the module in QML to use it.</span>
+                        <span class="muted">
+                            {cppNs
+                                ? "Import this module in QML, or use the C++ namespace above."
+                                : "Import this module in QML to use it."}
+                        </span>
                     </li>
                 )}
                 <li>

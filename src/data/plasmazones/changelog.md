@@ -10,6 +10,186 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **The mode is -1 where you turned the placement off**: `getScreenStates` and `getModeForScreenDesktop` of
+  `LayoutRegistry` give it. Before, they gave the mode of the assignment. `getScreenStates` has that one in the new
+  `assignedMode`.
+- **The shortcut for the next mode turns the placement on for a desktop where it is off**. Before, it only told you why
+  nothing happened. PlasmaZones then saves the mode, also with "This session only". A screen or an activity that is off
+  stays off. The shortcut tells you so, and also when a rule stops the switch. It goes past a mode that is off
+  for the screen or the activity. `Control.toggleAutotileForScreen` turns the desktop on too, but it only shows the
+  reason when the other mode is off.
+- **The shortcut for the next mode shows "No layout for this mode"** when tiling has no algorithm and the default
+  one is suppressed. Before, it showed "No layout assigned". The desktop keeps the mode tiling, but it snaps until you
+  choose an algorithm. `getScreenStates` has the algorithm that tiles in the new `activeAlgorithmId`.
+- **`LayoutRegistry.screenLayoutChanged` comes for each desktop that changes**, also for one that is not on screen and
+  after an edit of a rule. Desktop 0 is each desktop of the screen.
+- **`LayoutRegistry` tells whether a call is saved**: `deleteLayout`, `setLayoutHidden`, `setLayoutAutoAssign` and
+  `setLayoutAspectRatioClass` return a boolean. Before, they returned nothing.
+- **A build needs CMake 3.24**, not 3.23. Phosphor.Design asks for it.
+- **The overlays have the look of the design system**: the displays, the layout picker, the zone selector, Snap Assist
+  and the shortcut list use Phosphor.Design. They follow the Plasma color scheme, and the zones keep the colors that
+  you set. The displays are at the bottom of the screen, and an action whose result you see has no display.
+  Their cards have a thin border and no shadow by default. You can add the shadow pack in the decoration settings.
+- **The default zones are thinner**: the fill, the border and the corners of a zone have new defaults. In a light color
+  scheme the default fill is stronger, so that you can read the names over a dark wallpaper. A value that you saved still
+  applies.
+- **The shortcut list shows only actions that have a key**, with a list of the modes that are on.
+- **The names of the shortcuts use sentence case**, such as "Move window left". Your keys do not change.
+- **The overlays, the settings and the layout editor use the interface font of the desktop**. The font of the desktop
+  shell comes first, and the general font of Plasma second. They follow each change at once. The font of the zone
+  numbers stays a separate setting.
+- **Strong texts have the weight 600**, not 700, as in the design system. It is the new default of the zone numbers and
+  of the tab labels. PlasmaZones did not save the weight 700, because it was the default. To keep it, select it again.
+- **The tabs of a scrolling column have the look of the design system**: the gap between two tabs is 4 pixels. The
+  corner radius is 2 pixels for bars and 6 pixels for chips, and it follows a change of the style. A value that you
+  saved stays. If you use chips already, the radius is 2 pixels until you change it or select the style again.
+- **Two layouts have new names**: "BSP" is "Offset Grid", and "Master + Stack" is "Main and Stack", also in its portrait
+  and ultrawide forms. The ids stay the same, so your settings still use them.
+- **"Displays" switch in place of "OSD style"**: the switch turns all on-screen displays on or off. The text style, which
+  Plasma drew, is gone. If you had the style "None", the switch is off. For each other style it is on.
+- **The notification about the KWin effect has a button** that opens Desktop Effects, when the
+  effect does not run.
+- **What is new uses the shared release notes view and state store**: the settings app no longer opens the dialog
+  automatically after an update. Instead, an unseen badge shows on About and on the What is new button until you open
+  it. Your existing seen version migrates once from QSettings to the shared state file, and the `plasmazones` module
+  declares its release notes metadata for Facet.
+- **Configuration, layout, and template files auto-reload from disk**: the daemon and layout editor watch these files
+  directly. The settings app and layout editor no longer call D-Bus `reloadSettings` after saving.
+- **Single-instance activation uses per-display Unix sockets**: `plasmazones-settings` and `plasmazones-editor`
+  coordinate launches through `SingleInstanceSocket` instead of D-Bus names. A second launch forwards its CLI arguments
+  and XDG activation token to the running window. PlasmaZones no longer installs the `org.phosphor_works.Facet` and
+  `org.phosphor_works.PlasmaZones.Editor` D-Bus interface XML files.
+
+### Added
+
+- **`LayoutRegistry.chooseMode`** gives one desktop a mode and turns the placement on there. Its answer is empty, or it
+  tells why the mode does not run there.
+- **The service answers on two local sockets**. One has the name `phosphor-placement`, which is the same for each
+  program that places windows. The other has the name `plasmazones`. Both have the targets `assignments`, `desktops`,
+  `layouts`, `overlay`, `placement`, `rules`, `screens`, `settings` and `strip`.
+- **`Snap.windowResizedItselfInZone`**: the KWin effect reports the size that the client of a snapped window gave
+  itself. Only the registered compositor bridge can call it.
+- **`Overlay.setWindowThumbnailDmabuf` returns `notReady`**: a second answer, true when the daemon does not know the
+  Vulkan device of its overlay windows yet.
+- **`WindowTracking.getWindowStatesForDesktop` lists the windows in no zone** of a snapping desktop. It has only the
+  windows of the current activity.
+  `windowStateChanged` tells when such a window opens, changes its desktop or closes, with the change types `opened`,
+  `desktop_changed` and `closed`.
+- **The layout picker shows the shape of a layout for another screen**, such as "21:9", after its name.
+- **The font dialog has a row for the default font**, and you can select the font of the application by name.
+- **`LayoutRegistry.getScreenStates` reports `activeScrollingTemplateId`**: the scrolling template that the
+  strip of each screen runs, with the default template when the screen names none.
+
+### Changed
+
+- **Native PipeWire audio spectrum capture**: audio-reactive overlays, window borders, animations, and settings
+  previews now capture desktop audio through `libpipewire` instead of a CAVA child process. You no longer need to
+  install `cava`. All audio smoothing, sensitivity, frequency band, bar count, channel mode, and input source settings
+  stay available.
+
+### Removed
+
+- **`Shaders.Audio/InputMethod` (`audioInputMethod`) setting**: the CAVA audio backend picker and missing-CAVA warning
+  banner are gone because audio capture always uses PipeWire. Existing config files that still hold `InputMethod` load
+  cleanly and ignore the key.
+
+### Fixed
+
+- **A dropped window goes to the zone where you release it**. Before, a quick drop could use an earlier position, and
+  the window then did not snap or went to another zone.
+- **A window on several desktops keeps its place when one of them changes its mode**. Before, it lost its tile, its column
+  or its float on the other desktops.
+- **Only you end a float that you made**. Before, the end of a minimize could end it, on this desktop or on another one.
+- **A window that you restore on a desktop where it floats remembers its free position again**. This applies to a window on
+  several desktops that you minimized on one where it has a zone or a tile.
+- **A window that you minimize while its screen shows another desktop keeps its place**. Before, the mode of the desktop in
+  view could take the window over.
+- **The message tells why the mode of a desktop does not run**, such as "Tiling is off in the settings". Before, it said
+  "No layout assigned", showed the card of a layout, or said nothing.
+- **The shortcut for the next mode changes nothing when the mode cannot be saved**, and shows "Could not save the mode".
+  Before, the mode changed until the next start.
+- **Windows of an application no longer open floating after a monitor was away**. When a monitor goes away, PlasmaZones
+  floats its tiles on another one. Before, it saved such a float as one that you made. After a restart, other windows of
+  the application then floated. The same was true for a minimized window, one past the window limit and one that a rule
+  floated.
+- **A window on several desktops keeps its state on each one**. A window that floats on one desktop and has a tile on
+  another gets both back when its monitor returns. In scrolling, a float on one desktop no longer counts on the
+  next one. A window that you floated stays floating when you minimize it, visit another desktop and show it again.
+- **A screen keeps the order of its tiles when the desktop in view gets another mode**. This applies when all windows of
+  the screen are on all desktops.
+- **A desktop that gets another mode while its activity is not shown** gives its windows their new places when you show
+  the activity. Before, they kept their old positions.
+- **A save writes each change that the settings app shows as unsaved**. Before, it could skip a change of a setting that
+  belongs to another page.
+- **A monitor that goes away again while its windows return** no longer crashes the daemon.
+- **Tiling that you turn off and on again tiles each desktop**, also a desktop that is not on screen. While tiling is
+  off, its windows go to their zones or free positions. Before, they kept their tile positions. This also applies to
+  scrolling.
+- **A desktop that is not on screen leaves tiling or scrolling when it gets another layout**. Its windows go to their
+  zones or free positions, or to the places of the new mode. Before, they kept the positions of the old mode.
+- **A window on all desktops has a place on each desktop that tiles or scrolls**. Before, a window that was first on a
+  tiling desktop did not enter a scrolling strip, and the reverse. A window that you minimize on one desktop and
+  restore on another one no longer floats on the first one.
+- **A window that you floated and never moved floats again** when its application opens it again or after a restart.
+  Before, it became a tile, because the saved float had no position.
+- **A monitor that goes away just after a change of the settings** no longer crashes the daemon while tiling is on.
+- **Snap Assist keeps its thumbnails after an update of KWin**, also before you log in again.
+- **An assignment takes effect also when its rule is switched off**: it switches the rule on, and the other actions of
+  the rule stay off. Before, the screen kept its layout.
+- **A layout that cannot be saved is refused**, and a removed layout does not come back. A layout file with a name of
+  its own keeps that name.
+- **A window that floats keeps its own free size**. Before, it could take the size of its zone or tile. That happened
+  when the gaps changed at the same time, or when the window has limits for its size.
+- **The list of changes in a profile names the default of the tab style**: it says "Default of the style" and "Fully
+  rounded" in place of a number of pixels.
+- **A screen reader reads the windows of the daemon**: the layout picker, the shortcut sheet and the other overlays give
+  their contents to a screen reader. Earlier, the daemon started in a way that hid all its windows from it.
+- **Each desktop keeps its own tiling values**: two desktops of one screen can run different algorithms, and each keeps
+  its split ratio and its master count. They also stay when tiling goes off and on again. Earlier, a switch between the
+  desktops or a change of another setting set them back. A new value that you save for an algorithm reaches each screen
+  that runs it, and "Dwindle (Memory)" uses the ratio of a rule from its first window on.
+- **The picture of the layout in a zone shows the zones at their places**.
+- **A new tab style also changes the thickness of the tabs** on the settings pages. Earlier, chips kept the thickness of a
+  bar.
+- **Windows moved with KWin's "Window One Desktop" shortcuts stay tiled**: KWin can report a moved window before it
+  switches desktops. PlasmaZones now holds that window until the target desktop shows, then places it in autotiling or
+  scrolling. ([#260](https://github.com/phosphorworks/PlasmaZones/issues/260))
+- **A percentage has no gap before its sign**: the field for a new preset size shows "55%". German and Swedish keep
+  their space.
+- **Snap Assist thumbnails on AMD GPUs**: the cards of Snap Assist were empty or showed stripes. The effect exported
+  each thumbnail with a driver-private layout, and the daemon read it as linear. The effect now renders each thumbnail
+  into a linear buffer that it allocates itself, so the thumbnails stay on the GPU. When the device offers no linear
+  buffer, the effect exports a texture whose layout the driver picks. When that export has a driver-private layout, the
+  effect uses raw pixels for the rest of the session. The daemon refuses a buffer that it cannot import. It also refuses
+  every buffer when the Vulkan device of its overlay windows cannot import with a DRM format modifier. After a refusal,
+  the effect captures the window again. A second refusal or failed capture in a row switches the effect to raw pixels
+  for the rest of the session. Until the daemon knows that device, it answers "not ready" instead. The effect then sends
+  raw pixels for that window only, and the answer does not count as a refusal. When 4 Snap Assist shows in a row get
+  such answers, the effect uses raw pixels for the rest of the session.
+- **A window that grows after it is snapped stays in its zone on Wayland**: a terminal that opens short and then grows
+  to its rows left its zone. A drag out of the zone later gave it back its short size. The effect now puts the window
+  back in the zone, and the new size becomes the size of the window when it leaves the zone. A client whose minimum
+  size is larger than the zone keeps its size. The effect puts back a client that keeps resizing itself at most 3
+  times. This also works when a rule hides the title bar of the snapped window. When the title bar comes back out of the
+  zone, the free size of the window includes it.
+- **The scrolling OSD names the column**: a focus step on a scrolling strip now says "Focus on Column N of M", and a
+  move or a swap names the column too.
+- **The Layouts page marks the layout in use**: the card that a screen runs has the "In use" label, and its tooltip
+  names the screens. Earlier, the page highlighted the default layout or the first card, also when another layout was
+  assigned.
+- **Snap verbs with an instance id**: a Snap verb that gets a bare instance id now acts on the window.
+  `toggleFloatForWindow` floats the window and returns it to its free geometry, and the resnap verbs move the window.
+- **A pop-out window no longer makes the next window of its app open floating in autotiling**: a browser pop-out that a
+  rule excludes leaves autotiling right after it opens. Earlier, its close left a floating record at the pop-out's size
+  and position. The next window of the app took that record, also after a reboot, and opened floating at that size. Now
+  the record restores only the pop-out itself. A float of a "Float this app" rule also restores only the windows that
+  the rule matches. ([#251](https://github.com/phosphorworks/PlasmaZones/issues/251))
+- **A build from source gets past a short network fault**: the configure tries the download of CPM.cmake again, and the
+  fetch script (`-DPHOSPHOR_DEPS_FETCH=<dir>`) does the same for each archive. Each makes three tries at most. A 404 or
+  a wrong hash still stops it at once.
+
 ## [3.7.0] - 2026-12-19
 
 ### Added

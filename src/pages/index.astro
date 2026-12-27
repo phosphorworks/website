@@ -15,6 +15,7 @@ import { Code } from "astro-expressive-code/components";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import StatusChip from "../components/StatusChip.astro";
+import AppTile from "../components/AppTile.astro";
 import Media from "../components/Media.astro";
 import { media } from "../data/media";
 import { APPS, appBySlug } from "../data/apps";
@@ -28,7 +29,7 @@ const plasmazones = appBySlug("plasmazones");
 const HERO = "phosphor-suite-loop";
 const hero = media(HERO);
 const heroPoster = hero.kind === "video" ? hero.poster : hero.src;
-const planned = APPS.filter(app => app.status === "Planned");
+const upcoming = APPS.filter(app => app.status === "In design" || app.status === "Planned");
 
 const MODES = [
     {
@@ -51,10 +52,9 @@ const MODES = [
     },
 ];
 
-// The text and the capture of each app that is in development, by its
-// slug.  The rows themselves come from APPS, so an app shows here for
-// as long as its status says "In development".  An app with no entry
-// here stops the build.
+// Featured in-development apps that have live captures on the home
+// page.  Other in-development projects render in the card grid below
+// them automatically from APPS.
 const IN_DEVELOPMENT_COPY: Record<string, { media: string; title: string; body: string; points: string[] }> = {
     compositor: {
         media: "phosphor-overview-loop",
@@ -79,19 +79,19 @@ const IN_DEVELOPMENT_COPY: Record<string, { media: string; title: string; body: 
     afterglow: {
         media: "afterglow-splits-tabs",
         title: "A terminal that draws on the GPU",
-        body: "Afterglow renders text and effects with Qt and Vulkan. It has tabs, splits, shell integration and inline images, and you script it in Luau.",
+        body: "Afterglow renders text and effects with Qt and Vulkan. It has tabs, splits, mux sessions, MCP control and inline images, and you script it in Luau.",
         points: [
-            "Projects that save a whole layout of panes",
+            "Projects and mux sessions that keep running without a window",
             "Shaders that react to audio and to your commands",
-            "Packages from a public index",
+            "Packages from a public index, including Agent Fleet",
         ],
     },
 };
-const IN_DEVELOPMENT = APPS.filter(app => app.status === "In development").map(app => {
-    const copy = IN_DEVELOPMENT_COPY[app.slug];
-    if (!copy) throw new Error(`index.astro has no text for the app in development: ${app.slug}`);
-    return { app, ...copy };
-});
+const IN_DEVELOPMENT_FEATURED = APPS
+    .filter(app => app.status === "In development" && app.slug in IN_DEVELOPMENT_COPY)
+    .map(app => ({ app, ...IN_DEVELOPMENT_COPY[app.slug] }));
+const IN_DEVELOPMENT_MORE = APPS
+    .filter(app => app.status === "In development" && app.kind !== "language" && !(app.slug in IN_DEVELOPMENT_COPY));
 
 // Six overlay shaders of our own, for the "One look" band.  The
 // previews are the posters of the shader gallery, made smaller here.
@@ -117,7 +117,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 ---
 <BaseLayout
     title="Phosphor — a Linux desktop built from the window manager up"
-    description="Phosphor Works makes a Linux desktop where window placement comes first. PlasmaZones runs on KDE Plasma today. A compositor, a shell and a terminal are in development."
+    description="Phosphor Works builds a Linux desktop around window placement, shared Qt 6 libraries and the Stria systems programming language. PlasmaZones runs on KDE Plasma today."
 >
     {/* The poster of the hero loop is the largest picture of the first screen. */}
     <link slot="head" rel="preload" as="image" href={heroPoster} fetchpriority="high" />
@@ -131,9 +131,9 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
                 <span class="spectrum-rule" aria-hidden="true"></span>
                 <p class="home-lede">
                     Phosphor Works builds a Wayland desktop around window
-                    placement. PlasmaZones brings snapping, tiling and
-                    scrolling to KDE Plasma today. A compositor, a shell and
-                    a terminal are in development.
+                    placement, shared libraries and the Stria systems language.
+                    PlasmaZones brings snapping, tiling and scrolling to KDE
+                    Plasma today.
                 </p>
                 <div class="home-actions">
                     <Button href="/plasmazones/install/" variant="primary">Get PlasmaZones</Button>
@@ -191,16 +191,20 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
                 <p class="band-label">In development</p>
                 <h2 class="band-title">The rest of the desktop</h2>
                 <p>
-                    These apps build and run from source. They have no
+                    These desktop apps build and run from source. They have no
                     release yet.
                 </p>
             </div>
-            {IN_DEVELOPMENT.map((row, i) => (
+            {IN_DEVELOPMENT_FEATURED.map((row, i) => (
                 <div class:list={["feature-row", { flip: i % 2 === 1 }]}>
                     <div class="feature-text">
                         <div class="feature-meta">
-                            <img src={`/brand/assets/square/dark/${row.app.icon}.svg`} data-logo="dark" alt="" width="40" height="40" loading="lazy" />
-                            <img src={`/brand/assets/square/light/${row.app.icon}.svg`} data-logo="light" alt="" width="40" height="40" loading="lazy" />
+                            {row.app.icon && (
+                                <>
+                                    <img src={`/brand/assets/square/dark/${row.app.icon}.svg`} data-logo="dark" alt="" width="40" height="40" loading="lazy" />
+                                    <img src={`/brand/assets/square/light/${row.app.icon}.svg`} data-logo="light" alt="" width="40" height="40" loading="lazy" />
+                                </>
+                            )}
                             <span class="feature-role">{row.app.name} · {row.app.role}</span>
                             <StatusChip status={row.app.status} />
                         </div>
@@ -214,24 +218,36 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
                     <Media id={row.media} />
                 </div>
             ))}
+            {IN_DEVELOPMENT_MORE.length > 0 && (
+                <div class="more-dev">
+                    <h3 class="more-dev-head">More in development</h3>
+                    <ul class="app-grid">
+                        {IN_DEVELOPMENT_MORE.map(app => <li><AppTile app={app} /></li>)}
+                    </ul>
+                </div>
+            )}
         </section>
 
-        <!-- ═══════════════ Planned ═══════════════ -->
+        <!-- ═══════════════ In design and planned ═══════════════ -->
         <section class="band home-wide">
             <div class="band-head">
-                <p class="band-label">Planned</p>
+                <p class="band-label">In design and planned</p>
                 <h2 class="band-title">Everyday apps</h2>
                 <p>
-                    Each app has a name and an icon. Work on them has not
-                    started.
+                    Facet is in design with its own repository. The other apps
+                    have a name and an icon, and code has not started.
                 </p>
             </div>
             <ul class="planned-row">
-                {planned.map(app => (
+                {upcoming.map(app => (
                     <li>
                         <a class="planned card-surface card-link" href={app.href}>
-                            <img src={`/brand/assets/square/dark/${app.icon}.svg`} data-logo="dark" alt="" width="44" height="44" loading="lazy" />
-                            <img src={`/brand/assets/square/light/${app.icon}.svg`} data-logo="light" alt="" width="44" height="44" loading="lazy" />
+                            {app.icon && (
+                                <>
+                                    <img src={`/brand/assets/square/dark/${app.icon}.svg`} data-logo="dark" alt="" width="44" height="44" loading="lazy" />
+                                    <img src={`/brand/assets/square/light/${app.icon}.svg`} data-logo="light" alt="" width="44" height="44" loading="lazy" />
+                                </>
+                            )}
                             <span>
                                 <span class="planned-name">{app.name}</span>
                                 <span class="planned-role">{app.role}</span>
@@ -306,6 +322,13 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
                         <span class="tile-figure">API</span>
                         <h3>Reference</h3>
                         <p>Generated documentation for each public header.</p>
+                    </a>
+                </li>
+                <li>
+                    <a class="tile card-surface card-link" href="/stria/">
+                        <span class="tile-figure">Stria</span>
+                        <h3>Systems language</h3>
+                        <p>Data-oriented real-time language with compile-time memory safety and C/C++ interop.</p>
                     </a>
                 </li>
             </ul>
@@ -421,6 +444,19 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
     }
 
     /* ── Planned ── */
+    .more-dev {
+        margin-top: var(--space-10);
+        padding-top: var(--space-7);
+        border-top: 1px solid var(--border);
+    }
+    .more-dev-head {
+        margin: 0 0 var(--space-5);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--fg-dim);
+    }
     .planned-row {
         list-style: none;
         margin: 0;

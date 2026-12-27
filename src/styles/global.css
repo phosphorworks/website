@@ -1022,6 +1022,28 @@ h1 code, h2 code, h3 code {
     gap: var(--space-4);
 }
 
+/* Framed monogram fallback for a suite app that has no SVG in the
+   branding release yet.  Matches the rounded-square brand silhouette
+   using the site's own design tokens. */
+.app-icon-fallback {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--fg);
+    background:
+        linear-gradient(var(--surface), var(--surface)) padding-box,
+        var(--accent-gradient) border-box;
+    border: 2px solid transparent;
+}
+.app-icon-fallback-sm { width: 36px; height: 36px; border-radius: 8px; font-size: 16px; }
+.app-icon-fallback-md { width: 56px; height: 56px; border-radius: 12px; font-size: 24px; }
+.app-icon-fallback-lg { width: 128px; height: 128px; border-radius: 26px; font-size: 56px; border-width: 4px; }
+@media (max-width: 640px) {
+    .app-icon-fallback-lg { width: 80px; height: 80px; border-radius: 16px; font-size: 36px; border-width: 3px; }
+}
+
 /* Two captures side by side on an app page. */
 .shot-grid {
     display: grid;

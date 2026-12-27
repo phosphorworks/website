@@ -101,10 +101,10 @@ The code is `GPL-3.0-or-later`, in each file's SPDX header, with the text in `LI
   `public/palette/phosphor.toml` are symlinks into it, and `src/data/palette.ts` and the Expressive Code theme
   (`src/themes/`) read the palette TOML.
 - The sibling checkouts `../PlasmaZones`, `../phosphor-shader-packs`, `../phosphor-libs`, `../phosphor-engine-libs`,
-  `../phosphor-shell-libs`, `../Afterglow` and `../afterglow-packages` feed the galleries, the API reference, the
-  Afterglow pages and the package index page (`/afterglow/package-index/`, from `index.json`). `scripts/upstream-checkouts.mjs`
-  finds them. `PHOSPHOR_WORKS_SRC` moves all of them, and a per-repository variable (`PLASMAZONES_SRC`,
-  `AFTERGLOW_SRC` and others, listed in the README) moves one.
+  `../phosphor-shell-libs`, `../phosphor-components`, `../Afterglow` and `../afterglow-packages` feed the galleries,
+  the API reference, the Afterglow pages and the package index page (`/afterglow/package-index/`, from `index.json`).
+  `scripts/upstream-checkouts.mjs` finds them. `PHOSPHOR_WORKS_SRC` moves all of them, and a per-repository variable
+  (`PLASMAZONES_SRC`, `AFTERGLOW_SRC` and others, listed in the README) moves one.
 - Afterglow: `src/lib/remark-afterglow-docs.mjs` renders Afterglow's `docs/` as `/afterglow/<doc>/`. It lifts the H1
   into the page title and points relative links at site pages or GitHub.
 - phosphor-bots: the issues pages (`src/pages/issues/`) are served on issues.phosphor-works.org, beside the files

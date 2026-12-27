@@ -25,7 +25,22 @@ export const ICONS: BrandIcon[] = [
     {
         slug: "afterglow",
         label: "Afterglow",
-        desc: "Afterglow terminal. A tapered A with a split elliptical crossbar that echoes the Phosphor mark.",
+        desc: "Afterglow terminal. A curved dusk horizon and two fading twilight sky bands sit beneath a four-pointed evening star.",
+    },
+    {
+        slug: "lanthorn",
+        label: "Lanthorn",
+        desc: "Lanthorn Wayland greeter. A hand lantern with a carrying ring, a cap and two curved panes holds a four-pointed glint of light.",
+    },
+    {
+        slug: "mullion",
+        label: "Mullion",
+        desc: "Mullion layout editor. A round-arch window that a vertical mullion and a crossbar divide into three unequal panes.",
+    },
+    {
+        slug: "stria",
+        label: "Stria",
+        desc: "Stria systems programming language. Three parallel tapered ribbons curve into an S.",
     },
     {
         slug: "facet",

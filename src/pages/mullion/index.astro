@@ -1,0 +1,95 @@
+---
+// SPDX-FileCopyrightText: 2026 Phosphor Works Team
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// /mullion/: the Mullion layout editor for PlasmaZones and Phosphor.
+// Content follows the README and CLAUDE.md of the Mullion repository.
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AppHero from "../../components/AppHero.astro";
+import Button from "../../components/Button.astro";
+import { Code } from "astro-expressive-code/components";
+import { appBySlug } from "../../data/apps";
+
+const app = appBySlug("mullion");
+
+const FEATURES = [
+    {
+        title: "One editor for two hosts",
+        body: "Mullion is designed to create and edit zone layouts for PlasmaZones on KDE Plasma and for the Phosphor Wayland compositor.",
+    },
+    {
+        title: "Shared layout format",
+        body: "Its design targets the normalized zone format shared across the Phosphor placement libraries, so every host reads the same files.",
+    },
+    {
+        title: "App and core library scaffold",
+        body: "Today the repository builds the Qt 6 and QML app shell, MullionCore under LGPL-2.1-or-later, desktop metadata and offscreen tests.",
+    },
+];
+
+const BUILD = `git clone https://github.com/phosphorworks/Mullion
+cd Mullion
+cmake --workflow --preset dev`;
+---
+
+<BaseLayout
+    title="Mullion — layout editor for PlasmaZones and Phosphor"
+    description="Mullion is the standalone zone layout editor in early development for PlasmaZones and the Phosphor Wayland compositor."
+>
+    <main id="main" class="container container-wide app-page">
+
+        <AppHero app="mullion">
+            <p>
+                Mullion is the standalone layout editor in development for
+                <a href="/plasmazones/">PlasmaZones</a> and
+                <a href="/compositor/">Phosphor</a>. A mullion is the vertical
+                bar that divides a window into panes.
+            </p>
+            <Button slot="actions" href="#build" variant="primary">Build from source</Button>
+            <Button slot="actions" href="/plasmazones/layouts/">Layout gallery</Button>
+            <Button slot="actions" href={app.repo}>Source</Button>
+        </AppHero>
+
+        <div class="status-note" role="note">
+            <p>
+                <strong>Early development.</strong> The repository currently
+                holds the initial Qt 6, QML and <code>MullionCore</code>
+                scaffold with CMake builds and tests. Visual zone editing is
+                planned. To draw layouts today, use the editor included with
+                <a href="/plasmazones/">PlasmaZones</a>.
+            </p>
+        </div>
+
+        <section class="app-section">
+            <h2>Design and current scope</h2>
+            <ul class="feature-grid">
+                {FEATURES.map((f, i) => (
+                    <li class="feature" style={`--t: ${i / (FEATURES.length - 1)}`}>
+                        <h3>{f.title}</h3>
+                        <p>{f.body}</p>
+                    </li>
+                ))}
+            </ul>
+        </section>
+
+        <section class="app-section" id="build">
+            <h2>Build from source</h2>
+            <p class="lede">
+                You need CMake 3.25, Ninja, a <span class="nowrap">C++23</span>
+                compiler, Qt 6.10 or newer and KDE Extra CMake Modules.
+            </p>
+            <div class="run-steps">
+                <Code lang="bash" code={BUILD} wrap />
+            </div>
+        </section>
+
+    </main>
+</BaseLayout>
+
+<style>
+    .run-steps {
+        margin-top: var(--space-5);
+        max-width: 860px;
+    }
+</style>

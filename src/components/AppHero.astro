@@ -24,8 +24,14 @@ const hasLede = Astro.slots.has("default");
 
 <header class="app-hero">
     <div class="app-hero-icon" aria-hidden="true">
-        <img src={`/brand/assets/square/dark/${app.icon}.svg`} data-logo="dark" alt="" width="128" height="128" />
-        <img src={`/brand/assets/square/light/${app.icon}.svg`} data-logo="light" alt="" width="128" height="128" />
+        {app.icon ? (
+            <>
+                <img src={`/brand/assets/square/dark/${app.icon}.svg`} data-logo="dark" alt="" width="128" height="128" />
+                <img src={`/brand/assets/square/light/${app.icon}.svg`} data-logo="light" alt="" width="128" height="128" />
+            </>
+        ) : (
+            <span class="app-icon-fallback app-icon-fallback-lg">{app.name[0]}</span>
+        )}
     </div>
     <div class="app-hero-body">
         <div class="app-hero-meta">

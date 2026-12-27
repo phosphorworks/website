@@ -16,7 +16,7 @@ const COLUMNS: Array<{
     {
         label: "Apps",
         links: [
-            ...APPS.map(app => ({ label: app.name, href: app.href })),
+            ...APPS.filter(app => app.kind !== "language").map(app => ({ label: app.name, href: app.href })),
             { label: "All apps", href: "/apps/" },
         ],
     },
@@ -28,6 +28,7 @@ const COLUMNS: Array<{
             { label: "Libraries",         href: "/libraries/"      },
             { label: "Guides",            href: "/guides/"         },
             { label: "API reference",     href: "/api/"            },
+            { label: "Stria language",    href: "/stria/"          },
         ],
     },
     {

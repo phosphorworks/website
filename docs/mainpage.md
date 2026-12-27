@@ -13,13 +13,14 @@ use only the libraries that you need.
     docs/Doxyfile via USE_MDFILE_AS_MAINPAGE; becomes api/html/index.html.
 -->
 
-The libraries are in three repositories, each under `libs/`:
+The libraries are in four repositories, each under `libs/`:
 
 | Repository | Libraries |
 | --- | --- |
 | [phosphor-libs][libs] | The core libraries |
 | [phosphor-engine-libs][engine] | The placement engines |
 | [phosphor-shell-libs][shell] | The shell libraries |
+| [phosphor-components][components] | The design language, style and shared QML components |
 
 The build makes these pages from the public headers of the libraries. The hand-written design notes of each library
 come from its `README.md`, if it has one.
@@ -27,6 +28,7 @@ come from its `README.md`, if it has one.
 [libs]: https://github.com/phosphorworks/phosphor-libs
 [engine]: https://github.com/phosphorworks/phosphor-engine-libs
 [shell]: https://github.com/phosphorworks/phosphor-shell-libs
+[components]: https://github.com/phosphorworks/phosphor-components
 
 
 ## Libraries

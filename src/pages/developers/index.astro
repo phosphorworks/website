@@ -35,15 +35,67 @@ const EXTEND = [
     },
     {
         app: "Afterglow",
-        title: "Terminal scripts",
-        body: "Luau scripts and packages that react to terminal events, run commands and add their own UI.",
+        title: "Terminal scripts and packages",
+        body: "Luau scripts and reviewed packages that react to terminal events, run commands and add their own UI.",
         href: "/afterglow/scripting/",
+    },
+    {
+        app: "Afterglow",
+        title: "MCP terminal server",
+        body: "Expose isolated terminal panes, output and commands to coding agents through afterglow mcp.",
+        href: "/afterglow/mcp/",
     },
     {
         app: "Afterglow",
         title: "Terminal shaders",
         body: "Shader passes and 3D meshes that respond to audio, commands and tab history.",
         href: "/afterglow/shader-api/",
+    },
+    {
+        app: "Phosphor",
+        title: "Compositor Luau plugins",
+        body: "Run isolated Luau plugins inside the Phosphor compositor with a CPU watchdog and memory cap.",
+        href: "https://github.com/phosphorworks/Phosphor/blob/main/docs/scripting.md",
+    },
+];
+
+const REPOSITORIES = [
+    {
+        group: "Libraries and UI",
+        items: [
+            { name: "phosphor-libs", desc: "Core LGPL Qt 6 and Wayland libraries for rendering, layer-shell surfaces, IPC, MCP, channels and packages.", href: "https://github.com/phosphorworks/phosphor-libs" },
+            { name: "phosphor-engine-libs", desc: "LGPL Qt 6 snap, tile and scroll placement engines, models, runtime and placement IPC.", href: "https://github.com/phosphorworks/phosphor-engine-libs" },
+            { name: "phosphor-shell-libs", desc: "LGPL Qt 6 desktop shell surfaces, theme store, popout arbiter and system service libraries.", href: "https://github.com/phosphorworks/phosphor-shell-libs" },
+            { name: "phosphor-components", desc: "Shared LGPL QML modules: Phosphor.Design tokens, Phosphor.Style controls and Phosphor.Components.", href: "https://github.com/phosphorworks/phosphor-components" },
+            { name: "design-language", desc: "Interactive QML storybook and design guide for Phosphor.Design and Phosphor.Style.", href: "https://github.com/phosphorworks/design-language" },
+            { name: "phosphor-shader-packs", desc: "Shared GLSL surface, animation, overlay and pointer shader packs plus easing curves.", href: "https://github.com/phosphorworks/phosphor-shader-packs" },
+        ],
+    },
+    {
+        group: "Languages and benchmarks",
+        items: [
+            { name: "Stria", desc: "Real-time systems programming language with compile-time memory safety, structured concurrency and C/C++ interop.", href: "/stria/" },
+            { name: "doomfire-stria", desc: "DOOM fire terminal benchmark implemented in Stria.", href: "https://github.com/phosphorworks/doomfire-stria" },
+            { name: "doomfire", desc: "DOOM fire terminal benchmark in C for byte-identical frame comparisons.", href: "https://github.com/phosphorworks/doomfire" },
+        ],
+    },
+    {
+        group: "Afterglow packages",
+        items: [
+            { name: "afterglow-packages", desc: "Reviewed index of Luau packages that afterglow pkg installs by ID.", href: "/afterglow/package-index/" },
+            { name: "afterglow-agent-fleet", desc: "Afterglow Mission Control package with Fleet Deck, diff review and task auto-spawning for coding agents.", href: "https://github.com/phosphorworks/afterglow-agent-fleet" },
+            { name: "afterglow-bad-apple", desc: "Afterglow package that plays Bad Apple in Braille or 3D boxes inside a pane.", href: "https://github.com/phosphorworks/afterglow-bad-apple" },
+        ],
+    },
+    {
+        group: "Infrastructure and brand",
+        items: [
+            { name: "workspace", desc: "Development vcstool manifest, CMake superbuild, shared CI workflows and tooling.", href: "https://github.com/phosphorworks/workspace" },
+            { name: "packaging", desc: "Arch, Debian, Fedora and openSUSE recipes, release workflows, dependency graph and CI images.", href: "https://github.com/phosphorworks/packaging" },
+            { name: "branding", desc: "Canonical SVG icons, marks, mascots, XCursor themes, palette and matugen template.", href: "/brand/" },
+            { name: "phosphor-bots", desc: "Wisp, Glim and Nocti bots for Discord and GitHub, packaged for FreeBSD jails.", href: "https://github.com/phosphorworks/phosphor-bots" },
+            { name: "website", desc: "Source of phosphor-works.org, its guides and its Doxygen reference build.", href: "https://github.com/phosphorworks/website" },
+        ],
     },
 ];
 ---
@@ -85,6 +137,13 @@ const EXTEND = [
                         <p>Generated documentation for every public header across the Phosphor libraries.</p>
                     </a>
                 </li>
+                <li>
+                    <a class="card-surface card-link" href="/stria/">
+                        <span class="dev-figure">Stria</span>
+                        <h2>Systems language</h2>
+                        <p>Self-hosted compiler for data-oriented design, compile-time memory safety and direct C/C++ interop.</p>
+                    </a>
+                </li>
             </ul>
         </section>
 
@@ -100,10 +159,37 @@ const EXTEND = [
                         <span class="extend-app">{e.app}</span>
                         <h3>{e.title}</h3>
                         <p>{e.body}</p>
-                        <a class="feature-more" href={e.href}>Read the guide →</a>
+                        <a class="feature-more" href={e.href} aria-label={`Read the guide: ${e.app} ${e.title}`}>Read the guide →</a>
                     </li>
                 ))}
             </ul>
+        </section>
+
+        <section class="dev-section">
+            <h2>Ecosystem repositories</h2>
+            <p class="lede">
+                Public repositories under
+                <a href="https://github.com/phosphorworks">phosphorworks</a>
+                for libraries, languages, packages and tooling alongside the
+                desktop apps on <a href="/apps/">Apps</a>.
+            </p>
+            <div class="repo-groups">
+                {REPOSITORIES.map(section => (
+                    <div class="repo-group">
+                        <h3>{section.group}</h3>
+                        <ul class="repo-list">
+                            {section.items.map(repo => (
+                                <li>
+                                    <a href={repo.href}>
+                                        <code>{repo.name}</code>
+                                        <span>{repo.desc}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
         </section>
 
         <section class="dev-section">
@@ -174,5 +260,48 @@ const EXTEND = [
         letter-spacing: 0.12em;
         text-transform: uppercase;
         color: var(--fg-muted);
+    }
+    .repo-groups {
+        display: grid;
+        gap: var(--space-7);
+        margin-top: var(--space-5);
+    }
+    .repo-group h3 {
+        margin: 0 0 var(--space-2);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--fg-dim);
+    }
+    .repo-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid var(--border);
+    }
+    .repo-list a {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: var(--space-5);
+        align-items: baseline;
+        padding: var(--space-3) var(--space-2);
+        border-bottom: 1px solid var(--border);
+        color: inherit;
+        text-decoration: none;
+        transition: var(--motion-card);
+    }
+    .repo-list a:hover { background: var(--card); }
+    .repo-list code {
+        padding: 0;
+        background: none;
+        border: 0;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--link);
+    }
+    .repo-list span { color: var(--fg-dim); font-size: 14px; }
+    @media (max-width: 720px) {
+        .repo-list a { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
     }
 </style>

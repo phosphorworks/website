@@ -36,6 +36,15 @@ const VERSIONS = [
     { dir: "mascot",        label: "Standalone", note: "Transparent background" },
     { dir: "mascot/avatar", label: "Avatar",     note: "In the gradient ring, for profile pictures" },
 ];
+
+const ILLUSTRATED = [
+    { name: "Phee",   project: "Phosphor",  desc: "Messy violet bun with a braided band, Phosphor mark hair clip, violet eyes and headphones." },
+    { name: "Aster",  project: "Afterglow", desc: "Long straight violet hair with rose ends, a star clip and long dark gloves." },
+    { name: "Tavi",   project: "Facet",     desc: "Short silver bob with blue and violet ends, a gem clip, glasses and a white crystal-panel coat." },
+    { name: "Cande",  project: "Lambent",   desc: "Wavy violet and rose hair in a low tie, gold earrings and a cream cardigan." },
+    { name: "Vesper", project: "Lanthorn",  desc: "Honey-amber hair in a braided crown with violet tips, amber eyes, indigo capelet and Lanthorn pendant." },
+    { name: "Rhea",   project: "Stria",     desc: "Midnight-teal high ponytail with cyan, blue and rose streaks, aqua-cyan eyes and a pearl-white asymmetric vest-coat." },
+];
 ---
 
 <BaseLayout
@@ -83,6 +92,24 @@ const VERSIONS = [
                 </div>
             </article>
         ))}
+
+        <section>
+            <h2>Illustrated mascots</h2>
+            <p class="lede">
+                Six illustrated character mascots live as high-resolution PNG
+                avatars, banners and bot reaction emojis under
+                <a href="https://github.com/phosphorworks/branding/tree/main/png/mascot"><code>png/mascot/</code></a>
+                in the branding repository.
+            </p>
+            <dl class="illustrated-list">
+                {ILLUSTRATED.map(m => (
+                    <div class="illustrated-row">
+                        <dt>{m.name} <span class="muted">{m.project}</span></dt>
+                        <dd>{m.desc}</dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
 
         <section>
             <h2>Using them</h2>
@@ -172,6 +199,24 @@ const VERSIONS = [
     .download-meta { display: flex; flex-direction: column; min-width: 0; }
     .download-label { font-weight: 600; }
     .download .muted { font-size: 13px; color: inherit; opacity: var(--opacity-prose); }
+
+    .illustrated-list {
+        margin: var(--space-4) 0 var(--space-7);
+        border-top: 1px solid var(--border);
+    }
+    .illustrated-row {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: var(--space-4);
+        padding: var(--space-3) 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .illustrated-row dt { font-weight: 700; color: var(--fg); }
+    .illustrated-row dt span { display: block; font-size: 13px; font-weight: 500; }
+    .illustrated-row dd { margin: 0; color: var(--fg-dim); }
+    @media (max-width: 640px) {
+        .illustrated-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+    }
 
     @media (max-width: 720px) {
         .mascot { grid-template-columns: minmax(0, 1fr); }

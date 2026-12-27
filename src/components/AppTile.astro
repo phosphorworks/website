@@ -17,8 +17,14 @@ const { app } = Astro.props;
 
 <a class="app-tile card-surface card-link" href={app.href}>
     <div class="app-tile-head">
-        <img src={`/brand/assets/square/dark/${app.icon}.svg`} data-logo="dark" alt="" width="56" height="56" />
-        <img src={`/brand/assets/square/light/${app.icon}.svg`} data-logo="light" alt="" width="56" height="56" />
+        {app.icon ? (
+            <>
+                <img src={`/brand/assets/square/dark/${app.icon}.svg`} data-logo="dark" alt="" width="56" height="56" />
+                <img src={`/brand/assets/square/light/${app.icon}.svg`} data-logo="light" alt="" width="56" height="56" />
+            </>
+        ) : (
+            <span class="app-icon-fallback app-icon-fallback-md" aria-hidden="true">{app.name[0]}</span>
+        )}
         <div>
             <h3 class="app-tile-name">{app.name}</h3>
             <span class="app-tile-role">{app.role}</span>

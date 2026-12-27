@@ -6,12 +6,13 @@
 # template with three additions:
 #
 #   1. Check out the upstream repositories the site is built from, side
-#      by side under _src/: phosphor-libs, phosphor-engine-libs and
-#      phosphor-shell-libs (the headers doxygen scans, and the pluau
-#      prelude in phosphor-engine-libs), PlasmaZones (gallery data and
-#      changelog), phosphor-shader-packs (the shader galleries) and
-#      Afterglow (its docs).  Branding is not checked out: the site
-#      pins a branding release, as the apps do (scripts/fetch-branding.mjs).
+#      by side under _src/: phosphor-libs, phosphor-engine-libs,
+#      phosphor-shell-libs and phosphor-components (the headers doxygen
+#      scans, and the pluau prelude in phosphor-engine-libs), PlasmaZones
+#      (gallery data and changelog), phosphor-shader-packs (the shader
+#      galleries), Afterglow (its docs) and afterglow-packages (the
+#      package index).  Branding is not checked out: the site pins a
+#      branding release, as the apps do (scripts/fetch-branding.mjs).
 #   2. Run scripts/build-docs.sh before astro build, and fold its
 #      output into dist/api/ before the site is packaged.
 #   3. Refresh the PlasmaZones gallery data and changelog before the
@@ -63,7 +64,7 @@ jobs:
       - name: Check out the upstream sources
         run: |
           set -euo pipefail
-          for repo in PlasmaZones phosphor-libs phosphor-engine-libs phosphor-shell-libs phosphor-shader-packs Afterglow afterglow-packages; do
+          for repo in PlasmaZones phosphor-libs phosphor-engine-libs phosphor-shell-libs phosphor-components phosphor-shader-packs Afterglow afterglow-packages; do
             git clone --quiet --depth 1 --branch main \
               "https://github.com/phosphorworks/$repo.git" "$PHOSPHOR_WORKS_SRC/$repo"
             echo "$repo $(git -C "$PHOSPHOR_WORKS_SRC/$repo" rev-parse HEAD)"

@@ -37,10 +37,12 @@ const USER_DOCS = [
         links: [
             { label: "Configuration",      href: "/afterglow/configuration/" },
             { label: "Appearance",         href: "/afterglow/appearance/" },
-            { label: "Input",              href: "/afterglow/input/" },
-            { label: "Panes and projects", href: "/afterglow/projects/" },
+            { label: "Profiles",           href: "/afterglow/profiles/" },
+            { label: "Mux sessions",       href: "/afterglow/mux/" },
             { label: "Luau scripting",     href: "/afterglow/scripting/" },
             { label: "Package index",      href: "/afterglow/package-index/" },
+            { label: "Agent Fleet",        href: "/afterglow/agent-fleet/" },
+            { label: "MCP server",         href: "/afterglow/mcp/" },
             { label: "Shaders",            href: "/afterglow/shaders/" },
             { label: "All documents",      href: "/afterglow/docs/" },
         ],
@@ -50,14 +52,29 @@ const USER_DOCS = [
 
 const SOURCE_DOCS = [
     {
-        app: appBySlug("compositor"),
-        line: "The repository holds the documents of the compositor.",
+        name: "Phosphor",
+        line: "The repository holds the documents for effects, HDR, XWayland, scripting and phosphorctl.",
         href: "https://github.com/phosphorworks/Phosphor/blob/main/docs/README.md",
     },
     {
-        app: appBySlug("lambent"),
-        line: "The repository tells you how to run and control the shell.",
+        name: "Lambent",
+        line: "The repository explains how to run, configure and control the shell.",
         href: "https://github.com/phosphorworks/Lambent/blob/main/docs/RUN.md",
+    },
+    {
+        name: "Stria",
+        line: "The repository holds the Stria language specification and compiler architecture docs.",
+        href: "https://github.com/phosphorworks/Stria/blob/main/docs/README.md",
+    },
+    {
+        name: "Lanthorn, Mullion and Lumen",
+        line: "Each app repository has build instructions and feature notes in its README.",
+        href: "/apps/",
+    },
+    {
+        name: "Design language",
+        line: "The storybook repository holds the live QML component guide and token tables.",
+        href: "https://github.com/phosphorworks/design-language#readme",
     },
 ];
 
@@ -88,8 +105,14 @@ const DEVELOPER_DOCS = [
                 {USER_DOCS.map(doc => (
                     <article class="doc-app card-surface">
                         <header>
-                            <img src={`/brand/assets/square/dark/${doc.app.icon}.svg`} data-logo="dark" alt="" width="48" height="48" loading="lazy" />
-                            <img src={`/brand/assets/square/light/${doc.app.icon}.svg`} data-logo="light" alt="" width="48" height="48" loading="lazy" />
+                            {doc.app.icon ? (
+                                <>
+                                    <img src={`/brand/assets/square/dark/${doc.app.icon}.svg`} data-logo="dark" alt="" width="48" height="48" loading="lazy" />
+                                    <img src={`/brand/assets/square/light/${doc.app.icon}.svg`} data-logo="light" alt="" width="48" height="48" loading="lazy" />
+                                </>
+                            ) : (
+                                <span class="app-icon-fallback app-icon-fallback-md" aria-hidden="true">{doc.app.name[0]}</span>
+                            )}
                             <div>
                                 <h3><a href={doc.app.href}>{doc.app.name}</a></h3>
                                 <StatusChip status={doc.app.status} version={doc.app.version} />
@@ -106,8 +129,8 @@ const DEVELOPER_DOCS = [
             <ul class="doc-source">
                 {SOURCE_DOCS.map(doc => (
                     <li>
-                        <strong>{doc.app.name}.</strong> {doc.line}
-                        <a href={doc.href}>Read it on GitHub →</a>
+                        <strong>{doc.name}.</strong> {doc.line}
+                        <a href={doc.href} aria-label={`Read more: ${doc.name}`}>Read more →</a>
                     </li>
                 ))}
             </ul>

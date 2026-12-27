@@ -4,10 +4,10 @@
 // Library metadata consumed by /libraries/ index + /libraries/<slug>/
 // dynamic pages.  Deep content (responsibility, key types, typical use,
 // design notes) lives in the per-library README at libs/phosphor-<slug>/README.md
-// in phosphor-libs, phosphor-engine-libs or phosphor-shell-libs, stitched into the
-// Doxygen api/html tree by scripts/readme-to-doxypage.py.  This file is
-// the lightweight Astro card surface; keep it thin and in sync with the
-// repo's library set.
+// in phosphor-libs, phosphor-engine-libs, phosphor-shell-libs or
+// phosphor-components, stitched into the Doxygen api/html tree by
+// scripts/readme-to-doxypage.py.  This file is the lightweight Astro
+// card surface; keep it thin and in sync with the repo's library set.
 
 export interface KeyType {
     name: string;
@@ -24,6 +24,7 @@ export const LIBRARY_GROUPS = [
     "Engines",
     "Rendering",
     "Surfaces",
+    "Components",
     "Shell",
     "Services",
 ] as const;
@@ -33,21 +34,24 @@ export type LibraryGroup = (typeof LIBRARY_GROUPS)[number];
 /** One line per group.  Shown on /libraries/ and on the category pages
  *  of the API reference (scripts/mainpage-libraries.mjs). */
 export const LIBRARY_GROUP_BLURBS: Record<LibraryGroup, string> = {
-    Foundations: "Identity, configuration, D-Bus, IPC, scripting and registries. The plumbing everything else uses.",
+    Foundations: "Identity, paths, configuration, D-Bus, IPC, MCP, channels, packages, scripting and registries.",
     Layout:      "Data models for zones, tiling layouts and the sources that provide them.",
-    Engines:     "The snapping, tiling and scrolling engines, with shared placement policy and window rules.",
-    Rendering:   "Shaders, animation, audio input and window decoration rendering.",
+    Engines:     "The snapping, tiling and scrolling engines, with the engine runtime, placement IPC and window rules.",
+    Rendering:   "Shaders, animation, audio input, zone overlays and window decoration rendering.",
     Surfaces:    "Wayland and layer-shell surfaces, screens, and the bridge to the compositor.",
-    Shell:       "Building blocks for a desktop shell: theme, popouts, widgets and the shell surfaces.",
-    Services:    "System services the shell binds to, from the tray and battery to polkit and the session.",
+    Components:  "Design-language tokens, the Qt Quick Controls style and shared QML components.",
+    Shell:       "Building blocks for a desktop shell: theme, popouts, widgets, settings modules and shell surfaces.",
+    Services:    "System services the shell binds to, from the tray and battery to night light, polkit and the session.",
 };
 
 export interface Library {
     slug: string;                 // file-path slug (e.g. "layout-api")
-    namespace: string;            // C++ namespace (e.g. "PhosphorZones").
-                                  // Must match the real `namespace` in the
-                                  // headers, not the include-dir name — they
-                                  // diverge for phosphor-layout-api.
+    namespace: string;            // C++ namespace (e.g. "PhosphorZones") or QML module
+                                  // name (e.g. "Phosphor.Design"). Must match the real
+                                  // `namespace` in the headers, not the include-dir name.
+    /** Optional C++ namespace when `namespace` names a QML module that also
+     *  ships public C++ headers under `include/`. */
+    cppNamespace?: string;
     oneLiner: string;
     description: string;          // 1-2 paragraphs
     /** Domain bucket used to group libraries in surface UIs (topbar
@@ -1722,6 +1726,355 @@ export const LIBRARIES: Library[] = [
         deps: ["QtCore", "QtGui", "QtQuick", "QtQml", "phosphor-design"],
         seeAlso: [
             { slug: "service-session", reason: "`SessionHost` supplies the logind actions and their availability." },
+        ],
+    },
+    {
+        slug: "paths",
+        namespace: "PhosphorPaths",
+        group: "Foundations",
+        oneLiner: "Suite directory names, translations and Qt runtime startup fixes.",
+        description:
+            "Names the XDG config, data, state and cache folders under `phosphor-works` " +
+            "for each app and for shared layouts, curves, shaders and translations. " +
+            "It migrates an earlier app directory one time and loads Qt translation " +
+            "catalogs. It also applies QML runtime fixes before the first engine opens.",
+        keyTypes: [
+            { name: "setAppDirectoryName()", purpose: "Sets the folder name of the app under `phosphor-works` at startup." },
+            { name: "appConfigDir() / appDataDir()", purpose: "Returns the writable config, data, state and cache paths for the app." },
+            { name: "commonDataSubdir()", purpose: "Builds a shared suite data path such as `phosphor-works/shaders/surface`." },
+            { name: "loadTranslations()", purpose: "Installs the app and shared Qt translation catalogs beside the binary." },
+            { name: "applyQmlRuntimeFixes()", purpose: "Applies Qt QML engine startup workarounds before the first engine loads." },
+            { name: "moveTreeContents()", purpose: "Moves legacy app files into the suite directory while keeping existing files." },
+        ],
+        deps: ["QtCore"],
+        seeAlso: [
+            { slug: "config",   reason: "Stores settings inside the directories that `phosphor-paths` names." },
+            { slug: "packages", reason: "Places package stores and lock files inside the app paths." },
+        ],
+    },
+    {
+        slug: "channel",
+        namespace: "PhosphorChannel",
+        group: "Foundations",
+        oneLiner: "Ordered binary frame transport with backpressure and no Qt dependency.",
+        description:
+            "Sends ordered frames of opaque bytes between processes on Linux and FreeBSD " +
+            "with no Qt dependency. Local processes exchange a sealed `memfd` ring over " +
+            "a Unix socket (`SCM_RIGHTS`) so steady frames copy without system calls. " +
+            "`Stream` multiplexes several independent channels with per-channel byte " +
+            "windows over a Unix socket or a pair of pipes such as `ssh`.",
+        keyTypes: [
+            { name: "RingWriter / RingReader", purpose: "Lock-free shared-memory ring endpoints with codec tags and wake sockets." },
+            { name: "offerRing() / acceptRing()", purpose: "Handshakes a sealed memfd ring over a connected Unix socket." },
+            { name: "AcceptOptions", purpose: "Limits the maximum ring capacity and accepted codec tags." },
+            { name: "Stream", purpose: "Multiplexes multiple flow-controlled channels over a byte stream or pipe pair." },
+            { name: "StreamWriter / StreamReader", purpose: "One unidirectional channel inside a `Stream`." },
+            { name: "WriteResult / ReadResult", purpose: "Status enums for non-blocking frame writes and reads." },
+        ],
+        deps: ["Threads"],
+        seeAlso: [
+            { slug: "ipc", reason: "Sibling transport for typed JSON calls and events instead of high-rate binary frames." },
+        ],
+    },
+    {
+        slug: "mcp",
+        namespace: "PhosphorMcp",
+        group: "Foundations",
+        oneLiner: "Model Context Protocol server over stdio with JSON Schema validation.",
+        description:
+            "Implements the Model Context Protocol (2026-07-28 revision) over stdin and " +
+            "stdout for applications that expose tools to AI agents. It owns JSON-RPC " +
+            "framing, bounded output queues, cancellation and progress notifications. " +
+            "A bounded JSON Schema 2020-12 checker validates tool arguments and output " +
+            "before a handler runs.",
+        keyTypes: [
+            { name: "McpServer", purpose: "Single-threaded stdio MCP server managing discovery, tool listing and calls." },
+            { name: "McpTool", purpose: "Declares tool metadata, input and output schemas, behavior hints and capability needs." },
+            { name: "McpCall", purpose: "Move-only handle for an active tool call with `finish()`, `fail()`, `progress()` and cancellation." },
+            { name: "McpResult / McpContent", purpose: "Text, image, audio and structured JSON tool results." },
+            { name: "McpTransport", purpose: "Line-oriented non-blocking transport over file descriptors or test socket pairs." },
+        ],
+        deps: ["QtCore"],
+        seeAlso: [
+            { slug: "mcp-ipc", reason: "Bridges a `phosphor-ipc` socket onto `McpServer` using a manifest." },
+        ],
+    },
+    {
+        slug: "mcp-ipc",
+        namespace: "PhosphorMcpIpc",
+        group: "Foundations",
+        oneLiner: "Manifest-gated MCP server bridge for phosphor-ipc sockets.",
+        description:
+            "Exposes selected methods of a `phosphor-ipc` socket to AI agents as MCP " +
+            "tools without writing server boilerplate. `McpIpcManifest` restricts access " +
+            "to an explicit allowlist of target calls with descriptions and safety hints. " +
+            "`McpIpcBridge` queries socket schemas at startup, generates tool schemas and " +
+            "routes calls. The `phosphor-mcp-ipc` CLI runs the bridge standalone.",
+        keyTypes: [
+            { name: "McpIpcManifest", purpose: "Strict parser and validator for JSON tool allowlist manifests." },
+            { name: "McpIpcManifestTool", purpose: "One manifest entry binding a socket call to an MCP tool definition." },
+            { name: "McpIpcBridge", purpose: "Queries socket schemas, registers tools on `McpServer` and dispatches calls." },
+        ],
+        deps: ["QtCore", "phosphor-mcp", "phosphor-ipc"],
+        seeAlso: [
+            { slug: "mcp", reason: "Supplies the `McpServer` runtime that `McpIpcBridge` populates." },
+            { slug: "ipc", reason: "Supplies the Unix-socket targets and `IpcClient` that the bridge calls." },
+        ],
+    },
+    {
+        slug: "packages",
+        namespace: "PhosphorPackages",
+        group: "Foundations",
+        oneLiner: "Verified script package installer, lock file and reviewed index client.",
+        description:
+            "Installs, updates, rolls back and verifies Luau, GLSL and data packages " +
+            "from Git tags, archives or reviewed indexes. Each package installs into a " +
+            "read-only store pinned by a SHA-256 tree hash in `packages.lock.json`. " +
+            "The installer rejects executables and native binaries before it writes or " +
+            "loads files.",
+        keyTypes: [
+            { name: "AppProfile", purpose: "Supplies app directories, script API version, permission names and allowed code suffixes." },
+            { name: "Installer / Plan", purpose: "Computes and applies add, update, remove, rollback and sync plans." },
+            { name: "Store", purpose: "Read-only versioned package store, active symlinks and load-time hash verification." },
+            { name: "Lock / LockEntry", purpose: "Reads and writes `packages.lock.json` with commit, archive and tree hashes." },
+            { name: "PackageIndex", purpose: "Loads, caches offline and searches reviewed `index.json` catalogs." },
+            { name: "Version / VersionRange", purpose: "SemVer versions and dependency constraint matching." },
+        ],
+        deps: ["QtCore", "QtNetwork", "libarchive"],
+        seeAlso: [
+            { slug: "paths",     reason: "Names the app package library and lock-file locations." },
+            { slug: "scripting", reason: "Executes the Luau modules that packages install." },
+        ],
+    },
+    {
+        slug: "engine-rules",
+        namespace: "PhosphorEngineRules",
+        group: "Engines",
+        oneLiner: "Placement, context and appearance rule vocabulary for phosphor-rules.",
+        description:
+            "Registers the window-placement, context and compositor-appearance action " +
+            "types, parameter bounds, slots and match fields in `phosphor-rules`. Hosts " +
+            "register only the domains they evaluate, while unknown actions stay intact " +
+            "in `rules.json` when saved back.",
+        keyTypes: [
+            { name: "registerAllActions()", purpose: "Registers placement, context and appearance rule actions in `ActionRegistry`." },
+            { name: "registerPlacementFields()", purpose: "Registers placement match fields (`mode`, `zone`, `isTiled`, `activeLayout`) in `FieldRegistry`." },
+            { name: "evaluatorScope()", purpose: "Returns the terminal action scope for placement, context, appearance or verdict evaluation." },
+            { name: "ContextRuleBridge", purpose: "Represents zone assignments and per-mode disables as context rules." },
+            { name: "ruleHasLiveEffectAction()", purpose: "Checks whether a rule includes active appearance actions." },
+        ],
+        deps: ["QtCore", "phosphor-rules"],
+        seeAlso: [
+            { slug: "rules",          reason: "Generic rule engine, registry and evaluator that this library populates." },
+            { slug: "engine-runtime", reason: "Evaluates placement and context actions through this vocabulary." },
+        ],
+    },
+    {
+        slug: "engine-runtime",
+        namespace: "PhosphorEngineRuntime",
+        group: "Engines",
+        oneLiner: "Embeddable placement engine hub with settings, overlays and controllers.",
+        description:
+            "The runtime that a placement daemon or compositor embeds in its process. " +
+            "`EngineRuntime` wires `Settings`, screen topology, the snap, tile and scroll " +
+            "engines, `WindowTracker`, `DragResolver`, `OverlayService`, global shortcuts " +
+            "and dynamic workspaces behind narrow host interfaces.",
+        keyTypes: [
+            { name: "EngineRuntime", purpose: "Top-level hub that builds and connects settings, engines, overlays and controllers." },
+            { name: "Settings / ISettings", purpose: "Schema-backed configuration model with host extension keys and mistake reporting." },
+            { name: "WindowTracker", purpose: "Tracks managed window placement, floating state, persistence and monitor evacuation." },
+            { name: "DragResolver", purpose: "Resolves modifier-drag activation, zone highlights, drop targets and drop proxies." },
+            { name: "OverlayService", purpose: "Presents zone overlays, snap assist, OSDs, pickers and cheatsheets on layer surfaces." },
+            { name: "EnginePlacementTransport", purpose: "In-process `IPlacementTransport` adapter for a compositor hosting the runtime directly." },
+            { name: "ScreenModeRouter", purpose: "Resolves snapping, tiling or scrolling mode per monitor, desktop and activity." },
+        ],
+        deps: ["QtCore", "QtGui", "QtQml", "QtQuick", "phosphor-paths", "phosphor-config", "phosphor-engine", "phosphor-snap-engine", "phosphor-tile-engine", "phosphor-scroll-engine", "phosphor-zones", "phosphor-tiles", "phosphor-placement", "phosphor-screens", "phosphor-workspaces", "phosphor-overlay", "phosphor-zone-rendering"],
+        seeAlso: [
+            { slug: "placement-ipc", reason: "Publishes `EngineRuntime` state and commands over a `phosphor-ipc` socket." },
+            { slug: "engine",        reason: "Defines the `IPlacementEngine` contract that the runtime dispatches through." },
+        ],
+    },
+    {
+        slug: "placement-ipc",
+        namespace: "PhosphorPlacementIpc",
+        group: "Engines",
+        oneLiner: "Placement engine targets, codecs and compositor bridge over phosphor-ipc.",
+        description:
+            "Exposes a running placement engine over a `phosphor-ipc` Unix socket. " +
+            "Shells, CLI tools and external compositors query any host by capability " +
+            "instead of app name. It ships client codecs (`PhosphorPlacementIpc`), " +
+            "a compositor bridge (`PhosphorPlacementIpcBridge`) and `PhosphorPlacementIpcHost`.",
+        keyTypes: [
+            { name: "roleSocketPath()", purpose: "Returns the canonical placement socket path shared by hosts and clients." },
+            { name: "PlacementStatus", purpose: "Reports host capabilities, lock state and managed screens." },
+            { name: "PlacementIpcHost", purpose: "Registers targets such as `placement`, `screens`, `desktops`, `strip`, `layouts`, `assignments`, `rules` and `settings` on an `IpcRouter`." },
+            { name: "IpcPlacementTransport", purpose: "Socket-backed `IPlacementTransport` for a compositor running outside the engine process." },
+            { name: "WindowInfo / ZoneInfo / TileInfo", purpose: "Typed JSON codecs for windows, zones, tiles, strips and assignments." },
+        ],
+        deps: ["QtCore", "QtDBus", "phosphor-ipc", "phosphor-compositor", "phosphor-engine-runtime"],
+        seeAlso: [
+            { slug: "ipc",            reason: "Underlying Unix-socket router and client that carries these targets." },
+            { slug: "engine-runtime", reason: "The engine hub that `PlacementIpcHost` exposes." },
+        ],
+    },
+    {
+        slug: "placement-settings",
+        namespace: "org.phosphor.placementsettings",
+        group: "Shell",
+        oneLiner: "Placement settings control module with pages, profiles and live previews.",
+        description:
+            "Implements the `placement` settings control module for `phosphor-control` " +
+            "hosts. It bundles `org.phosphor.placementsettings` QML pages, page " +
+            "controllers, `SettingsSession`, `ProfileStore` and the rule editor. " +
+            "It also ships algorithm tools, shader-set stores and a live zone-shader " +
+            "preview in one loadable plugin.",
+        keyTypes: [
+            { name: "PlacementSettingsModule", purpose: "`IControlModule` plugin that registers placement pages, search and staging domains." },
+            { name: "SettingsSession", purpose: "Coordinates dirty tracking, reset and discard across `Settings` and staging domains." },
+            { name: "ProfileStore", purpose: "Manages hierarchical settings profiles on disk with diffs, export and import." },
+            { name: "ShaderSetStore", purpose: "Stores saved shader sets for overlay, decoration and motion domains." },
+            { name: "AlgorithmService", purpose: "Creates, duplicates and imports user Luau tiling algorithms." },
+            { name: "ShaderPreviewController", purpose: "Drives live zone-shader previews inside the settings pages." },
+        ],
+        deps: ["QtCore", "QtGui", "QtQml", "QtQuick", "phosphor-control", "phosphor-engine-runtime", "phosphor-placement-ipc", "phosphor-zone-rendering", "phosphor-components", "phosphor-design"],
+        seeAlso: [
+            { slug: "control",        reason: "Hosts the `placement` control module inside a settings window." },
+            { slug: "engine-runtime", reason: "Supplies the settings schema and host contracts that the module edits." },
+        ],
+    },
+    {
+        slug: "zone-rendering",
+        namespace: "PhosphorZoneRendering",
+        group: "Rendering",
+        oneLiner: "Qt Quick zone-overlay shader item and entry-point scaffold.",
+        description:
+            "Renders zone-overlay shader packs over layout zones in Qt Quick through " +
+            "`phosphor-rendering`. Live overlays, settings previews and pack validators " +
+            "share one `pZone` and `pImage` entry scaffold and include path list. " +
+            "That shared path keeps shader bake-cache keys identical.",
+        keyTypes: [
+            { name: "ZoneShaderItem", purpose: "Qt Quick item (`org.phosphor.zonerendering`) that renders one zone-overlay pack." },
+            { name: "ZoneShaderRenderer", purpose: "QML wrapper binding an overlay configuration object to `ZoneShaderItem`." },
+            { name: "assembleZoneEntrySource()", purpose: "Wraps entry-only GLSL packs with the standard zone overlay scaffold." },
+            { name: "ZoneLabelTextureBuilder", purpose: "Generates the GPU texture for zone-number labels." },
+            { name: "setOverlayPackDataSubdir()", purpose: "Registers the app's trusted installed overlay shader pack root." },
+        ],
+        deps: ["QtCore", "QtGui", "QtQml", "QtQuick", "phosphor-rendering", "phosphor-shaders", "phosphor-zones"],
+        seeAlso: [
+            { slug: "rendering", reason: "Provides `ShaderEffect` and `ShaderNodeRhi` underneath `ZoneShaderItem`." },
+            { slug: "shaders",   reason: "Provides overlay shader metadata and `BaseUniforms`." },
+        ],
+    },
+    {
+        slug: "service-nightlight",
+        namespace: "PhosphorServiceNightLight",
+        group: "Services",
+        oneLiner: "Compositor-neutral night light over wlr-gamma-control.",
+        description:
+            "Adjusts display color temperature in the evening using " +
+            "`wlr-gamma-control-unstable-v1`, with no compositor-specific D-Bus API. " +
+            "Supports constant, fixed-hour and local sunrise-to-sunset schedules, " +
+            "black-body gamma tables, smooth fades and temporary inhibition until the " +
+            "next scheduled transition.",
+        keyTypes: [
+            { name: "NightLight", purpose: "Controller and QML type (`Phosphor.Service.NightLight`) for schedules, temperatures and inhibition." },
+            { name: "NightLightStore", purpose: "Pure state machine holding schedule settings, fade state and inhibition cookies." },
+            { name: "GammaBackend", purpose: "Abstract output-gamma interface backed by `wlr-gamma-control` or a test double." },
+            { name: "whitePoint() / gammaTable()", purpose: "Planckian color-temperature math and zero-allocation gamma ramp writers." },
+        ],
+        deps: ["QtCore", "QtGui", "QtQml", "wayland-client"],
+        seeAlso: [
+            { slug: "service-brightness", reason: "Sibling display service controlling panel and external monitor brightness." },
+        ],
+    },
+    {
+        slug: "shell-filepicker",
+        namespace: "PhosphorShellFilePicker",
+        group: "Shell",
+        oneLiner: "Filesystem, places, volume and filter model for shell file pickers.",
+        description:
+            "Provides the non-UI filesystem and places model behind `Phosphor.FilePicker` " +
+            "dialogs. It lists XDG places, GTK bookmarks and mounted volumes with " +
+            "UDisks2 eject support. It also evaluates `xdg-desktop-portal` glob and " +
+            "MIME filters, resolves image thumbnails and validates save names.",
+        keyTypes: [
+            { name: "FilePickerModel", purpose: "Exposes places, breadcrumbs, filtered entries, overwrite checks, folder creation and device eject." },
+            { name: "FileFilter / FilterRule", purpose: "Glob and MIME filter definitions matching the `xdg-desktop-portal` wire format." },
+            { name: "registerQmlTypes()", purpose: "Registers `FilePickerModel` into the `Phosphor.FilePicker` QML module." },
+        ],
+        deps: ["QtCore", "QtDBus", "QtQml"],
+        seeAlso: [
+            { slug: "design", reason: "Ships the `FilePicker` QML view that binds to `FilePickerModel`." },
+        ],
+    },
+    {
+        slug: "design",
+        namespace: "Phosphor.Design",
+        cppNamespace: "PhosphorDesign",
+        group: "Components",
+        oneLiner: "Design-language tokens, motion springs, icons and QML components.",
+        description:
+            "Ships the `Phosphor.Design` QML module and `PhosphorDesign` font helpers " +
+            "from `phosphor-components`. It provides `Theme` colors, `Metrics` spacing, " +
+            "`Motion` springs, Manrope and JetBrains Mono fonts, icons and shared " +
+            "components. When `followDesktop` is true, `Theme` follows the shell's " +
+            "appearance over `phosphor-ipc`.",
+        keyTypes: [
+            { name: "Theme / Metrics / Motion", purpose: "QML singletons providing color roles, type scale, radii, spacing and spring physics." },
+            { name: "SnapSpring / FlowSpring / TrailSpring", purpose: "Motion behavior primitives for layout, focus and transition animations." },
+            { name: "DesktopAppearance", purpose: "Subscribes to the desktop shell's appearance socket so apps follow live palette updates." },
+            { name: "DesignFonts", purpose: "Registers the bundled Manrope and JetBrains Mono fonts for QML and C++ callers." },
+            { name: "FilePicker / ReleaseNotes / CurveEditor / ScreenMap", purpose: "Higher-level QML components shared across desktop apps." },
+        ],
+        deps: ["QtCore", "QtQml", "QtQuick", "phosphor-ipc"],
+        seeAlso: [
+            { slug: "style",      reason: "Qt Quick Controls style rendered from `Phosphor.Design` tokens." },
+            { slug: "components", reason: "Placement and shader UI components built on `Phosphor.Design`." },
+        ],
+    },
+    {
+        slug: "style",
+        namespace: "Phosphor.Style",
+        group: "Components",
+        oneLiner: "Qt Quick Controls style built from Phosphor.Design tokens.",
+        description:
+            "Implements the `Phosphor.Style` Qt Quick Controls style in " +
+            "`phosphor-components`. Standard controls such as `Button`, `Switch`, " +
+            "`ComboBox`, `TextField`, `Menu` and `Dialog` draw with `Phosphor.Design` " +
+            "tokens, motion springs and `FocusRing`. Apps keep one look without custom " +
+            "control subclasses.",
+        keyTypes: [
+            { name: "Button / ToolButton / TabBar", purpose: "Styled action buttons and tab strips bound to `Theme` and `Motion`." },
+            { name: "CheckBox / Switch / Slider / ComboBox / TextField", purpose: "Styled input controls with shared hover, focus and disabled states." },
+            { name: "Menu / MenuItem / Dialog / Popup", purpose: "Styled menus with icon and keycap support, plus modal and transient surfaces." },
+        ],
+        deps: ["QtCore", "QtQml", "QtQuick", "phosphor-design"],
+        seeAlso: [
+            { slug: "design", reason: "Supplies every color, metric, motion and focus-ring token." },
+        ],
+    },
+    {
+        slug: "components",
+        namespace: "Phosphor.Components",
+        group: "Components",
+        oneLiner: "Shared QML placement cards, zone previews and shader parameter editors.",
+        description:
+            "Provides the `Phosphor.Components` QML module from `phosphor-components` " +
+            "for overlays, settings windows and layout editors. Includes layout cards, " +
+            "zone and algorithm previews, display maps, profile diffs, curve editors " +
+            "and the grouped shader parameter editor, with its own translation catalog.",
+        keyTypes: [
+            { name: "LayoutCard / ZonePreview", purpose: "Renders layout thumbnails with relative zone geometry, gaps, labels and selection states." },
+            { name: "AlgorithmPreview / AlgorithmPreviewCard", purpose: "Data-driven tiling algorithm thumbnails and selectable picker cards." },
+            { name: "DisplayMap", purpose: "Placement-aware monitor selector with per-screen override pills." },
+            { name: "ShaderParamsEditor / ParameterEditor", purpose: "Grouped shader parameter editor with locks, randomization, color and image pickers." },
+            { name: "PackPreview / DecorationPreviewCard", purpose: "Framed shader and decoration preview cards with error and placeholder states." },
+            { name: "ProfileDiffView", purpose: "Grouped settings profile diff view with swatches and per-row revert." },
+        ],
+        deps: ["QtCore", "QtQml", "QtQuick", "phosphor-design", "phosphor-animation"],
+        seeAlso: [
+            { slug: "design",             reason: "Supplies tokens, icons and base primitives for every component." },
+            { slug: "placement-settings", reason: "Uses these components across the placement settings pages." },
         ],
     },
 ];
