@@ -49,17 +49,16 @@ const toc = extractGuideHeadings(import.meta.url);
 
         <h2 id="prereqs">Prerequisites</h2>
         <ul>
-            <li>CMake 3.20+.</li>
-            <li>Qt 6.6+ with the modules the specific library depends on
+            <li>CMake 3.25+.</li>
+            <li>Qt 6.11+ with the modules the specific library depends on
                 (<code>QtCore</code>, <code>QtGui</code>,
                 <code>QtQml</code>, <code>QtQuick</code> — see each
                 library's <i>Dependencies</i> list at
                 <a href="/libraries/">/libraries/</a>).</li>
             <li>A C++23-capable compiler (GCC 13+, Clang 17+).</li>
             <li>For Wayland-integrating libraries
-                (<code>phosphor-shell</code>, <code>phosphor-layer</code>,
-                <code>phosphor-protocol</code>,
-                <code>phosphor-surfaces</code>):
+                (<code>phosphor-wayland</code>, <code>phosphor-layer</code>,
+                <code>phosphor-shell</code>, <code>phosphor-surfaces</code>):
                 <code>wayland-scanner</code> and the matching
                 protocol headers. Distros usually ship them as
                 <code>wayland-devel</code> /
@@ -89,27 +88,40 @@ target_link_libraries(my-app PRIVATE PhosphorZones::PhosphorZones)
             <code>Phosphor&lt;Name&gt;Targets</code>.
         </p>
 
-        <h2 id="fetch">FetchContent</h2>
+        <h2 id="fetch">FetchContent and CPM</h2>
         <p>
-            To pin an exact upstream commit without a distro package
-            dependency, use <code>FetchContent</code>.  The whole
-            suite lives in the PlasmaZones repo, so one fetch gets
-            every <code>Phosphor&lt;Name&gt;</code> target.
+            The libraries live across four repositories:
+            <a href="https://github.com/phosphorworks/phosphor-libs"><code>phosphor-libs</code></a>
+            (core),
+            <a href="https://github.com/phosphorworks/phosphor-engine-libs"><code>phosphor-engine-libs</code></a>
+            (placement engines),
+            <a href="https://github.com/phosphorworks/phosphor-shell-libs"><code>phosphor-shell-libs</code></a>
+            (desktop shell and services) and
+            <a href="https://github.com/phosphorworks/phosphor-components"><code>phosphor-components</code></a>
+            (design language and shared QML). Add <code>phosphor-libs</code> first,
+            then any higher-layer repository that your project links.
         </p>
         <Code lang="cmake" code={`include(FetchContent)
 
-FetchContent_Declare(PlasmaZones
-    GIT_REPOSITORY https://github.com/phosphorworks/PlasmaZones.git
-    GIT_TAG        v2.8.7
+FetchContent_Declare(phosphor-libs
+    GIT_REPOSITORY https://github.com/phosphorworks/phosphor-libs.git
+    GIT_TAG        main
 )
-FetchContent_MakeAvailable(PlasmaZones)
+FetchContent_MakeAvailable(phosphor-libs)
+
+FetchContent_Declare(phosphor-engine-libs
+    GIT_REPOSITORY https://github.com/phosphorworks/phosphor-engine-libs.git
+    GIT_TAG        main
+)
+FetchContent_MakeAvailable(phosphor-engine-libs)
 
 add_executable(my-app main.cpp)
 target_link_libraries(my-app PRIVATE PhosphorZones::PhosphorZones)
 `} />
         <p class="muted">
-            Bump <code>GIT_TAG</code> to the latest release tag or
-            pin a specific SHA for reproducibility.
+            Pin a release tag or commit SHA for reproducible builds. Phosphor
+            apps use CPM with SHA-256 archive pins and set
+            <code>PHOSPHOR_EMBED_APP</code> to embed private copies.
         </p>
 
         <h2 id="nix">Nix flake</h2>

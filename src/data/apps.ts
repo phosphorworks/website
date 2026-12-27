@@ -39,8 +39,10 @@ export type AppStatus = "Released" | "In development" | "In design" | "Planned";
 export interface SuiteApp {
     /** URL segment and icon slug in the branding repo. */
     slug: string;
-    /** Icon file name under /brand/assets/{square,circle}/{theme}/. */
-    icon: string;
+    /** Icon file name under /brand/assets/{square,circle}/{theme}/, when one exists. */
+    icon?: string;
+    /** Categorizes desktop apps separately from standalone developer languages. */
+    kind?: "app" | "language";
     name: string;
     /** What it is, in two or three words.  Shown under the name. */
     role: string;
@@ -60,7 +62,7 @@ export const APPS: SuiteApp[] = [
         icon: "phosphor",
         name: "Phosphor",
         role: "Wayland compositor",
-        summary: "A standalone Wayland compositor written directly against libwayland, DRM and libinput, with a Vulkan renderer and window placement in the same process.",
+        summary: "A standalone Wayland compositor written directly against libwayland, DRM and libinput, with a Vulkan renderer and in-process window placement.",
         status: "In development",
         href: "/compositor/",
         repo: "https://github.com/phosphorworks/Phosphor",
@@ -70,7 +72,7 @@ export const APPS: SuiteApp[] = [
         icon: "lambent",
         name: "Lambent",
         role: "Desktop shell",
-        summary: "A QML desktop shell. With a placement host, its bar draws the window layout and its popouts open where the engine puts them.",
+        summary: "A QML desktop shell whose bar draws the live window layout and opens panels anchored to the bar.",
         status: "In development",
         href: "/lambent/",
         repo: "https://github.com/phosphorworks/Lambent",
@@ -91,20 +93,60 @@ export const APPS: SuiteApp[] = [
         icon: "afterglow",
         name: "Afterglow",
         role: "Terminal",
-        summary: "A GPU-rendered terminal with tabs, splits, shell integration, inline images, Luau scripts and audio-reactive shaders.",
+        summary: "A GPU-rendered terminal with tabs, splits, mux sessions, inline images, MCP control, Luau packages and reactive shaders.",
         status: "In development",
         href: "/afterglow/",
         repo: "https://github.com/phosphorworks/Afterglow",
+    },
+    {
+        slug: "lanthorn",
+        icon: "lanthorn",
+        name: "Lanthorn",
+        role: "Wayland greeter",
+        summary: "A moddable Wayland greeter for greetd and Phosphor, with custom widgets, themes, layouts and shader packs.",
+        status: "In development",
+        href: "/lanthorn/",
+        repo: "https://github.com/phosphorworks/Lanthorn",
+    },
+    {
+        slug: "mullion",
+        icon: "mullion",
+        name: "Mullion",
+        role: "Layout editor",
+        summary: "A standalone zone layout editor for PlasmaZones and Phosphor.",
+        status: "In development",
+        href: "/mullion/",
+        repo: "https://github.com/phosphorworks/Mullion",
+    },
+    {
+        slug: "lumen",
+        name: "Lumen",
+        role: "Terminal media player",
+        summary: "A terminal media player built on the Afterglow sideband media protocol, with video rings, subtitles and a 48-band Braille spectrum.",
+        status: "In development",
+        href: "/lumen/",
+        repo: "https://github.com/phosphorworks/Lumen",
+    },
+    {
+        slug: "stria",
+        icon: "stria",
+        kind: "language",
+        name: "Stria",
+        role: "Systems language",
+        summary: "A real-time systems programming language for data-oriented design, compile-time memory safety, structured concurrency and direct C and C++ interop.",
+        status: "In development",
+        href: "/stria/",
+        repo: "https://github.com/phosphorworks/Stria",
     },
     {
         slug: "facet",
         icon: "facet",
         name: "Facet",
         role: "Settings manager",
-        summary: "One settings app for the whole suite, grown out of the PlasmaZones settings window.",
-        status: "Planned",
+        summary: "One settings app for the Phosphor suite, where each app plugs in its own settings module.",
+        status: "In design",
         href: "/facet/",
-        repo: "https://github.com/phosphorworks/PlasmaZones/tree/main/settings/src",
+        repo: "https://github.com/phosphorworks/Facet",
     },
     {
         slug: "limn",

@@ -4,8 +4,8 @@
 #
 # Translate sibling-repo library READMEs into Doxygen pages.
 #
-# Each libs/phosphor-<slug>/README.md in phosphor-libs, phosphor-engine-libs
-# and phosphor-shell-libs is the source of truth
+# Each libs/phosphor-<slug>/README.md in phosphor-libs, phosphor-engine-libs,
+# phosphor-shell-libs and phosphor-components is the source of truth
 # for that library's hand-written explanation. Those READMEs are pure
 # Markdown so they render cleanly on github.com — they don't carry any
 # Doxygen-specific syntax. This script lifts them into the Doxygen

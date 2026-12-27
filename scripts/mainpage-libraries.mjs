@@ -47,9 +47,11 @@ const tables = groups.map(({ group, libs }) => {
         const name = hasPage(l.slug)
             ? `[\`phosphor-${l.slug}\`](@ref ${pageId(l.slug)})`
             : `\`phosphor-${l.slug}\``;
-        const ns = isCppNamespace(l.namespace)
-            ? `[${l.namespace}](${nsFile(l.namespace)})`
-            : `\`${l.namespace}\` (QML)`;
+        const ns = l.cppNamespace
+            ? `\`${l.namespace}\` (QML), [${l.cppNamespace}](${nsFile(l.cppNamespace)})`
+            : isCppNamespace(l.namespace)
+                ? `[${l.namespace}](${nsFile(l.namespace)})`
+                : `\`${l.namespace}\` (QML)`;
         return `| ${name} | ${ns} | ${cell(l.oneLiner)} |`;
     });
     return [

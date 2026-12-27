@@ -22,10 +22,10 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { siteRoot } from "./upstream-checkouts.mjs";
 
-const BRANDING_VERSION = "0.3.1";
-const BRANDING_URL = "https://github.com/phosphorworks/branding/releases/download/v0.3.1/phosphor-branding-0.3.1.tar.gz";
-const BRANDING_FILE = "phosphor-branding-0.3.1.tar.gz";
-const BRANDING_SHA256 = "d6ec9261d4391148f5c21dfb02be410214d42ea675f1558a826042d63f495094";
+const BRANDING_VERSION = "0.5.0";
+const BRANDING_URL = "https://github.com/phosphorworks/branding/releases/download/v0.5.0/phosphor-branding-0.5.0.tar.gz";
+const BRANDING_FILE = "phosphor-branding-0.5.0.tar.gz";
+const BRANDING_SHA256 = "414151761e9d1f4ba3e0a822c4fce51c23686472ac4a7141fde835e1f600edf8";
 
 const dest = path.join(siteRoot, "vendor/branding");
 const versionFile = path.join(dest, "VERSION");

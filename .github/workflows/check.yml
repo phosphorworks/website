@@ -40,7 +40,7 @@ jobs:
       - name: Check out the upstream sources
         run: |
           set -euo pipefail
-          for repo in PlasmaZones phosphor-libs phosphor-engine-libs phosphor-shell-libs phosphor-shader-packs Afterglow afterglow-packages; do
+          for repo in PlasmaZones phosphor-libs phosphor-engine-libs phosphor-shell-libs phosphor-components phosphor-shader-packs Afterglow afterglow-packages; do
             git clone --quiet --depth 1 --branch main \
               "https://github.com/phosphorworks/$repo.git" "$PHOSPHOR_WORKS_SRC/$repo"
           done

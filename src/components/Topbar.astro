@@ -59,14 +59,16 @@ interface NavLink  {
     groups?: NavGroup[];
 }
 
+const DESKTOP_APPS = APPS.filter(a => a.kind !== "language");
+
 const LINKS: NavLink[] = [
     {
         label: "Apps",
         href: "/apps/",
-        match: ["/apps/", ...APPS.map(a => a.href)],
+        match: ["/apps/", ...DESKTOP_APPS.map(a => a.href)],
         apps: true,
         // Text form of the same list, used by the mobile drawer.
-        groups: [{ items: APPS.map(a => ({ label: a.name, href: a.href })) }],
+        groups: [{ items: DESKTOP_APPS.map(a => ({ label: a.name, href: a.href })) }],
     },
     {
         label: "Docs",
@@ -86,6 +88,7 @@ const LINKS: NavLink[] = [
                 items: [
                     { label: "Build and install", href: "/afterglow/build/"         },
                     { label: "Configuration",     href: "/afterglow/configuration/" },
+                    { label: "Mux sessions",      href: "/afterglow/mux/"           },
                 ],
             },
             {
@@ -98,7 +101,7 @@ const LINKS: NavLink[] = [
     {
         label: "Developers",
         href: "/developers/",
-        match: ["/developers/", "/libraries/", "/guides/", "/api/"],
+        match: ["/developers/", "/libraries/", "/guides/", "/api/", "/stria/"],
         groups: [
             {
                 label: "Build on Phosphor",
@@ -106,6 +109,7 @@ const LINKS: NavLink[] = [
                     { label: "Overview",          href: "/developers/"     },
                     { label: "Libraries",         href: "/libraries/"      },
                     { label: "Install a library", href: "/guides/install/" },
+                    { label: "Stria language",    href: "/stria/"          },
                 ],
             },
             {
@@ -216,10 +220,16 @@ const isCurrent = (l: NavLink) => l.match.some(m => !m.includes("#") && path.sta
                 </a>
                 {l.apps ? (
                     <div class="pz-link-panel pz-apps-panel">
-                        {APPS.map(app => (
+                        {DESKTOP_APPS.map(app => (
                             <a class="pz-app-item" href={app.href}>
-                                <img src={`/brand/assets/square/dark/${app.icon}.svg`} data-logo="dark" alt="" width="36" height="36" />
-                                <img src={`/brand/assets/square/light/${app.icon}.svg`} data-logo="light" alt="" width="36" height="36" />
+                                {app.icon ? (
+                                    <>
+                                        <img src={`/brand/assets/square/dark/${app.icon}.svg`} data-logo="dark" alt="" width="36" height="36" />
+                                        <img src={`/brand/assets/square/light/${app.icon}.svg`} data-logo="light" alt="" width="36" height="36" />
+                                    </>
+                                ) : (
+                                    <span class="app-icon-fallback app-icon-fallback-sm" aria-hidden="true">{app.name[0]}</span>
+                                )}
                                 <span class="pz-app-text">
                                     <span class="pz-app-name">{app.name}<span class="pz-app-status">{app.status}</span></span>
                                     <span class="pz-app-role">{app.role}</span>

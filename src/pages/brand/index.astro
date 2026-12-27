@@ -33,6 +33,15 @@ const MARK_VARIANTS = [
 const MARKS = ICONS.filter(icon => !icon.slug.startsWith("plasmazones"));
 
 const MASCOTS = ["glim", "wisp", "nocti"];
+
+const CURSORS = [
+    { slug: "default", label: "Default" },
+    { slug: "pointer", label: "Pointer" },
+    { slug: "text",    label: "Text" },
+    { slug: "move",    label: "Move" },
+    { slug: "grab",    label: "Grab" },
+    { slug: "wait",    label: "Wait" },
+];
 ---
 
 <BaseLayout
@@ -112,6 +121,30 @@ const MASCOTS = ["glim", "wisp", "nocti"];
                     </div>
                 </article>
             ))}
+        </section>
+
+        <section>
+            <h2>Cursors</h2>
+            <p class="lede">
+                The branding release ships two XCursor themes,
+                <code>Phosphor</code> and <code>Phosphor-Light</code>, each
+                with 35 shapes and 58 aliases across 24, 32, 48 and 64 px sizes.
+                Click a sample to download its 24 × 24 source SVG.
+            </p>
+            <div class="cursor-strip">
+                {CURSORS.map(c => (
+                    <>
+                        <a class="cursor-tile" data-logo="dark" href={`/brand/assets/cursor/dark/${c.slug}.svg`} download>
+                            <img src={`/brand/assets/cursor/dark/${c.slug}.svg`} alt="" width="32" height="32" loading="lazy" />
+                            <span>{c.label}</span>
+                        </a>
+                        <a class="cursor-tile" data-logo="light" href={`/brand/assets/cursor/light/${c.slug}.svg`} download>
+                            <img src={`/brand/assets/cursor/light/${c.slug}.svg`} alt="" width="32" height="32" loading="lazy" />
+                            <span>{c.label}</span>
+                        </a>
+                    </>
+                ))}
+            </div>
         </section>
 
         <section>
@@ -282,6 +315,32 @@ const MASCOTS = ["glim", "wisp", "nocti"];
         border-color: var(--link);
     }
     .mascot-strip span { margin-left: auto; font-weight: 600; }
+
+    .cursor-strip {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+    }
+    .cursor-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-4);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--card);
+        color: var(--fg);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: var(--motion-card);
+    }
+    .cursor-tile:hover {
+        transform: translateY(-1px);
+        border-color: var(--link);
+    }
 
     .color-bar {
         display: grid;

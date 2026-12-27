@@ -11,14 +11,16 @@ import AppTile from "../../components/AppTile.astro";
 import { APPS, type AppStatus } from "../../data/apps";
 import { LIBRARIES } from "../../data/libraries";
 
+const DESKTOP_APPS = APPS.filter(app => app.kind !== "language");
+
 const GROUPS: { status: AppStatus; title: string; line: string }[] = [
     { status: "Released",       title: "Released",       line: "This app has a tagged release, and you can install it from a package." },
-    { status: "In development", title: "In development", line: "These apps build and run from source. They have no release." },
-    { status: "In design",      title: "In design",      line: "These apps have a written design and little or no code." },
+    { status: "In development", title: "In development", line: "These apps build from source and have no release yet." },
+    { status: "In design",      title: "In design",      line: "These apps have a written design and little or no app code." },
     { status: "Planned",        title: "Planned",        line: "Each app has a name and an icon. Work on them has not started." },
 ];
 const groups = GROUPS
-    .map(group => ({ ...group, apps: APPS.filter(app => app.status === group.status) }))
+    .map(group => ({ ...group, apps: DESKTOP_APPS.filter(app => app.status === group.status) }))
     .filter(group => group.apps.length > 0);
 
 // The layers of the desktop, from the apps you see to the libraries
@@ -26,7 +28,7 @@ const groups = GROUPS
 const STACK = [
     {
         layer: "Apps",
-        items: APPS
+        items: DESKTOP_APPS
             .filter(app => !["compositor", "plasmazones"].includes(app.slug))
             .map(app => ({ label: app.name, href: app.href, note: `${app.role.toLowerCase()}, ${app.status.toLowerCase()}` })),
     },
@@ -48,7 +50,8 @@ const STACK = [
     {
         layer: "Libraries",
         items: [
-            { label: `${LIBRARIES.length} LGPL libraries`, href: "/libraries/", note: "engines, rendering, shell, services" },
+            { label: `${LIBRARIES.length} LGPL libraries`, href: "/libraries/", note: "engines, rendering, components, shell, services" },
+            { label: "Stria", href: "/stria/", note: "systems language, in development" },
         ],
     },
 ];

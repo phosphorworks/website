@@ -1,0 +1,98 @@
+---
+// SPDX-FileCopyrightText: 2026 Phosphor Works Team
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// /lanthorn/: the Lanthorn Wayland greeter.  Content follows the
+// README and CLAUDE.md of the Lanthorn repository.
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AppHero from "../../components/AppHero.astro";
+import Button from "../../components/Button.astro";
+import { Code } from "astro-expressive-code/components";
+import { appBySlug } from "../../data/apps";
+
+const app = appBySlug("lanthorn");
+
+const FEATURES = [
+    {
+        title: "Wayland greeter for greetd",
+        body: "Lanthorn is designed to authenticate users through greetd and start Wayland or X11 sessions on the Phosphor compositor.",
+    },
+    {
+        title: "System-installed mods",
+        body: "The design supports login screen customization with system-installed widgets, themes, layouts and shader packs.",
+    },
+    {
+        title: "Safe built-in fallback",
+        body: "If a mod fails to load, the greeter is designed to fall back to a built-in login layout.",
+    },
+    {
+        title: "App and core library scaffold",
+        body: "Today the repository builds the Qt 6 and QML app shell, LanthornCore under LGPL-2.1-or-later, desktop metadata and offscreen tests.",
+    },
+];
+
+const BUILD = `git clone https://github.com/phosphorworks/Lanthorn
+cd Lanthorn
+cmake --workflow --preset dev`;
+---
+
+<BaseLayout
+    title="Lanthorn — moddable Wayland greeter for greetd and Phosphor"
+    description="Lanthorn is a moddable Wayland greeter in early development for greetd and Phosphor, built with Qt 6 and QML."
+>
+    <main id="main" class="container container-wide app-page">
+
+        <AppHero app="lanthorn">
+            <p>
+                Lanthorn is the Wayland greeter in development for greetd and
+                <a href="/compositor/">Phosphor</a>. Its design brings custom
+                widgets, themes and shader packs to the login screen with a
+                safe built-in fallback.
+            </p>
+            <Button slot="actions" href="#build" variant="primary">Build from source</Button>
+            <Button slot="actions" href={app.repo}>Source</Button>
+        </AppHero>
+
+        <div class="status-note" role="note">
+            <p>
+                <strong>Early development.</strong> The repository holds the
+                initial Qt 6, QML and <code>LanthornCore</code> scaffold with
+                CMake builds and offscreen tests. Greeter authentication and
+                mod loading are planned and not implemented yet.
+            </p>
+        </div>
+
+        <section class="app-section">
+            <h2>Design and current scope</h2>
+            <ul class="feature-grid">
+                {FEATURES.map((f, i) => (
+                    <li class="feature" style={`--t: ${i / (FEATURES.length - 1)}`}>
+                        <h3>{f.title}</h3>
+                        <p>{f.body}</p>
+                    </li>
+                ))}
+            </ul>
+        </section>
+
+        <section class="app-section" id="build">
+            <h2>Build from source</h2>
+            <p class="lede">
+                You need CMake 3.25, Ninja, a <span class="nowrap">C++23</span>
+                compiler, Qt 6.11 and KDE Extra CMake Modules. The first
+                configure downloads the pinned Phosphor libraries automatically.
+            </p>
+            <div class="run-steps">
+                <Code lang="bash" code={BUILD} wrap />
+            </div>
+        </section>
+
+    </main>
+</BaseLayout>
+
+<style>
+    .run-steps {
+        margin-top: var(--space-5);
+        max-width: 860px;
+    }
+</style>

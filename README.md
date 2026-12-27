@@ -76,6 +76,7 @@ repositories are checked out next to this one:
 | `../phosphor-libs` | core library headers, the Luau pin for the algorithm previews | `PHOSPHOR_LIBS_SRC` |
 | `../phosphor-engine-libs` | placement engine headers, the `pluau` prelude for the algorithm previews | `PHOSPHOR_ENGINE_LIBS_SRC` |
 | `../phosphor-shell-libs` | shell library headers | `PHOSPHOR_SHELL_LIBS_SRC` |
+| `../phosphor-components` | design-language and QML component headers and READMEs | `PHOSPHOR_COMPONENTS_SRC` |
 | `../Afterglow` | the Afterglow docs pages | `AFTERGLOW_SRC` |
 | `../afterglow-packages` | the Afterglow package index page | `AFTERGLOW_PACKAGES_SRC` |
 
@@ -99,8 +100,9 @@ The algorithm previews need the `luau` binary on `PATH`. Without it, the script 
 
 The build makes the Phosphor API reference under `/api/` from the `libs/phosphor-*/include/` headers. These headers
 are in the sibling [phosphor-libs](https://github.com/phosphorworks/phosphor-libs),
-[phosphor-engine-libs](https://github.com/phosphorworks/phosphor-engine-libs) and
-[phosphor-shell-libs](https://github.com/phosphorworks/phosphor-shell-libs) checkouts. `docs/mainpage.md` is the start
+[phosphor-engine-libs](https://github.com/phosphorworks/phosphor-engine-libs),
+[phosphor-shell-libs](https://github.com/phosphorworks/phosphor-shell-libs) and
+[phosphor-components](https://github.com/phosphorworks/phosphor-components) checkouts. `docs/mainpage.md` is the start
 page of the reference. Install `doxygen` and `graphviz`, then run:
 
 ```sh
