@@ -33,6 +33,14 @@ path = ["public/media/*.webp", "public/media/*.webm", "public/media/*.mp4"]
 SPDX-FileCopyrightText = "2026 Phosphor Works Team"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
+# Stria SoA boids WebAssembly binary embedded on /stria/.
+# Regenerate from the Stria repository root with:
+#   ./build/stria build-native examples/boids/wasm_main.stria --target wasm32 -o ../website/public/stria/boids.wasm
+[[annotations]]
+path = ["public/stria/boids.wasm"]
+SPDX-FileCopyrightText = "2026 Phosphor Works Team"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
 # The Phosphor mark from the branding repository, as the favicon and a
 # raster picture.
 [[annotations]]

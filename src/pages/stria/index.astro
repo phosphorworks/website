@@ -10,11 +10,13 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import AppHero from "../../components/AppHero.astro";
 import Button from "../../components/Button.astro";
+import StriaBoidsDemo from "../../components/StriaBoidsDemo.astro";
 import { Code } from "astro-expressive-code/components";
 import { appBySlug } from "../../data/apps";
 
 const app = appBySlug("stria");
 const docs = `${app.repo}/blob/main/docs`;
+const boidsExample = `${app.repo}/tree/main/examples/boids`;
 
 const FEATURES = [
     {
@@ -79,6 +81,16 @@ const RUN = `./build/stria run examples/hello.stria
             <Button slot="actions" href={app.repo}>Source</Button>
         </AppHero>
 
+        <section class="app-section demo-section" id="demo">
+            <h2>Live WebAssembly demo</h2>
+            <p class="lede">
+                Stria compiles this Structure-of-Arrays boids simulation directly
+                to WebAssembly with Wasm 2.0 SIMD. The module owns its state and
+                RGBA framebuffer in linear memory with no garbage collector.
+            </p>
+            <StriaBoidsDemo />
+        </section>
+
         <div class="status-note" role="note">
             <p>
                 <strong>In development.</strong> Stria has no binary packages
@@ -128,6 +140,10 @@ const RUN = `./build/stria run examples/hello.stria
                 <li>
                     <a href={`${docs}/DESIGN.md`}>Compiler architecture →</a>
                     <span class="muted">Soundness invariants, RVSDG IR and bootstrap architecture.</span>
+                </li>
+                <li>
+                    <a href={boidsExample}>examples/boids →</a>
+                    <span class="muted">Shared SoA boids flocking simulation targeting Linux x86-64, C11 and browser WebAssembly.</span>
                 </li>
                 <li>
                     <a href="https://github.com/phosphorworks/doomfire-stria">doomfire-stria →</a>

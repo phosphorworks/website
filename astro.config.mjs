@@ -9,7 +9,7 @@ import expressiveCode from "astro-expressive-code";
 import compress from "astro-compress";
 import icon from "astro-icon";
 import remarkAfterglowDocs from "./src/lib/remark-afterglow-docs.mjs";
-import { afterglowDocsDir, syncedChangelog } from "./scripts/upstream-checkouts.mjs";
+import { afterglowDocsDir, siteRoot, syncedChangelog } from "./scripts/upstream-checkouts.mjs";
 import checkPlasmaZonesVersion from "./scripts/check-plasmazones-version.mjs";
 
 // https://astro.build/config
@@ -111,10 +111,10 @@ export default defineConfig({
     // Deterministic asset naming keeps diffs between builds smaller
     // when the content hasn't actually changed.
     vite: {
-        // The absolute path of the synced PlasmaZones changelog, for
-        // src/data/apps.ts.  Bundled code cannot find the project root
-        // by itself.
+        // Absolute paths resolved from the repository root for bundled
+        // server code (src/data/apps.ts and StriaBoidsDemo.astro).
         define: {
+            __SITE_ROOT__: JSON.stringify(siteRoot),
             __SYNCED_CHANGELOG__: JSON.stringify(syncedChangelog),
         },
         build: {
