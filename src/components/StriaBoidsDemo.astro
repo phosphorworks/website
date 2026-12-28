@@ -1,0 +1,393 @@
+---
+// SPDX-FileCopyrightText: 2026 Phosphor Works Team
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// Interactive WebAssembly showcase for the Stria SoA boids simulation.
+// Loads /stria/boids.wasm, blits its RGBA8888 framebuffer directly from
+// linear memory, and exposes playback controls and live telemetry.
+
+import { statSync } from "node:fs";
+import { join } from "node:path";
+import { appBySlug } from "../data/apps";
+
+const WASM_URL = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}stria/boids.wasm`;
+const EXAMPLE_REPO_URL = `${appBySlug("stria").repo}/tree/main/examples/boids`;
+const WASM_FILE = join(__SITE_ROOT__, "public", "stria", "boids.wasm");
+const wasmBytes = statSync(WASM_FILE).size;
+const wasmSizeLabel = `${(wasmBytes / 1024).toFixed(1)} KiB`;
+const wasmSizeTitle = `${wasmBytes.toLocaleString("en-US")} bytes`;
+
+const BOID_COUNTS = [
+    { value: 500, label: "500" },
+    { value: 1200, label: "1,200" },
+    { value: 2000, label: "2,000" },
+    { value: 4000, label: "4,000" },
+];
+---
+
+<div class="boids-card" data-stria-boids data-wasm-url={WASM_URL}>
+    <div class="boids-bar">
+        <div class="boids-controls" role="group" aria-label="Simulation controls">
+            <button
+                type="button"
+                class="boids-btn boids-btn-primary"
+                data-boids-toggle
+                disabled
+            >
+                Pause
+            </button>
+            <button type="button" class="boids-btn" data-boids-step disabled>
+                Step
+            </button>
+            <button type="button" class="boids-btn" data-boids-reset disabled>
+                Reset
+            </button>
+            <label class="boids-select-wrap" for="stria-boids-count">
+                <span>Boids</span>
+                <select id="stria-boids-count" class="boids-select" data-boids-count disabled>
+                    {BOID_COUNTS.map((opt) => (
+                        <option value={opt.value} selected={opt.value === 1200}>
+                            {opt.label}
+                        </option>
+                    ))}
+                </select>
+            </label>
+        </div>
+
+        <dl class="boids-metrics" aria-label="Runtime telemetry">
+            <div class="boids-metric">
+                <dt>FPS</dt>
+                <dd data-boids-fps>--</dd>
+            </div>
+            <div class="boids-metric">
+                <dt>Frame</dt>
+                <dd data-boids-ms>--</dd>
+            </div>
+            <div class="boids-metric" title={wasmSizeTitle}>
+                <dt>Wasm</dt>
+                <dd>{wasmSizeLabel}</dd>
+            </div>
+            <div class="boids-metric" title="WebAssembly linear memory (64 KiB per page)">
+                <dt>Memory</dt>
+                <dd data-boids-pages>--</dd>
+            </div>
+            <div class="boids-metric" title="No garbage collector in linear memory">
+                <dt>Heap</dt>
+                <dd>0 GC</dd>
+            </div>
+        </dl>
+    </div>
+
+    <div class="boids-stage">
+        <canvas
+            class="boids-canvas"
+            data-boids-canvas
+            role="img"
+            width="800"
+            height="600"
+            aria-label="Interactive Stria WebAssembly boids flocking simulation"
+        ></canvas>
+
+        <div class="boids-fallback" data-boids-fallback hidden role="alert">
+            <p class="boids-fallback-title">WebAssembly demo unavailable</p>
+            <p class="boids-fallback-msg" data-boids-fallback-msg></p>
+            <a href={EXAMPLE_REPO_URL}>Inspect examples/boids on GitHub →</a>
+        </div>
+
+        <noscript>
+            <div class="boids-fallback">
+                <p class="boids-fallback-title">This demo needs JavaScript</p>
+                <p class="boids-fallback-msg">
+                    Enable JavaScript to run the WebAssembly boids simulation in this browser.
+                </p>
+                <a href={EXAMPLE_REPO_URL}>Inspect examples/boids on GitHub →</a>
+            </div>
+        </noscript>
+    </div>
+
+    <div class="boids-footer">
+        <p class="boids-status" data-boids-status aria-live="polite"></p>
+        <a class="boids-source" href={EXAMPLE_REPO_URL}>
+            examples/boids source →
+        </a>
+    </div>
+</div>
+
+<script>
+    import { initStriaBoidsDemos, teardownStriaBoidsDemos } from "../scripts/stria-boids";
+
+    initStriaBoidsDemos();
+    document.addEventListener("astro:before-swap", teardownStriaBoidsDemos);
+    document.addEventListener("astro:page-load", initStriaBoidsDemos);
+    window.addEventListener("pagehide", teardownStriaBoidsDemos);
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+            initStriaBoidsDemos();
+        }
+    });
+</script>
+
+<style>
+    .boids-card {
+        position: relative;
+        overflow: hidden;
+        max-width: 880px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        background: var(--card);
+    }
+
+    /* Spectrum rail along the top edge, matching Media.astro frames. */
+    .boids-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 2px;
+        background: var(--accent-gradient);
+        z-index: 1;
+    }
+
+    .boids-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3) var(--space-4);
+        padding: var(--space-3) var(--space-4);
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .boids-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+    }
+
+    .boids-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.2;
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-strong);
+        background: transparent;
+        color: var(--fg);
+        cursor: pointer;
+        transition: var(--motion-card);
+        white-space: nowrap;
+    }
+
+    .boids-btn:hover:not(:disabled) {
+        border-color: transparent;
+        background:
+            linear-gradient(var(--surface), var(--surface)) padding-box,
+            var(--accent-gradient) border-box;
+    }
+
+    .boids-btn-primary {
+        min-width: 68px;
+        background: var(--fg);
+        color: var(--ground);
+        border-color: var(--fg);
+    }
+
+    .boids-btn-primary:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--fg) 86%, var(--ground));
+        border-color: color-mix(in srgb, var(--fg) 86%, var(--ground));
+    }
+
+    .boids-btn:disabled,
+    .boids-select:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .boids-select-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--fg-dim);
+        margin-left: var(--space-1);
+    }
+
+    .boids-select {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: var(--fg);
+        background: var(--card);
+        color-scheme: dark;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        padding: 6px var(--space-2);
+        cursor: pointer;
+        transition: var(--motion-card);
+    }
+
+    :global(:root[data-theme="light"]) .boids-select {
+        color-scheme: light;
+    }
+
+    .boids-select option {
+        background: var(--card);
+        color: var(--fg);
+    }
+
+    .boids-select:hover:not(:disabled) {
+        border-color: var(--link);
+    }
+
+    .boids-select:focus-visible {
+        outline: 2px solid var(--fg);
+        outline-offset: 2px;
+    }
+
+    .boids-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-2);
+        margin: 0;
+    }
+
+    .boids-metric {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+        padding: 4px var(--space-2);
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xs);
+        font-size: 12px;
+    }
+
+    .boids-metric dt {
+        color: var(--fg-muted);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 11px;
+    }
+
+    .boids-metric dd {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--fg);
+    }
+
+    .boids-stage {
+        position: relative;
+        background: #0b101c;
+        line-height: 0;
+    }
+
+    .boids-canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        image-rendering: pixelated;
+    }
+
+    .boids-fallback {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: safe center;
+        gap: var(--space-2);
+        padding: var(--space-6);
+        overflow-y: auto;
+        background: color-mix(in srgb, var(--card) 94%, transparent);
+        line-height: 1.5;
+    }
+
+    .boids-fallback[hidden] {
+        display: none;
+    }
+
+    .boids-fallback-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--fg);
+        border-left: 3px solid var(--brand-rose);
+        padding-left: var(--space-3);
+    }
+
+    .boids-fallback-msg {
+        margin: 0;
+        font-size: var(--font-ui);
+        color: var(--fg-dim);
+        max-width: 56ch;
+    }
+
+    .boids-fallback a {
+        font-size: var(--font-ui);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .boids-fallback a:hover {
+        text-decoration: underline;
+    }
+
+    .boids-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-2) var(--space-4);
+        padding: var(--space-3) var(--space-4);
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        font-size: 13px;
+    }
+
+    .boids-status {
+        margin: 0;
+        min-height: 1.4em;
+        color: var(--fg-dim);
+    }
+
+    .boids-status.is-error {
+        border-left: 3px solid var(--brand-rose);
+        padding-left: var(--space-2);
+        color: var(--fg);
+    }
+
+    .boids-source {
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .boids-source:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+        .boids-bar,
+        .boids-footer {
+            padding: var(--space-3);
+        }
+
+        .boids-fallback {
+            padding: var(--space-4);
+        }
+
+        .boids-select-wrap {
+            margin-left: 0;
+        }
+    }
+</style>
