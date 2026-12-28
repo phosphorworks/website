@@ -133,27 +133,23 @@ export const LIBRARIES: Library[] = [
         slug: "protocol",
         namespace: "PhosphorProtocol",
         group: "Foundations",
-        oneLiner: "Shared D-Bus service names, wire types, and client helpers.",
+        oneLiner: "Shared placement service names and wire types.",
         description:
-            "The shared D-Bus surface a daemon, a compositor-side plugin such as a " +
+            "The shared vocabulary a daemon, a compositor-side plugin such as a " +
             "KWin effect, and a settings UI all talk through. The " +
             "`PhosphorProtocol::Service` namespace centralizes the canonical " +
             "`org.phosphor_works.Placement.*` service and interface names. Per-interface " +
             "`*Types.h` headers own the QtCore-only enum and struct value " +
             "vocabulary (drag, window, zone, navigation, autotile, bridge); the " +
             "matching `*Marshalling.h` headers add the `QDBusArgument` operators " +
-            "with a `HasDBusStreaming` build-time guard. `daemonClient()` and the " +
-            "`ClientHelpers` namespace wrap the common async-call patterns so " +
-            "callers aren't reimplementing `QDBusPendingCall` watcher boilerplate.",
+            "with a `HasDBusStreaming` build-time guard.",
         keyTypes: [
             { name: "PhosphorProtocol::Service", purpose: "Canonical org.phosphor_works.Placement service name, object path, and interface-name constants." },
             { name: "registerWireTypes",         purpose: "One-shot QDBusArgument metatype registration for every wire struct; call once at startup." },
-            { name: "daemonClient",              purpose: "Returns a PhosphorDBus::Client pre-bound to the org.phosphor_works.Placement daemon." },
-            { name: "ClientHelpers",             purpose: "Namespace of thin async / sync D-Bus call wrappers over the daemon client." },
         ],
         deps: ["QtCore", "QtDBus", "phosphor-dbus"],
         seeAlso: [
-            { slug: "dbus", reason: "Generic D-Bus Client + HasDBusStreaming utilities this contract layer builds on." },
+            { slug: "dbus", reason: "The HasDBusStreaming trait that guards the wire types." },
         ],
     },
     {
@@ -623,23 +619,16 @@ export const LIBRARIES: Library[] = [
             "Maps a cursor position to the screen ID the next event should route " +
             "to. `ScreenManager` tracks physical " +
             "screens, user-defined virtual sub-regions within them, and panel " +
-            "reservations via a pluggable `IPanelSource` per desktop. `ScreenResolver` " +
-            "maps a global point to its effective screen and virtual screen. " +
-            "`VirtualScreenSwapper` handles D-Bus-addressable " +
-            "directional virtual-screen swaps. `DBusScreenAdaptor` exposes the whole " +
-            "surface on the canonical `org.phosphor_works.Placement.Screen` interface so downstream " +
-            "consumers stay compositor-agnostic.",
+            "reservations via a pluggable `IPanelSource` per desktop. " +
+            "`VirtualScreenSwapper` handles directional virtual-screen swaps.",
         keyTypes: [
             { name: "ScreenManager",        purpose: "Physical and virtual screen topology state with change signals." },
-            { name: "ScreenResolver",       purpose: "Point-to-screen lookup; accepts an optional D-Bus endpoint override." },
-            { name: "VirtualScreenSwapper", purpose: "D-Bus-addressable directional virtual-screen swaps (left/right/up/down)." },
+            { name: "VirtualScreenSwapper", purpose: "Directional virtual-screen swaps (left/right/up/down)." },
             { name: "IPanelSource",         purpose: "Pluggable panel-reservation source per desktop; the Plasma source ships built in." },
-            { name: "DBusScreenAdaptor",    purpose: "Canonical `org.phosphor_works.Placement.Screen` D-Bus surface." },
         ],
-        deps: ["QtCore", "QtGui", "QtDBus", "phosphor-identity", "phosphor-protocol", "phosphor-wayland"],
+        deps: ["QtCore", "QtGui", "QtDBus", "phosphor-identity", "phosphor-geometry", "phosphor-wayland"],
         seeAlso: [
             { slug: "identity", reason: "VirtualScreenId is the stable screen handle." },
-            { slug: "protocol", reason: "Service / interface names come from ServiceConstants." },
         ],
     },
     {
